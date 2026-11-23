@@ -1,0 +1,46 @@
+/**
+ * THE EXPORT - Vanilla JavaScript Engine
+ * Theme switching, dynamic company switching, and interactive UX
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Dark/Light Theme Handler
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon(themeToggleBtn, next);
+        });
+        updateThemeIcon(themeToggleBtn, savedTheme);
+    }
+
+    function updateThemeIcon(btn, theme) {
+        btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+        btn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+    }
+
+    // 2. Company quick-switcher autosubmit on change
+    const companySwitcher = document.getElementById('company-switch-select');
+    if (companySwitcher) {
+        companySwitcher.addEventListener('change', () => {
+            const form = companySwitcher.closest('form');
+            if (form) form.submit();
+        });
+    }
+
+    // 3. Auto dismiss flash alerts after 6 seconds
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+        setTimeout(() => {
+            alert.style.transition = 'opacity 0.4s ease';
+            alert.style.opacity = '0';
+            setTimeout(() => alert.remove(), 400);
+        }, 6000);
+    });
+});
