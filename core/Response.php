@@ -8,10 +8,14 @@ class Response
 {
     public static function json(array $data, int $status = 200): void
     {
-        http_response_code($status);
-        header('Content-Type: application/json; charset=utf-8');
+        if (!headers_sent()) {
+            http_response_code($status);
+            header('Content-Type: application/json; charset=utf-8');
+        }
         echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-        exit;
+        if (php_sapi_name() !== 'cli') {
+            exit;
+        }
     }
 
     public static function redirect(string $path, int $status = 302): void
@@ -27,8 +31,12 @@ class Response
             $url = $baseUrl . $path;
         }
 
-        http_response_code($status);
-        header("Location: {$url}");
-        exit;
+        if (!headers_sent()) {
+            http_response_code($status);
+            header("Location: {$url}");
+        }
+        if (php_sapi_name() !== 'cli') {
+            exit;
+        }
     }
 }

@@ -173,7 +173,7 @@ class OrderController extends Controller
     /**
      * Show order details, milestones, QA inspections, shipments
      */
-    public function show(string $id, Request $request): void
+    public function show(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $order = $this->orderModel->findById((int)$id, $companyId);
@@ -207,7 +207,7 @@ class OrderController extends Controller
     /**
      * Update order stage
      */
-    public function updateStatus(string $id, Request $request): void
+    public function updateStatus(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $status = (string)$request->input('status');
@@ -227,7 +227,7 @@ class OrderController extends Controller
     /**
      * FourSource-styled Printable / PDF Proforma Invoice & Sales Contract
      */
-    public function proforma(string $id, Request $request): void
+    public function proforma(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $order = $this->orderModel->findById((int)$id, $companyId);
@@ -252,7 +252,7 @@ class OrderController extends Controller
     /**
      * Milestone payment status update (paid, verified)
      */
-    public function updateMilestone(string $id, string $milestoneId, Request $request): void
+    public function updateMilestone(Request $request, string $id, string $milestoneId): void
     {
         $companyId = (int)Auth::companyId();
         $status = (string)$request->input('status', 'paid');

@@ -41,8 +41,9 @@ class MessageController extends Controller
         ], 'layouts/app');
     }
 
-    public function show(int $id, Request $request): void
+    public function show(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');
@@ -129,8 +130,9 @@ class MessageController extends Controller
         $this->redirect('/messages/' . $convId);
     }
 
-    public function send(int $id, Request $request): void
+    public function send(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         $user = Auth::user();
         if (!$company || !$user) {

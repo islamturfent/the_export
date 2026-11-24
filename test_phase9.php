@@ -84,30 +84,31 @@ try {
     // -------------------------------------------------------------------------
     echo "--- 1. Testing Multi-Currency Enterprise Wallet ---\n";
 
+    $uniq = time() . '_' . rand(1000, 9999);
     $buyerWallet = $walletModel->getOrCreate($buyerId);
     assertTest("Buyer wallet generated or retrieved", !empty($buyerWallet['id']));
 
     // Deposit USD into buyer wallet
     $initialUsd = (float)$buyerWallet['balance_usd'];
-    $walletModel->addFunds($buyerId, 'USD', 10000.00, 'deposit', 'DEP-TEST-100', 'Institutional Bank Deposit');
+    $walletModel->addFunds($buyerId, 'USD', 10000.00, 'deposit', 'DEP-TEST-100-' . $uniq, 'Institutional Bank Deposit');
     $afterDepWallet = $walletModel->getOrCreate($buyerId);
     assertTest("Wallet USD balance correctly credited (+$10,000.00)", (float)$afterDepWallet['balance_usd'] === round($initialUsd + 10000.00, 2));
 
     // Deposit EUR into buyer wallet
     $initialEur = (float)$buyerWallet['balance_eur'];
-    $walletModel->addFunds($buyerId, 'EUR', 5000.00, 'deposit', 'DEP-TEST-EUR', 'SEPA Transfer');
+    $walletModel->addFunds($buyerId, 'EUR', 5000.00, 'deposit', 'DEP-TEST-EUR-' . $uniq, 'SEPA Transfer');
     $afterEurWallet = $walletModel->getOrCreate($buyerId);
     assertTest("Wallet EUR balance correctly credited (+€5,000.00)", (float)$afterEurWallet['balance_eur'] === round($initialEur + 5000.00, 2));
 
     // Deduct funds
-    $walletModel->deductFunds($buyerId, 'EUR', 1500.00, 'withdrawal', 'WDR-TEST-1', 'Supplier Payment');
+    $walletModel->deductFunds($buyerId, 'EUR', 1500.00, 'withdrawal', 'WDR-TEST-1-' . $uniq, 'Supplier Payment');
     $afterWdrWallet = $walletModel->getOrCreate($buyerId);
     assertTest("Wallet EUR balance correctly deducted (-€1,500.00)", (float)$afterWdrWallet['balance_eur'] === round($initialEur + 3500.00, 2));
 
     // Check transaction history
     $transactions = $walletModel->getTransactions($buyerId, 10);
     assertTest("Wallet transactions ledger contains recorded entries", count($transactions) >= 3);
-    assertTest("Latest transaction reference matches", $transactions[0]['reference'] === 'WDR-TEST-1');
+    assertTest("Latest transaction reference matches", $transactions[0]['reference'] === 'WDR-TEST-1-' . $uniq);
 
     // -------------------------------------------------------------------------
     // TEST 2: Escrow Account Lifecycle & Milestone Releases
@@ -139,7 +140,7 @@ try {
 
     // Buyer deposits $30,000 into Escrow
     $escrowId = (int)$escrow['id'];
-    $depositSuccess = $escrowModel->depositFunds($escrowId, 30000.00, $userId, 'ESC-TX-FUND-1', 'Buyer funded 100% contract amount');
+    $depositSuccess = $escrowModel->depositFunds($escrowId, 30000.00, $userId, 'ESC-TX-FUND-' . $uniq, 'Buyer funded 100% contract amount');
     assertTest("Escrow account funded with $30,000.00", $depositSuccess);
 
     $fundedEscrow = Database::fetchOne("SELECT * FROM escrow_accounts WHERE id = ?", [$escrowId]);
@@ -260,7 +261,7 @@ try {
 
     // 2. FinanceController::escrowShow
     ob_start();
-    $financeCtrl->escrowShow((string)$orderId, new Request());
+    $financeCtrl->escrowShow(new Request(), (string)$orderId);
     $escrowHtml = ob_get_clean();
     assertTest("FinanceController::escrowShow renders Escrow Vault", strpos($escrowHtml, 'Escrow Vault') !== false);
     assertTest("Escrow Vault includes Milestone conditions table", strpos($escrowHtml, 'Milestone Release Conditions') !== false);
@@ -280,7 +281,7 @@ try {
 
     // 5. FinanceController::createDispute
     ob_start();
-    $financeCtrl->createDispute((string)$orderId, new Request());
+    $financeCtrl->createDispute(new Request(), (string)$orderId);
     $dspCreateHtml = ob_get_clean();
     assertTest("FinanceController::createDispute renders dispute filing form", strpos($dspCreateHtml, 'File Commercial Dispute') !== false);
 

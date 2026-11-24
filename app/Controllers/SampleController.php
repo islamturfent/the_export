@@ -50,7 +50,7 @@ class SampleController extends Controller
     /**
      * Show sample request form for a specific product
      */
-    public function requestForm(string $productId, Request $request): void
+    public function requestForm(Request $request, string $productId): void
     {
         $company = Auth::company();
         $product = Database::fetchOne(
@@ -84,7 +84,7 @@ class SampleController extends Controller
     /**
      * Store sample request
      */
-    public function storeRequest(string $productId, Request $request): void
+    public function storeRequest(Request $request, string $productId): void
     {
         $companyId = (int)Auth::companyId();
         $userId = (int)Auth::id();
@@ -142,7 +142,7 @@ class SampleController extends Controller
     /**
      * View sample request details
      */
-    public function show(string $id, Request $request): void
+    public function show(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $sample = $this->sampleModel->findById((int)$id, $companyId);
@@ -167,7 +167,7 @@ class SampleController extends Controller
     /**
      * Supplier updates status (approved, preparing, shipped with tracking)
      */
-    public function updateStatus(string $id, Request $request): void
+    public function updateStatus(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $status = (string)$request->input('status');
@@ -194,7 +194,7 @@ class SampleController extends Controller
     /**
      * Buyer submits evaluation
      */
-    public function evaluate(string $id, Request $request): void
+    public function evaluate(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $result = (string)$request->input('evaluation_result');

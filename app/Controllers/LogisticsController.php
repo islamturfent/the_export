@@ -69,7 +69,7 @@ class LogisticsController extends Controller
     /**
      * Store new shipment for an order
      */
-    public function storeShipment(string $orderId, Request $request): void
+    public function storeShipment(Request $request, string $orderId): void
     {
         $companyId = (int)Auth::companyId();
         $order = $this->orderModel->findById((int)$orderId, $companyId);
@@ -119,7 +119,7 @@ class LogisticsController extends Controller
     /**
      * Advance shipment milestone
      */
-    public function updateShipmentStatus(string $id, Request $request): void
+    public function updateShipmentStatus(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $shipment = $this->shipmentModel->findById((int)$id);
@@ -152,7 +152,7 @@ class LogisticsController extends Controller
     /**
      * Store Quality Inspection report
      */
-    public function storeInspection(string $orderId, Request $request): void
+    public function storeInspection(Request $request, string $orderId): void
     {
         $companyId = (int)Auth::companyId();
         $order = $this->orderModel->findById((int)$orderId, $companyId);

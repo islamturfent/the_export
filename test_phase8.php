@@ -303,7 +303,7 @@ try {
 
     // 2. SampleController::show
     ob_start();
-    $sampleCtrl->show((string)$sampleId, new Request());
+    $sampleCtrl->show(new Request(), (string)$sampleId);
     $sampleDetailHtml = ob_get_clean();
     assertTest("SampleController::show renders sample detail", strpos($sampleDetailHtml, 'Sample Specifications & Terms') !== false);
     assertTest("SampleController::show displays courier tracking", strpos($sampleDetailHtml, $trackingCode) !== false);
@@ -316,7 +316,7 @@ try {
 
     // 4. OrderController::show
     ob_start();
-    $orderCtrl->show((string)$orderId, new Request());
+    $orderCtrl->show(new Request(), (string)$orderId);
     $orderDetailHtml = ob_get_clean();
     assertTest("OrderController::show renders order hub", strpos($orderDetailHtml, 'Escrow & Milestone Payment Schedule') !== false);
     assertTest("OrderController::show includes QA audit section", strpos($orderDetailHtml, 'Quality Inspections & AQL 2.5 Audits') !== false);
@@ -324,7 +324,7 @@ try {
 
     // 5. OrderController::proforma (Printable PDF View)
     ob_start();
-    $orderCtrl->proforma((string)$orderId, new Request());
+    $orderCtrl->proforma(new Request(), (string)$orderId);
     $proformaHtml = ob_get_clean();
     assertTest("OrderController::proforma renders printable proforma invoice", strpos($proformaHtml, 'PROFORMA INVOICE') !== false);
     assertTest("Proforma invoice includes Incoterms 2020", strpos($proformaHtml, 'FOB') !== false);

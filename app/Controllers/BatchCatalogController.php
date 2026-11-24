@@ -353,7 +353,7 @@ class BatchCatalogController extends Controller
     /**
      * Show collection details & products
      */
-    public function showCollection(string $id, Request $request): void
+    public function showCollection(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $collection = $this->collectionModel->findById((int)$id, $companyId);
@@ -376,7 +376,7 @@ class BatchCatalogController extends Controller
     /**
      * Delete collection
      */
-    public function deleteCollection(string $id, Request $request): void
+    public function deleteCollection(Request $request, string $id): void
     {
         $companyId = (int)Auth::companyId();
         $this->collectionModel->deleteCollection((int)$id, $companyId);
@@ -388,7 +388,7 @@ class BatchCatalogController extends Controller
     /**
      * Public / shareable view of collection (works with token or slug)
      */
-    public function publicCollection(string $tokenOrSlug, Request $request): void
+    public function publicCollection(Request $request, string $tokenOrSlug): void
     {
         $collection = $this->collectionModel->findBySlugOrToken($tokenOrSlug);
 

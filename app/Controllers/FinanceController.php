@@ -81,7 +81,7 @@ class FinanceController extends Controller
     /**
      * Show Escrow details for an order
      */
-    public function escrowShow(string $orderId, Request $request): void
+    public function escrowShow(Request $request, string $orderId): void
     {
         $companyId = (int)Auth::companyId();
         $order = $this->orderModel->findById((int)$orderId, $companyId);
@@ -113,7 +113,7 @@ class FinanceController extends Controller
     /**
      * Buyer deposits funds into Escrow for an order
      */
-    public function fundEscrow(string $orderId, Request $request): void
+    public function fundEscrow(Request $request, string $orderId): void
     {
         $companyId = (int)Auth::companyId();
         $userId = (int)Auth::id();
@@ -144,7 +144,7 @@ class FinanceController extends Controller
     /**
      * Release held Escrow funds for a completed milestone
      */
-    public function releaseEscrow(string $orderId, string $milestoneId, Request $request): void
+    public function releaseEscrow(Request $request, string $orderId, string $milestoneId): void
     {
         $companyId = (int)Auth::companyId();
         $userId = (int)Auth::id();
@@ -245,7 +245,7 @@ class FinanceController extends Controller
     /**
      * File a new dispute for an order
      */
-    public function createDispute(string $orderId, Request $request): void
+    public function createDispute(Request $request, string $orderId): void
     {
         $companyId = (int)Auth::companyId();
         $order = $this->orderModel->findById((int)$orderId, $companyId);
@@ -266,7 +266,7 @@ class FinanceController extends Controller
     /**
      * Store filed dispute
      */
-    public function storeDispute(string $orderId, Request $request): void
+    public function storeDispute(Request $request, string $orderId): void
     {
         $companyId = (int)Auth::companyId();
         $order = $this->orderModel->findById((int)$orderId, $companyId);
@@ -307,7 +307,7 @@ class FinanceController extends Controller
     /**
      * Settle dispute (arbitration resolution)
      */
-    public function settleDispute(string $id, Request $request): void
+    public function settleDispute(Request $request, string $id): void
     {
         $userId = (int)Auth::id();
         $status = (string)$request->input('status', 'settled_full_refund');

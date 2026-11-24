@@ -198,8 +198,9 @@ class RepresentativeController extends Controller
         $this->redirect('/network/agreements');
     }
 
-    public function respondAgreement(int $id, Request $request): void
+    public function respondAgreement(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');
@@ -279,8 +280,9 @@ class RepresentativeController extends Controller
         $this->redirect('/network/commissions');
     }
 
-    public function updatePayoutStatus(int $id, Request $request): void
+    public function updatePayoutStatus(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');

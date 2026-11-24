@@ -239,7 +239,7 @@ try {
 
     // Test publicCollection view rendering
     ob_start();
-    $controller->publicCollection($coll['access_token'], new Request());
+    $controller->publicCollection(new Request(), $coll['access_token']);
     $publicHtml = ob_get_clean();
     assertTest("publicCollection view renders showcase", strpos($publicHtml, 'German Summer 2026 Export Collection') !== false);
     assertTest("publicCollection displays market special badge", strpos($publicHtml, 'DE Market Special') !== false);

@@ -81,8 +81,9 @@ class IntegrationController extends Controller
         $this->redirect('/integrations');
     }
 
-    public function revokeApiKey(int $id, Request $request): void
+    public function revokeApiKey(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');
@@ -121,8 +122,9 @@ class IntegrationController extends Controller
         $this->redirect('/integrations');
     }
 
-    public function testWebhook(int $id, Request $request): void
+    public function testWebhook(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');
@@ -159,8 +161,9 @@ class IntegrationController extends Controller
         ], 'layouts/app');
     }
 
-    public function updateInquiryStatus(int $id, Request $request): void
+    public function updateInquiryStatus(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');

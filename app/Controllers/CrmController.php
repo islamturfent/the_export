@@ -66,8 +66,9 @@ class CrmController extends Controller
         ], 'layouts/app');
     }
 
-    public function updateDealStage(int $id, Request $request): void
+    public function updateDealStage(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');
@@ -227,8 +228,9 @@ class CrmController extends Controller
         $this->redirect('/crm/customers/' . $customerId);
     }
 
-    public function showCustomer(int $id, Request $request): void
+    public function showCustomer(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');
@@ -329,8 +331,9 @@ class CrmController extends Controller
         $this->redirect($request->input('redirect_to', '/crm/tasks'));
     }
 
-    public function toggleTask(int $id, Request $request): void
+    public function toggleTask(Request $request, string|int $id): void
     {
+        $id = (int)$id;
         $company = Auth::company();
         if (!$company) {
             $this->redirect('/dashboard');
@@ -344,8 +347,9 @@ class CrmController extends Controller
         $this->redirect($redirect);
     }
 
-    public function storeActivity(int $customerId, Request $request): void
+    public function storeActivity(Request $request, string|int $customerId): void
     {
+        $customerId = (int)$customerId;
         $company = Auth::company();
         $user = Auth::user();
         if (!$company || !$user) {

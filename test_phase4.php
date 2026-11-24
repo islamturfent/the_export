@@ -217,6 +217,15 @@ try {
     $crmHtml = ob_get_clean();
     assertTest("CrmController::pipeline executes cleanly returning void and outputting HTML (" . strlen($crmHtml) . " bytes)", strlen($crmHtml) > 0 && str_contains($crmHtml, 'Pipeline'));
 
+    // Test Router dispatch parameter order (Request $request, string|int $id)
+    $_POST['stage'] = 'negotiation';
+    $stageRequest = new \Core\Request();
+    ob_start();
+    $crmController->updateDealStage($stageRequest, (string)$dealId);
+    ob_end_clean();
+    $updatedDeal = $dealModel->findById($dealId, $anadoluId);
+    assertTest("CrmController::updateDealStage accepts (Request, id) correctly from Router without TypeError (stage: {$updatedDeal['stage']})", $updatedDeal['stage'] === 'negotiation');
+
 } catch (\Throwable $e) {
     echo "\n[EXCEPTION] " . $e->getMessage() . "\n";
     echo $e->getTraceAsString() . "\n";
