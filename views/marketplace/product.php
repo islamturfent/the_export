@@ -161,6 +161,10 @@
                         </button>
                     </form>
 
+                    <a href="<?= url('/samples/request/' . (int)$product['id']) ?>" class="btn btn-outline-dark" style="width: 100%; font-weight: 600;">
+                        🧪 Request Commercial Sample
+                    </a>
+
                     <a href="<?= url('/showroom/' . e($product['company_slug'])) ?>" class="btn btn-outline" style="width: 100%;">
                         🏢 Visit Verified Showroom &rarr;
                     </a>

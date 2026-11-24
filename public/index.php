@@ -47,14 +47,17 @@ use App\Controllers\CrmController;
 use App\Controllers\DashboardController;
 use App\Controllers\HomeController;
 use App\Controllers\IntegrationController;
+use App\Controllers\LogisticsController;
 use App\Controllers\MarketplaceController;
 use App\Controllers\MessageController;
 use App\Controllers\NotificationController;
+use App\Controllers\OrderController;
 use App\Controllers\ProducerApiController;
 use App\Controllers\ProfileController;
 use App\Controllers\QuotationController;
 use App\Controllers\RepresentativeController;
 use App\Controllers\RfqController;
+use App\Controllers\SampleController;
 use App\Controllers\ShowroomController;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
@@ -214,6 +217,30 @@ $router->post('/integrations/inquiries/{id}/status', [IntegrationController::cla
 $router->post('/api/v1/producer/products/sync', [ProducerApiController::class, 'syncProducts']);
 $router->get('/api/v1/producer/products', [ProducerApiController::class, 'getProducts']);
 $router->post('/api/v1/embed/inquiry', [ProducerApiController::class, 'embedInquiry']);
+
+// PHASE 8: Sample Requests & Material Evaluations Routes
+$router->get('/samples', [SampleController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/samples/request/{productId}', [SampleController::class, 'requestForm'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/samples/request/{productId}', [SampleController::class, 'storeRequest'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/samples/{id}', [SampleController::class, 'show'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/samples/{id}/status', [SampleController::class, 'updateStatus'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/samples/{id}/evaluate', [SampleController::class, 'evaluate'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 8: Commercial Export Orders & Proforma Invoices Routes
+$router->get('/orders', [OrderController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/orders/create', [OrderController::class, 'create'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/orders/store', [OrderController::class, 'store'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/orders/{id}', [OrderController::class, 'show'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/orders/{id}/status', [OrderController::class, 'updateStatus'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/orders/{id}/proforma', [OrderController::class, 'proforma'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/orders/{id}/milestones/{milestoneId}', [OrderController::class, 'updateMilestone'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 8: Freight Logistics, Quality Inspections & Container Tracking Routes
+$router->get('/logistics', [LogisticsController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/logistics/shipments/store/{orderId}', [LogisticsController::class, 'storeShipment'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/logistics/shipments/{id}/status', [LogisticsController::class, 'updateShipmentStatus'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/logistics/inspections/store/{orderId}', [LogisticsController::class, 'storeInspection'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/track', [LogisticsController::class, 'track']);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);

@@ -109,6 +109,22 @@ $isAdmin = Auth::isAdmin();
                         <a href="<?= url('/network/commissions') ?>" class="nav-dropdown-item">💰 Commission Ledger</a>
                     </div>
                 </li>
+
+                <!-- Orders, Samples & Logistics Dropdown (Phase 8) -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle">
+                        <span>📦 Orders</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="<?= url('/orders') ?>" class="nav-dropdown-item">📑 Commercial Orders</a>
+                        <a href="<?= url('/orders/create') ?>" class="nav-dropdown-item">➕ Draft Purchase Order</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="<?= url('/samples') ?>" class="nav-dropdown-item">🧪 Sample Requests</a>
+                        <a href="<?= url('/logistics') ?>" class="nav-dropdown-item">🚢 Logistics & Containers</a>
+                        <a href="<?= url('/track') ?>" target="_blank" class="nav-dropdown-item">🔍 Public Freight Tracker</a>
+                    </div>
+                </li>
             </ul>
 
             <div class="nav-actions">
