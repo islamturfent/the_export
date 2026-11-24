@@ -153,6 +153,13 @@ $isAdmin = Auth::isAdmin();
                         <span>🌐 Expo</span>
                     </a>
                 </li>
+
+                <!-- Trade Analytics (Phase 13) -->
+                <li>
+                    <a href="<?= url('/analytics') ?>" class="nav-link">
+                        <span>📈 Analytics</span>
+                    </a>
+                </li>
             </ul>
 
             <div class="nav-actions">
@@ -204,6 +211,7 @@ $isAdmin = Auth::isAdmin();
                         </div>
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/profile') ?>" class="nav-dropdown-item">👤 Personal Profile</a>
+                        <a href="<?= url('/analytics') ?>" class="nav-dropdown-item">📈 Market & Traffic Analytics</a>
                         <a href="<?= url('/subscription') ?>" class="nav-dropdown-item" style="color: #f68b1f; font-weight: 700;">💎 Membership & Billing</a>
                         <a href="<?= url('/subscription/promotions') ?>" class="nav-dropdown-item">📢 Sponsored Ad Campaigns</a>
                         <a href="<?= url('/companies/settings') ?>" class="nav-dropdown-item">⚙️ Company Settings</a>

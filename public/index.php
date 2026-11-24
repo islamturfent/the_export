@@ -38,6 +38,7 @@ spl_autoload_register(function (string $class) {
 // Require global helper functions
 require_once __DIR__ . '/../core/helpers.php';
 
+use App\Controllers\AnalyticsController;
 use App\Controllers\ApiController;
 use App\Controllers\AuthController;
 use App\Controllers\AutomationController;
@@ -292,6 +293,10 @@ $router->post('/subscription/invoices/{number}/pay', [SubscriptionController::cl
 $router->get('/subscription/promotions', [SubscriptionController::class, 'promotions'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/subscription/promotions/store', [SubscriptionController::class, 'storePromotion'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/subscription/promotions/{id}/toggle', [SubscriptionController::class, 'togglePromotion'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 13: B2B Market Intelligence, Export Traffic Analytics & Native SVG Reports
+$router->get('/analytics', [AnalyticsController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/analytics/export-csv', [AnalyticsController::class, 'exportCsv'], [AuthMiddleware::class, TenantMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);
