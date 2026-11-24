@@ -11,7 +11,6 @@ use Core\Auth;
 use Core\Controller;
 use Core\Database;
 use Core\Request;
-use Core\Response;
 use Core\Session;
 
 class RepresentativeController extends Controller
@@ -25,7 +24,7 @@ class RepresentativeController extends Controller
         $this->payoutModel = new RepresentativePayout();
     }
 
-    public function directory(Request $request): Response
+    public function directory(Request $request): void
     {
         $q = trim((string)$request->input('q', ''));
         $country = trim((string)$request->input('country', ''));
@@ -64,7 +63,8 @@ class RepresentativeController extends Controller
         $partners = Database::fetchAll($sql, $params);
         $activeCompany = Auth::company();
 
-        return $this->render('representative/directory', [
+        $layout = $activeCompany ? 'layouts/app' : 'layouts/main';
+        $this->render('representative/directory', [
             'title' => 'Distributor, Agent & Regional Partner Directory - THE EXPORT',
             'partners' => $partners,
             'filters' => [
@@ -73,32 +73,34 @@ class RepresentativeController extends Controller
                 'type' => $partnerType
             ],
             'activeCompany' => $activeCompany
-        ]);
+        ], $layout);
     }
 
-    public function agreements(Request $request): Response
+    public function agreements(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $agreements = $this->agreementModel->getByCompany((int)$company['id']);
         $metrics = $this->payoutModel->calculateMetrics((int)$company['id']);
 
-        return $this->render('representative/agreements', [
+        $this->render('representative/agreements', [
             'title' => 'Commercial Agency & Representation Agreements - THE EXPORT',
             'agreements' => $agreements,
             'metrics' => $metrics,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function createAgreement(Request $request): Response
+    public function createAgreement(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $targetRepId = (int)$request->input('rep_id', 0);
@@ -121,37 +123,37 @@ class RepresentativeController extends Controller
             ORDER BY name ASC
         ", [(int)$company['id']]);
 
-        return $this->render('representative/agreement_create', [
+        $this->render('representative/agreement_create', [
             'title' => 'Draft Representation Agreement - THE EXPORT',
             'candidateReps' => $candidateReps,
             'candidateProducers' => $candidateProducers,
             'targetRepId' => $targetRepId,
             'targetProducerId' => $targetProducerId,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function storeAgreement(Request $request): Response
+    public function storeAgreement(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
-        $isRep = ((string)$company['company_type'] === 'agent_representative' || (string)$company['company_type'] === 'distributor');
-        
         $producerCompanyId = (int)$request->input('producer_company_id');
         $repCompanyId = (int)$request->input('representative_company_id');
 
         // Validation of parties
         if ($producerCompanyId <= 0 || $repCompanyId <= 0 || $producerCompanyId === $repCompanyId) {
             Session::flash('error', 'Valid producer and representative companies must be specified.');
-            return $this->redirect('/network/agreements/create');
+            $this->redirect('/network/agreements/create');
+            return;
         }
 
         $agreementType = (string)$request->input('agreement_type', 'non_exclusive');
         $rawCountries = (string)$request->input('authorized_countries', 'DE');
-        $countriesList = array_values(array_filter(array_map('trim', explode(',', strtoupper($rawCountries))))));
+        $countriesList = array_values(array_filter(array_map('trim', explode(',', strtoupper($rawCountries)))));
         if (empty($countriesList)) {
             $countriesList = ['DE'];
         }
@@ -173,7 +175,7 @@ class RepresentativeController extends Controller
             'commission_rate' => $commissionRate,
             'start_date' => $startDate,
             'end_date' => $endDate,
-            'status' => 'active', // Direct active confirmation between consenting B2B partners
+            'status' => 'active',
             'contract_document_url' => $contractUrl ?: null,
             'terms_conditions' => $terms ?: null
         ]);
@@ -193,55 +195,59 @@ class RepresentativeController extends Controller
         }
 
         Session::flash('success', "Commercial representation agreement #{$agreementId} successfully created and active.");
-        return $this->redirect('/network/agreements');
+        $this->redirect('/network/agreements');
     }
 
-    public function respondAgreement(int $id, Request $request): Response
+    public function respondAgreement(int $id, Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $status = (string)$request->input('status');
         $this->agreementModel->updateStatus($id, (int)$company['id'], $status);
 
         Session::flash('success', "Agreement status updated to {$status}.");
-        return $this->redirect('/network/agreements');
+        $this->redirect('/network/agreements');
     }
 
-    public function commissions(Request $request): Response
+    public function commissions(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $payouts = $this->payoutModel->getByCompany((int)$company['id']);
         $metrics = $this->payoutModel->calculateMetrics((int)$company['id']);
         $agreements = $this->agreementModel->getByCompany((int)$company['id']);
 
-        return $this->render('representative/commissions', [
+        $this->render('representative/commissions', [
             'title' => 'Representative Commission Ledger & Payouts - THE EXPORT',
             'payouts' => $payouts,
             'metrics' => $metrics,
             'agreements' => $agreements,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function storePayout(Request $request): Response
+    public function storePayout(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $agreementId = (int)$request->input('agreement_id');
         $agreement = $this->agreementModel->findById($agreementId, (int)$company['id']);
         if (!$agreement) {
             Session::flash('error', 'Valid representation agreement required.');
-            return $this->redirect('/network/commissions');
+            $this->redirect('/network/commissions');
+            return;
         }
 
         $orderRef = trim((string)$request->input('order_reference'));
@@ -252,7 +258,8 @@ class RepresentativeController extends Controller
 
         if (empty($orderRef) || $dealAmount <= 0) {
             Session::flash('error', 'Order reference and positive deal amount required.');
-            return $this->redirect('/network/commissions');
+            $this->redirect('/network/commissions');
+            return;
         }
 
         $this->payoutModel->createPayout([
@@ -269,14 +276,15 @@ class RepresentativeController extends Controller
         ]);
 
         Session::flash('success', "Commission claim for order {$orderRef} recorded successfully ($" . number_format($commissionAmount, 2) . ").");
-        return $this->redirect('/network/commissions');
+        $this->redirect('/network/commissions');
     }
 
-    public function updatePayoutStatus(int $id, Request $request): Response
+    public function updatePayoutStatus(int $id, Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $status = (string)$request->input('status');
@@ -285,6 +293,6 @@ class RepresentativeController extends Controller
         $this->payoutModel->updateStatus($id, (int)$company['id'], $status, $paymentDate);
         Session::flash('success', "Commission payout status updated to {$status}.");
 
-        return $this->redirect('/network/commissions');
+        $this->redirect('/network/commissions');
     }
 }

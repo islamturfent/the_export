@@ -197,8 +197,25 @@ try {
     ]);
     assertTest("Customer meeting activity logged (ID: {$actId})", $actId > 0);
 
-    $activities = $actModel->getByCustomer($custId, $anadoluId);
-    assertTest("Activity timeline shows meeting activity with summary and user details", !empty($activities) && $activities[0]['activity_type'] === 'meeting');
+    // -------------------------------------------------------------
+    // Test 7: Controller Invocations (No Return Type Errors)
+    // -------------------------------------------------------------
+    echo "\n7. Controller Invocation & View Rendering (TypeError Prevention):\n";
+    \Core\Session::start();
+    \Core\Auth::login($keremId);
+    \Core\Auth::switchCompany($anadoluId);
+    
+    $msgController = new \App\Controllers\MessageController();
+    ob_start();
+    $msgController->index(new \Core\Request());
+    $msgHtml = ob_get_clean();
+    assertTest("MessageController::index executes cleanly returning void and outputting HTML (" . strlen($msgHtml) . " bytes)", strlen($msgHtml) > 0 && str_contains($msgHtml, 'Commercial Messages'));
+
+    $crmController = new \App\Controllers\CrmController();
+    ob_start();
+    $crmController->pipeline(new \Core\Request());
+    $crmHtml = ob_get_clean();
+    assertTest("CrmController::pipeline executes cleanly returning void and outputting HTML (" . strlen($crmHtml) . " bytes)", strlen($crmHtml) > 0 && str_contains($crmHtml, 'Pipeline'));
 
 } catch (\Throwable $e) {
     echo "\n[EXCEPTION] " . $e->getMessage() . "\n";

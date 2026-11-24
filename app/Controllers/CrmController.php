@@ -12,7 +12,6 @@ use Core\Auth;
 use Core\Controller;
 use Core\Database;
 use Core\Request;
-use Core\Response;
 use Core\Session;
 
 class CrmController extends Controller
@@ -30,11 +29,12 @@ class CrmController extends Controller
         $this->activityModel = new CrmActivity();
     }
 
-    public function pipeline(Request $request): Response
+    public function pipeline(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $pipeline = $this->dealModel->getPipelineByStages((int)$company['id']);
@@ -54,7 +54,7 @@ class CrmController extends Controller
             WHERE cu.company_id = ?
         ", [(int)$company['id']]);
 
-        return $this->render('crm/pipeline', [
+        $this->render('crm/pipeline', [
             'title' => 'Sales Pipeline & Deals - CRM - THE EXPORT',
             'pipeline' => $pipeline,
             'stages' => CrmDeal::STAGES,
@@ -63,14 +63,15 @@ class CrmController extends Controller
             'customers' => $customers,
             'teamMembers' => $teamMembers,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function updateDealStage(int $id, Request $request): Response
+    public function updateDealStage(int $id, Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $stage = (string)$request->input('stage');
@@ -79,7 +80,8 @@ class CrmController extends Controller
         $deal = $this->dealModel->findById($id, (int)$company['id']);
         if (!$deal) {
             Session::flash('error', 'Deal not found.');
-            return $this->redirect('/crm/pipeline');
+            $this->redirect('/crm/pipeline');
+            return;
         }
 
         $success = $this->dealModel->updateStage($id, (int)$company['id'], $stage, $lostReason);
@@ -89,14 +91,15 @@ class CrmController extends Controller
             Session::flash('error', 'Could not update deal stage.');
         }
 
-        return $this->redirect('/crm/pipeline');
+        $this->redirect('/crm/pipeline');
     }
 
-    public function storeDeal(Request $request): Response
+    public function storeDeal(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $title = trim((string)$request->input('title'));
@@ -110,7 +113,8 @@ class CrmController extends Controller
 
         if (empty($title) || $customerId <= 0) {
             Session::flash('error', 'Deal title and customer are required.');
-            return $this->redirect('/crm/pipeline');
+            $this->redirect('/crm/pipeline');
+            return;
         }
 
         $this->dealModel->create([
@@ -126,14 +130,15 @@ class CrmController extends Controller
         ]);
 
         Session::flash('success', "New deal '{$title}' added to pipeline!");
-        return $this->redirect('/crm/pipeline');
+        $this->redirect('/crm/pipeline');
     }
 
-    public function customers(Request $request): Response
+    public function customers(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $filters = [
@@ -143,25 +148,26 @@ class CrmController extends Controller
 
         $customers = $this->customerModel->getByCompany((int)$company['id'], $filters);
 
-        return $this->render('crm/customers', [
+        $this->render('crm/customers', [
             'title' => 'CRM Customer Directory - THE EXPORT',
             'customers' => $customers,
             'filters' => $filters,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function createCustomer(Request $request): Response
+    public function createCustomer(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $directoryCompanies = Database::fetchAll("
             SELECT id, name, country_code, city
             FROM companies
-            WHERE id != ? AND is_active = 1
+            WHERE id != ? AND status = 'active'
             ORDER BY name ASC
         ", [(int)$company['id']]);
 
@@ -172,25 +178,27 @@ class CrmController extends Controller
             WHERE cu.company_id = ?
         ", [(int)$company['id']]);
 
-        return $this->render('crm/customer_create', [
+        $this->render('crm/customer_create', [
             'title' => 'Add Private Customer - CRM - THE EXPORT',
             'directoryCompanies' => $directoryCompanies,
             'teamMembers' => $teamMembers,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function storeCustomer(Request $request): Response
+    public function storeCustomer(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $customerName = trim((string)$request->input('customer_name'));
         if (empty($customerName)) {
             Session::flash('error', 'Customer or Company name is required.');
-            return $this->redirect('/crm/customers/create');
+            $this->redirect('/crm/customers/create');
+            return;
         }
 
         $targetCompanyId = $request->input('target_company_id') ? (int)$request->input('target_company_id') : null;
@@ -216,20 +224,22 @@ class CrmController extends Controller
         ]);
 
         Session::flash('success', "Customer '{$customerName}' added successfully to your private pool.");
-        return $this->redirect('/crm/customers/' . $customerId);
+        $this->redirect('/crm/customers/' . $customerId);
     }
 
-    public function showCustomer(int $id, Request $request): Response
+    public function showCustomer(int $id, Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $customer = $this->customerModel->findById($id, (int)$company['id']);
         if (!$customer) {
             Session::flash('error', 'Customer not found.');
-            return $this->redirect('/crm/customers');
+            $this->redirect('/crm/customers');
+            return;
         }
 
         $deals = $this->dealModel->getByCustomer($id, (int)$company['id']);
@@ -243,7 +253,7 @@ class CrmController extends Controller
             WHERE cu.company_id = ?
         ", [(int)$company['id']]);
 
-        return $this->render('crm/customer_show', [
+        $this->render('crm/customer_show', [
             'title' => $customer['customer_name'] . ' - Customer 360° - THE EXPORT',
             'customer' => $customer,
             'deals' => $deals,
@@ -252,14 +262,15 @@ class CrmController extends Controller
             'stages' => CrmDeal::STAGES,
             'teamMembers' => $teamMembers,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function tasks(Request $request): Response
+    public function tasks(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $tasks = $this->taskModel->getByCompany((int)$company['id']);
@@ -272,22 +283,23 @@ class CrmController extends Controller
             WHERE cu.company_id = ?
         ", [(int)$company['id']]);
 
-        return $this->render('crm/tasks', [
+        $this->render('crm/tasks', [
             'title' => 'Tasks & Follow-up Reminders - CRM - THE EXPORT',
             'tasks' => $tasks,
             'customers' => $customers,
             'deals' => $deals,
             'teamMembers' => $teamMembers,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function storeTask(Request $request): Response
+    public function storeTask(Request $request): void
     {
         $company = Auth::company();
         $user = Auth::user();
         if (!$company || !$user) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $title = trim((string)$request->input('title'));
@@ -299,7 +311,8 @@ class CrmController extends Controller
 
         if (empty($title) || empty($dueDate)) {
             Session::flash('error', 'Task title and due date are required.');
-            return $this->redirect($request->input('redirect_to', '/crm/tasks'));
+            $this->redirect($request->input('redirect_to', '/crm/tasks'));
+            return;
         }
 
         $this->taskModel->create([
@@ -313,29 +326,31 @@ class CrmController extends Controller
         ]);
 
         Session::flash('success', 'Task reminder created successfully.');
-        return $this->redirect($request->input('redirect_to', '/crm/tasks'));
+        $this->redirect($request->input('redirect_to', '/crm/tasks'));
     }
 
-    public function toggleTask(int $id, Request $request): Response
+    public function toggleTask(int $id, Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $this->taskModel->toggleCompleted($id, (int)$company['id']);
         Session::flash('success', 'Task status updated.');
 
         $redirect = (string)$request->input('redirect_to', '/crm/tasks');
-        return $this->redirect($redirect);
+        $this->redirect($redirect);
     }
 
-    public function storeActivity(int $customerId, Request $request): Response
+    public function storeActivity(int $customerId, Request $request): void
     {
         $company = Auth::company();
         $user = Auth::user();
         if (!$company || !$user) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $summary = trim((string)$request->input('summary'));
@@ -345,7 +360,8 @@ class CrmController extends Controller
 
         if (empty($summary)) {
             Session::flash('error', 'Activity summary is required.');
-            return $this->redirect('/crm/customers/' . $customerId);
+            $this->redirect('/crm/customers/' . $customerId);
+            return;
         }
 
         $this->activityModel->create([
@@ -360,6 +376,6 @@ class CrmController extends Controller
         ]);
 
         Session::flash('success', 'Activity logged on customer timeline.');
-        return $this->redirect('/crm/customers/' . $customerId);
+        $this->redirect('/crm/customers/' . $customerId);
     }
 }

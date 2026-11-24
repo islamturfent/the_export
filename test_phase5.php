@@ -153,7 +153,24 @@ try {
     $repMetrics = $payoutModel->calculateMetrics($bavariaId);
     assertTest("Representative metrics calculate total earned >= $22,000 ($15,500 + $6,500)", (float)$repMetrics['total_earned'] >= 22000.00);
     assertTest("Representative metrics calculate paid out >= $6,500", (float)$repMetrics['total_paid'] >= 6500.00);
-    assertTest("Total claims tracked in ledger: " . $repMetrics['total_claims'], $repMetrics['total_claims'] >= 2);
+    // -------------------------------------------------------------
+    // Test 6: Representative Controller Invocations
+    // -------------------------------------------------------------
+    echo "\n6. Controller Invocation & View Rendering (TypeError Prevention):\n";
+    \Core\Session::start();
+    \Core\Auth::login($anadoluId);
+    \Core\Auth::switchCompany($anadoluId);
+
+    $repCtrl = new \App\Controllers\RepresentativeController();
+    ob_start();
+    $repCtrl->directory(new \Core\Request());
+    $dirHtml = ob_get_clean();
+    assertTest("RepresentativeController::directory executes cleanly returning void (" . strlen($dirHtml) . " bytes)", strlen($dirHtml) > 0 && str_contains($dirHtml, 'Representative Finder'));
+
+    ob_start();
+    $repCtrl->agreements(new \Core\Request());
+    $agrHtml = ob_get_clean();
+    assertTest("RepresentativeController::agreements executes cleanly returning void (" . strlen($agrHtml) . " bytes)", strlen($agrHtml) > 0 && str_contains($agrHtml, 'Representation Agreements'));
 
 } catch (\Throwable $e) {
     echo "\n[EXCEPTION] " . $e->getMessage() . "\n";

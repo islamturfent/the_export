@@ -11,7 +11,6 @@ use Core\Auth;
 use Core\Controller;
 use Core\Database;
 use Core\Request;
-use Core\Response;
 use Core\Session;
 
 class MessageController extends Controller
@@ -25,33 +24,36 @@ class MessageController extends Controller
         $this->messageModel = new Message();
     }
 
-    public function index(Request $request): Response
+    public function index(Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $conversations = $this->conversationModel->getByCompany((int)$company['id']);
 
-        return $this->render('messages/index', [
+        $this->render('messages/index', [
             'title' => 'Direct Commercial Messages - THE EXPORT',
             'conversations' => $conversations,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function show(int $id, Request $request): Response
+    public function show(int $id, Request $request): void
     {
         $company = Auth::company();
         if (!$company) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $conversation = $this->conversationModel->getThread($id, (int)$company['id']);
         if (!$conversation) {
             Session::flash('error', 'Conversation thread not found or access denied.');
-            return $this->redirect('/messages');
+            $this->redirect('/messages');
+            return;
         }
 
         // Mark counterpart messages as read
@@ -60,21 +62,22 @@ class MessageController extends Controller
         $messages = $this->messageModel->getMessages($id);
         $conversations = $this->conversationModel->getByCompany((int)$company['id']);
 
-        return $this->render('messages/show', [
+        $this->render('messages/show', [
             'title' => 'Thread: ' . ($conversation['subject'] ?? 'Message') . ' - THE EXPORT',
             'conversation' => $conversation,
             'messages' => $messages,
             'conversations' => $conversations,
             'activeCompany' => $company
-        ]);
+        ], 'layouts/app');
     }
 
-    public function start(Request $request): Response
+    public function start(Request $request): void
     {
         $company = Auth::company();
         $user = Auth::user();
         if (!$company || !$user) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $targetCompanyId = (int)$request->input('target_company_id');
@@ -85,14 +88,16 @@ class MessageController extends Controller
 
         if ($targetCompanyId <= 0 || $targetCompanyId === (int)$company['id']) {
             Session::flash('error', 'Invalid target company selected.');
-            return $this->redirect('/messages');
+            $this->redirect('/messages');
+            return;
         }
 
         // Verify target company exists
         $targetCompany = Database::fetchOne("SELECT id, name FROM companies WHERE id = ?", [$targetCompanyId]);
         if (!$targetCompany) {
             Session::flash('error', 'Counterpart company does not exist.');
-            return $this->redirect('/messages');
+            $this->redirect('/messages');
+            return;
         }
 
         $convId = $this->conversationModel->findOrCreate(
@@ -121,21 +126,23 @@ class MessageController extends Controller
         }
 
         Session::flash('success', 'Conversation thread opened.');
-        return $this->redirect('/messages/' . $convId);
+        $this->redirect('/messages/' . $convId);
     }
 
-    public function send(int $id, Request $request): Response
+    public function send(int $id, Request $request): void
     {
         $company = Auth::company();
         $user = Auth::user();
         if (!$company || !$user) {
-            return $this->redirect('/dashboard');
+            $this->redirect('/dashboard');
+            return;
         }
 
         $conversation = $this->conversationModel->getThread($id, (int)$company['id']);
         if (!$conversation) {
             Session::flash('error', 'Conversation not found.');
-            return $this->redirect('/messages');
+            $this->redirect('/messages');
+            return;
         }
 
         $messageText = trim((string)$request->input('message', ''));
@@ -143,7 +150,8 @@ class MessageController extends Controller
 
         if (empty($messageText) && empty($attachmentUrl)) {
             Session::flash('error', 'Cannot send an empty message.');
-            return $this->redirect('/messages/' . $id);
+            $this->redirect('/messages/' . $id);
+            return;
         }
 
         $this->messageModel->send(
@@ -168,6 +176,6 @@ class MessageController extends Controller
             );
         }
 
-        return $this->redirect('/messages/' . $id);
+        $this->redirect('/messages/' . $id);
     }
 }
