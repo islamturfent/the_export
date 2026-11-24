@@ -49,4 +49,18 @@ return [
     'active_tenant' => 'Mevcut Firma Çalışma Alanı',
     'switch' => 'Değiştir',
     'demo_login_hint' => 'Hızlı Demo Girişleri: admin@theexport.com, supplier@anadoluexport.com, buyer@globaltrade.de (Şifre: Secret123!)',
+
+    // Phase 1 Ek Çevirileri
+    'forgot_password' => 'Şifremi Unuttum',
+    'reset_password' => 'Şifreyi Sıfırla',
+    'send_reset_link' => 'Şifre Sıfırlama Bağlantısı Gönder',
+    'user_profile' => 'Kullanıcı Profilim',
+    'create_company' => 'Yeni Firma Oluştur',
+    'company_settings' => 'Firma Ayarları',
+    'team_members' => 'Ekip ve Roller',
+    'invite_team_member' => 'Ekip Üyesi Davet Et',
+    'verify_company' => 'Firma Doğrulama Başvurusu',
+    'claim_company' => 'Firma Sahiplenme Talebi',
+    'duplicate_warning' => 'Benzer Kayıtlı Firma Bulundu',
+    'secondary_business_types' => 'Ek Faaliyet Alanları',
 ];

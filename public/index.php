@@ -40,8 +40,10 @@ require_once __DIR__ . '/../core/helpers.php';
 
 use App\Controllers\ApiController;
 use App\Controllers\AuthController;
+use App\Controllers\CompanyController;
 use App\Controllers\DashboardController;
 use App\Controllers\HomeController;
+use App\Controllers\ProfileController;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
 use App\Middlewares\TenantMiddleware;
@@ -64,15 +66,45 @@ $router->get('/locale', [HomeController::class, 'setLocale']);
 // Authentication Routes
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login'], [CsrfMiddleware::class]);
-
 $router->get('/register', [AuthController::class, 'showRegister']);
 $router->post('/register', [AuthController::class, 'register'], [CsrfMiddleware::class]);
-
 $router->get('/logout', [AuthController::class, 'logout']);
+
+// Password Recovery & Email Verification (Phase 1)
+$router->get('/forgot-password', [AuthController::class, 'showForgotPassword']);
+$router->post('/forgot-password', [AuthController::class, 'sendPasswordReset'], [CsrfMiddleware::class]);
+$router->get('/reset-password/{token}', [AuthController::class, 'showResetPassword']);
+$router->post('/reset-password', [AuthController::class, 'updatePassword'], [CsrfMiddleware::class]);
+$router->get('/verify-email/{token}', [AuthController::class, 'verifyEmail']);
+
+// Invitation Acceptance Flow
+$router->get('/accept-invite/{token}', [CompanyController::class, 'acceptInvite']);
+$router->post('/accept-invite', [CompanyController::class, 'processAcceptInvite'], [CsrfMiddleware::class]);
+
+// User Profile Routes (Phase 1)
+$router->get('/profile', [ProfileController::class, 'index'], [AuthMiddleware::class]);
+$router->post('/profile/update', [ProfileController::class, 'update'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/profile/change-password', [ProfileController::class, 'changePassword'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->get('/profile/verify-email', [ProfileController::class, 'requestEmailVerification'], [AuthMiddleware::class]);
 
 // Tenant Protected Routes (Multi-tenant RBAC)
 $router->get('/dashboard', [DashboardController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/dashboard/switch-company', [DashboardController::class, 'switchCompany'], [AuthMiddleware::class, CsrfMiddleware::class]);
+
+// Company Management Routes (Phase 1)
+$router->get('/companies/create', [CompanyController::class, 'create'], [AuthMiddleware::class]);
+$router->post('/companies/store', [CompanyController::class, 'store'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->get('/companies/settings', [CompanyController::class, 'settings'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/companies/settings', [CompanyController::class, 'updateSettings'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/companies/members', [CompanyController::class, 'members'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/companies/members/invite', [CompanyController::class, 'invite'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/companies/members/cancel-invite', [CompanyController::class, 'cancelInvite'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/companies/members/update-role', [CompanyController::class, 'updateMemberRole'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/companies/members/remove', [CompanyController::class, 'removeMember'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/companies/verification', [CompanyController::class, 'verification'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/companies/verification', [CompanyController::class, 'submitVerification'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/companies/claim/{slug}', [CompanyController::class, 'claim'], [AuthMiddleware::class]);
+$router->post('/companies/claim', [CompanyController::class, 'submitClaim'], [AuthMiddleware::class, CsrfMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);

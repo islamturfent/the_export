@@ -16,7 +16,7 @@
             <div class="form-group">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
                     <label class="form-label" for="login-password" style="margin-bottom: 0;"><?= __('password') ?></label>
-                    <a href="#" style="font-size: 0.8rem; color: var(--brand-primary);">Forgot?</a>
+                    <a href="<?= url('/forgot-password') ?>" style="font-size: 0.8rem; color: var(--brand-primary);"><?= __('forgot_password') ?>?</a>
                 </div>
                 <input type="password" id="login-password" name="password" class="form-control" required placeholder="••••••••">
             </div>

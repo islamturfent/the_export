@@ -49,4 +49,18 @@ return [
     'active_tenant' => 'Current Workspace',
     'switch' => 'Switch',
     'demo_login_hint' => 'Quick Demo Logins: admin@theexport.com, supplier@anadoluexport.com, buyer@globaltrade.de (Password: Secret123!)',
+    
+    // Phase 1 Additional Strings
+    'forgot_password' => 'Forgot Password',
+    'reset_password' => 'Reset Password',
+    'send_reset_link' => 'Send Password Reset Link',
+    'user_profile' => 'My User Profile',
+    'create_company' => 'Establish New Company',
+    'company_settings' => 'Company Settings',
+    'team_members' => 'Team & Roles',
+    'invite_team_member' => 'Invite Team Member',
+    'verify_company' => 'Company Verification',
+    'claim_company' => 'Claim Company Ownership',
+    'duplicate_warning' => 'Potential Existing Company Found',
+    'secondary_business_types' => 'Additional Operational Types',
 ];

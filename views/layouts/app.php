@@ -8,6 +8,7 @@ $authUser = Auth::user();
 $authCompany = Auth::company();
 $userCompanies = Auth::userCompanies();
 $role = Auth::role();
+$isAdmin = Auth::isAdmin();
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($currentLocale) ?>" data-theme="light">
@@ -32,12 +33,22 @@ $role = Auth::role();
                 <span class="brand-badge"><?= strtoupper(e($role ?? 'member')) ?></span>
             </a>
 
+            <!-- Subnav / Primary Actions -->
+            <ul class="nav-links">
+                <li><a href="<?= url('/dashboard') ?>" class="nav-link">Dashboard</a></li>
+                <li><a href="<?= url('/companies/members') ?>" class="nav-link"><?= __('team_members') ?></a></li>
+                <?php if ($isAdmin): ?>
+                    <li><a href="<?= url('/companies/settings') ?>" class="nav-link">Settings</a></li>
+                    <li><a href="<?= url('/companies/verification') ?>" class="nav-link">Verification</a></li>
+                <?php endif; ?>
+                <li><a href="<?= url('/companies/create') ?>" class="nav-link" style="color: #60a5fa;">+ New Company</a></li>
+            </ul>
+
             <div class="nav-actions">
                 <!-- Multi-Tenant Company Switcher -->
                 <?php if (count($userCompanies) > 1): ?>
                     <form action="<?= url('/dashboard/switch-company') ?>" method="POST" style="display:inline-flex; align-items:center; gap: 6px;">
                         <?= csrf_field() ?>
-                        <label for="company-switch-select" style="font-size: 0.8rem; color: #94a3b8; display:none;"><?= __('switch_company') ?>:</label>
                         <select name="company_id" id="company-switch-select" class="tenant-select" style="background:#1e293b; color:#fff; border-color:#334155; font-weight:600;">
                             <?php foreach ($userCompanies as $uc): ?>
                                 <option value="<?= (int)$uc['id'] ?>" <?= (int)$uc['id'] === (int)($authCompany['id'] ?? 0) ? 'selected' : '' ?>>
@@ -62,9 +73,11 @@ $role = Auth::role();
                 <!-- Theme Toggle -->
                 <button type="button" id="theme-toggle" class="btn btn-outline btn-sm" style="padding: 4px 8px;" title="Toggle Theme">🌙</button>
 
-                <span style="font-size: 0.85rem; color: #e2e8f0;">
-                    👤 <?= e($authUser['first_name'] . ' ' . $authUser['last_name']) ?>
-                </span>
+                <!-- Profile Link -->
+                <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile">
+                    👤 <?= e($authUser['first_name'] ?? 'User') ?>
+                </a>
+
                 <a href="<?= url('/logout') ?>" class="btn btn-outline btn-sm"><?= __('logout') ?></a>
             </div>
         </div>
