@@ -57,6 +57,15 @@ class Database
         return (bool)self::query($sql, $params);
     }
 
+    public static function insert(string $table, array $data): int
+    {
+        $columns = implode(', ', array_map(fn($col) => "`{$col}`", array_keys($data)));
+        $placeholders = implode(', ', array_fill(0, count($data), '?'));
+        $sql = "INSERT INTO `{$table}` ({$columns}) VALUES ({$placeholders})";
+        self::query($sql, array_values($data));
+        return self::lastInsertId();
+    }
+
     public static function lastInsertId(): int
     {
         return (int)self::getConnection()->lastInsertId();

@@ -40,6 +40,7 @@ require_once __DIR__ . '/../core/helpers.php';
 
 use App\Controllers\ApiController;
 use App\Controllers\AuthController;
+use App\Controllers\AutomationController;
 use App\Controllers\BatchCatalogController;
 use App\Controllers\CatalogController;
 use App\Controllers\CompanyController;
@@ -255,6 +256,18 @@ $router->get('/finance/disputes', [FinanceController::class, 'disputes'], [AuthM
 $router->get('/finance/disputes/create/{orderId}', [FinanceController::class, 'createDispute'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/finance/disputes/store/{orderId}', [FinanceController::class, 'storeDispute'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/finance/disputes/{id}/settle', [FinanceController::class, 'settleDispute'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 10: Autonomous B2B Workflows, Automated Lead Routing & Match Radar
+$router->get('/automation', [AutomationController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/automation/rules/create', [AutomationController::class, 'createRule'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/automation/rules/store', [AutomationController::class, 'storeRule'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/automation/rules/{id}/toggle', [AutomationController::class, 'toggleRule'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/automation/rules/{id}/delete', [AutomationController::class, 'deleteRule'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/automation/triggers/store', [AutomationController::class, 'storeTrigger'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/automation/triggers/{id}/toggle', [AutomationController::class, 'toggleTrigger'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/automation/triggers/{id}/delete', [AutomationController::class, 'deleteTrigger'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/automation/scan-matches', [AutomationController::class, 'scanMatches'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/automation/run-cycle', [AutomationController::class, 'runCycle'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);

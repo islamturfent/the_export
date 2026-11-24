@@ -139,6 +139,13 @@ $isAdmin = Auth::isAdmin();
                         <a href="<?= url('/finance/disputes') ?>" class="nav-dropdown-item">⚖️ Dispute Resolution</a>
                     </div>
                 </li>
+
+                <!-- Trade Automations & Workflows (Phase 10) -->
+                <li>
+                    <a href="<?= url('/automation') ?>" class="nav-link" style="color: #f68b1f; font-weight: 700;">
+                        <span>⚡ Automations</span>
+                    </a>
+                </li>
             </ul>
 
             <div class="nav-actions">
