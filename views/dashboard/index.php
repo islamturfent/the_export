@@ -136,17 +136,17 @@
                         <span><strong>PHASE 1:</strong> User, Company & Multi-tenant Permission System (Profiles, verification, invites)</span>
                         <span style="color: var(--brand-primary); font-weight: 600;">Next Stage</span>
                     </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--border-color); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
                         <span><strong>PHASE 2:</strong> Company Profiles, Dynamic Product Catalog & Search Engine</span>
-                        <span style="color: var(--text-muted);">Upcoming</span>
+                        <span class="badge badge-verified">Completed</span>
                     </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--border-color); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
                         <span><strong>PHASE 3:</strong> RFQ (Alım Talepleri) & Quotation Negotiation Workflow</span>
-                        <span style="color: var(--text-muted);">Upcoming</span>
+                        <span class="badge badge-verified">Completed</span>
                     </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--border-color); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
                         <span><strong>PHASE 4:</strong> Messaging, Real-time CRM & Sales Pipeline (Lead &rarr; Won/Lost)</span>
-                        <span style="color: var(--text-muted);">Upcoming</span>
+                        <span class="badge badge-verified">Active</span>
                     </div>
                     <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--border-color); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
                         <span><strong>PHASE 5-14:</strong> Representation Network, API/Webhooks, Logistics, AI Agents, Mobile API</span>

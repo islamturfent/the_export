@@ -39,6 +39,8 @@ $isAdmin = Auth::isAdmin();
                 <li><a href="<?= url('/marketplace') ?>" class="nav-link">Marketplace</a></li>
                 <li><a href="<?= url('/rfq') ?>" class="nav-link">RFQ Hub</a></li>
                 <li><a href="<?= url('/catalog') ?>" class="nav-link">Catalog</a></li>
+                <li><a href="<?= url('/messages') ?>" class="nav-link">💬 Messages</a></li>
+                <li><a href="<?= url('/crm/pipeline') ?>" class="nav-link">📊 CRM Pipeline</a></li>
                 <li><a href="<?= url('/my-rfqs') ?>" class="nav-link">My RFQs</a></li>
                 <li><a href="<?= url('/my-quotes') ?>" class="nav-link">My Quotes</a></li>
                 <li><a href="<?= url('/companies/members') ?>" class="nav-link"><?= __('team_members') ?></a></li>

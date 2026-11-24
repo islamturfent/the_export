@@ -24,7 +24,16 @@
                 </div>
             </div>
 
-            <div style="display: flex; gap: 0.75rem;">
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+                <form action="<?= url('/messages/start') ?>" method="POST" style="margin: 0;">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="target_company_id" value="<?= (int)$company['id'] ?>">
+                    <input type="hidden" name="context_type" value="direct">
+                    <input type="hidden" name="subject" value="Commercial Sourcing Inquiry with <?= e($company['name']) ?>">
+                    <button type="submit" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
+                        💬 Contact Supplier
+                    </button>
+                </form>
                 <a href="#catalog" class="btn btn-primary">Browse Catalog (<?= count($products) ?>)</a>
             </div>
         </div>

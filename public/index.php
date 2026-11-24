@@ -42,9 +42,11 @@ use App\Controllers\ApiController;
 use App\Controllers\AuthController;
 use App\Controllers\CatalogController;
 use App\Controllers\CompanyController;
+use App\Controllers\CrmController;
 use App\Controllers\DashboardController;
 use App\Controllers\HomeController;
 use App\Controllers\MarketplaceController;
+use App\Controllers\MessageController;
 use App\Controllers\NotificationController;
 use App\Controllers\ProfileController;
 use App\Controllers\QuotationController;
@@ -151,6 +153,25 @@ $router->get('/my-quotes', [QuotationController::class, 'myQuotes'], [AuthMiddle
 $router->get('/notifications', [NotificationController::class, 'index'], [AuthMiddleware::class]);
 $router->post('/notifications/read/{id}', [NotificationController::class, 'markRead'], [AuthMiddleware::class, CsrfMiddleware::class]);
 $router->post('/notifications/read-all', [NotificationController::class, 'markAllRead'], [AuthMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 4: Direct Messaging & Conversations Routes
+$router->get('/messages', [MessageController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/messages/{id}', [MessageController::class, 'show'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/messages/{id}/send', [MessageController::class, 'send'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/messages/start', [MessageController::class, 'start'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 4: Private Tenant CRM Pipeline, Customers & Tasks Routes
+$router->get('/crm/pipeline', [CrmController::class, 'pipeline'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/crm/deals/store', [CrmController::class, 'storeDeal'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/crm/deals/{id}/stage', [CrmController::class, 'updateDealStage'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/crm/customers', [CrmController::class, 'customers'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/crm/customers/create', [CrmController::class, 'createCustomer'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/crm/customers/store', [CrmController::class, 'storeCustomer'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/crm/customers/{id}', [CrmController::class, 'showCustomer'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/crm/customers/{id}/activities', [CrmController::class, 'storeActivity'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/crm/tasks', [CrmController::class, 'tasks'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/crm/tasks/store', [CrmController::class, 'storeTask'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/crm/tasks/{id}/toggle', [CrmController::class, 'toggleTask'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);

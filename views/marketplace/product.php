@@ -150,7 +150,18 @@
 
                 <!-- Commercial Call To Actions -->
                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                    <a href="<?= url('/showroom/' . e($product['company_slug'])) ?>" class="btn btn-primary" style="width: 100%;">
+                    <form action="<?= url('/messages/start') ?>" method="POST" style="margin: 0;">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="target_company_id" value="<?= (int)$product['company_id'] ?>">
+                        <input type="hidden" name="context_type" value="product">
+                        <input type="hidden" name="context_id" value="<?= (int)$product['id'] ?>">
+                        <input type="hidden" name="subject" value="Commercial Inquiry: <?= e($product['title']) ?>">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            💬 Send Direct Product Inquiry
+                        </button>
+                    </form>
+
+                    <a href="<?= url('/showroom/' . e($product['company_slug'])) ?>" class="btn btn-outline" style="width: 100%;">
                         🏢 Visit Verified Showroom &rarr;
                     </a>
 

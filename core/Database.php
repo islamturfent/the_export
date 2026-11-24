@@ -52,6 +52,11 @@ class Database
         return $res ?: null;
     }
 
+    public static function execute(string $sql, array $params = []): bool
+    {
+        return (bool)self::query($sql, $params);
+    }
+
     public static function lastInsertId(): int
     {
         return (int)self::getConnection()->lastInsertId();
