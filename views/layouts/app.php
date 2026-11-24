@@ -204,6 +204,8 @@ $isAdmin = Auth::isAdmin();
                         </div>
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/profile') ?>" class="nav-dropdown-item">👤 Personal Profile</a>
+                        <a href="<?= url('/subscription') ?>" class="nav-dropdown-item" style="color: #f68b1f; font-weight: 700;">💎 Membership & Billing</a>
+                        <a href="<?= url('/subscription/promotions') ?>" class="nav-dropdown-item">📢 Sponsored Ad Campaigns</a>
                         <a href="<?= url('/companies/settings') ?>" class="nav-dropdown-item">⚙️ Company Settings</a>
                         <a href="<?= url('/companies/members') ?>" class="nav-dropdown-item">👥 Team Members (RBAC)</a>
                         <a href="<?= url('/companies/verification') ?>" class="nav-dropdown-item">🛡️ Verification Badge</a>

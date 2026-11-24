@@ -63,6 +63,7 @@ use App\Controllers\RepresentativeController;
 use App\Controllers\RfqController;
 use App\Controllers\SampleController;
 use App\Controllers\ShowroomController;
+use App\Controllers\SubscriptionController;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
 use App\Middlewares\TenantMiddleware;
@@ -280,6 +281,17 @@ $router->get('/expo', [ExhibitionController::class, 'index']);
 $router->get('/expo/{slug}', [ExhibitionController::class, 'show']);
 $router->get('/expo/{slug}/hall/{hallCode}', [ExhibitionController::class, 'hall']);
 $router->get('/expo/{slug}/booth/{boothNumber}', [ExhibitionController::class, 'booth']);
+
+// PHASE 12: Manufacturer B2B Subscriptions, Billing, Invoices & Sponsored Promotions
+$router->get('/subscription', [SubscriptionController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/subscription/plans', [SubscriptionController::class, 'plans'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/subscription/change', [SubscriptionController::class, 'changePlan'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/subscription/invoices', [SubscriptionController::class, 'invoices'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/subscription/invoices/{number}', [SubscriptionController::class, 'showInvoice'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/subscription/invoices/{number}/pay', [SubscriptionController::class, 'payInvoice'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/subscription/promotions', [SubscriptionController::class, 'promotions'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/subscription/promotions/store', [SubscriptionController::class, 'storePromotion'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/subscription/promotions/{id}/toggle', [SubscriptionController::class, 'togglePromotion'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);
