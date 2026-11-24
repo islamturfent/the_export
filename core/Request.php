@@ -13,11 +13,11 @@ class Request
     private string $uri;
     private string $method;
 
-    public function __construct()
+    public function __construct(array $post = [], array $get = [], array $server = [])
     {
-        $this->get = $_GET;
-        $this->post = $_POST;
-        $this->server = $_SERVER;
+        $this->post = !empty($post) ? $post : $_POST;
+        $this->get = !empty($get) ? $get : $_GET;
+        $this->server = !empty($server) ? $server : $_SERVER;
 
         $rawBody = file_get_contents('php://input');
         $decoded = json_decode($rawBody, true);
@@ -34,6 +34,26 @@ class Request
 
         $this->uri = '/' . trim($requestUri, '/');
         $this->method = strtoupper($this->server['REQUEST_METHOD'] ?? 'GET');
+    }
+
+    public function header(string $key, ?string $default = null): ?string
+    {
+        $normalized = 'HTTP_' . strtoupper(str_replace('-', '_', $key));
+        if (isset($this->server[$normalized])) {
+            return (string)$this->server[$normalized];
+        }
+        if (isset($this->server[$key])) {
+            return (string)$this->server[$key];
+        }
+        if (function_exists('getallheaders')) {
+            $headers = getallheaders();
+            foreach ($headers as $hKey => $val) {
+                if (strcasecmp($hKey, $key) === 0) {
+                    return (string)$val;
+                }
+            }
+        }
+        return $default;
     }
 
     public function getMethod(): string

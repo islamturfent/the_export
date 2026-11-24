@@ -14,7 +14,10 @@ $authCompany = Auth::company();
 <html lang="<?= e($currentLocale) ?>" dir="<?= $currentLocale === 'ar' ? 'rtl' : 'ltr' ?>" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0c2340">
+    <link rel="manifest" href="<?= url('/manifest.json') ?>">
+    <link rel="apple-touch-icon" href="<?= asset('icons/icon-192.svg') ?>">
     <?= Seo::renderHead(['title' => $title ?? __('app_name')]) ?>
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
 </head>

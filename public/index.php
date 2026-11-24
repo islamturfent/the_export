@@ -55,6 +55,7 @@ use App\Controllers\LocalizationController;
 use App\Controllers\LogisticsController;
 use App\Controllers\MarketplaceController;
 use App\Controllers\MessageController;
+use App\Controllers\MobileApiController;
 use App\Controllers\NotificationController;
 use App\Controllers\OrderController;
 use App\Controllers\ProducerApiController;
@@ -298,7 +299,18 @@ $router->post('/subscription/promotions/{id}/toggle', [SubscriptionController::c
 $router->get('/analytics', [AnalyticsController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->get('/analytics/export-csv', [AnalyticsController::class, 'exportCsv'], [AuthMiddleware::class, TenantMiddleware::class]);
 
-// API Endpoints (For Flutter Mobile & Webhooks/Integrations)
+// PHASE 14: Mobile Optimization, PWA & Flutter Mobile REST Sync API Engine
+$router->post('/api/v1/mobile/login', [MobileApiController::class, 'login']);
+$router->get('/api/v1/mobile/bootstrap', [MobileApiController::class, 'bootstrap']);
+$router->get('/api/v1/mobile/leads', [MobileApiController::class, 'leads']);
+$router->get('/api/v1/mobile/rfqs', [MobileApiController::class, 'rfqs']);
+$router->post('/api/v1/mobile/rfqs/{id}/quote', [MobileApiController::class, 'quoteRfq']);
+$router->get('/api/v1/mobile/orders', [MobileApiController::class, 'orders']);
+$router->get('/api/v1/mobile/analytics', [MobileApiController::class, 'analytics']);
+$router->post('/api/v1/mobile/device', [MobileApiController::class, 'registerDevice']);
+$router->post('/api/v1/mobile/logout', [MobileApiController::class, 'logout']);
+
+// API Endpoints (General Health & Webhooks)
 $router->get('/api/v1/health', [ApiController::class, 'health']);
 $router->get('/api/v1/tenant', [ApiController::class, 'tenant']);
 

@@ -14,8 +14,11 @@ $isAdmin = Auth::isAdmin();
 <html lang="<?= e($currentLocale) ?>" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0c2340">
     <title><?= e($title ?? __('dashboard')) ?></title>
+    <link rel="manifest" href="<?= url('/manifest.json') ?>">
+    <link rel="apple-touch-icon" href="<?= asset('icons/icon-192.svg') ?>">
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
 </head>
 <body>
@@ -223,9 +226,70 @@ $isAdmin = Auth::isAdmin();
                         <a href="<?= url('/logout') ?>" class="nav-dropdown-item" style="color: #f87171;">🚪 Sign Out</a>
                     </div>
                 </div>
+                <!-- Mobile Hamburger Button -->
+                <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" title="Open Navigation Menu" aria-label="Toggle Navigation">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
             </div>
         </div>
     </header>
+
+    <!-- Mobile Drawer & Overlay (Phase 14) -->
+    <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+        <div class="mobile-drawer-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f68b1f" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <strong style="color: #ffffff; font-size: 1.1rem; letter-spacing: -0.02em;">THE EXPORT</strong>
+            </div>
+            <button type="button" id="mobile-drawer-close" style="background: none; border: none; color: #94a3b8; font-size: 1.4rem; cursor: pointer; padding: 4px;">&times;</button>
+        </div>
+        <div class="mobile-drawer-body">
+            <a href="<?= url('/dashboard') ?>" class="mobile-nav-item">🏠 Dashboard</a>
+            <a href="<?= url('/marketplace') ?>" class="mobile-nav-item">🌐 Marketplace</a>
+            <a href="<?= url('/rfqs') ?>" class="mobile-nav-item">📋 RFQ Sourcing Hub</a>
+            <a href="<?= url('/catalog') ?>" class="mobile-nav-item">📦 Products & Catalog</a>
+            <a href="<?= url('/messages') ?>" class="mobile-nav-item">💬 Direct Messages</a>
+            <a href="<?= url('/crm/pipeline') ?>" class="mobile-nav-item">📊 Sales Pipeline (CRM)</a>
+            <a href="<?= url('/orders') ?>" class="mobile-nav-item">📑 Purchase Orders</a>
+            <a href="<?= url('/finance') ?>" class="mobile-nav-item">💳 Wallet & Escrow</a>
+            <a href="<?= url('/automation') ?>" class="mobile-nav-item highlight">⚡ Trade Automations</a>
+            <a href="<?= url('/analytics') ?>" class="mobile-nav-item">📈 Market Analytics</a>
+            <a href="<?= url('/expo') ?>" target="_blank" class="mobile-nav-item">🌐 Virtual Trade Expo</a>
+            
+            <div class="mobile-drawer-divider"></div>
+            
+            <a href="<?= url('/subscription') ?>" class="mobile-nav-item" style="color: #f68b1f;">💎 Membership & Billing</a>
+            <a href="<?= url('/profile') ?>" class="mobile-nav-item">👤 Personal Profile</a>
+            <a href="<?= url('/companies/settings') ?>" class="mobile-nav-item">⚙️ Company Settings</a>
+            <a href="<?= url('/integrations') ?>" class="mobile-nav-item">⚡ API & Webhooks</a>
+            <a href="<?= url('/logout') ?>" class="mobile-nav-item" style="color: #f87171;">🚪 Sign Out</a>
+        </div>
+    </aside>
+
+    <!-- Mobile Quick Bottom Bar (Phase 14 Native-Like App Feel) -->
+    <nav class="mobile-bottom-nav" aria-label="Quick Actions">
+        <a href="<?= url('/dashboard') ?>" class="mobile-bottom-item">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="<?= url('/rfqs') ?>" class="mobile-bottom-item">
+            <span class="icon">📋</span>
+            <span>RFQs</span>
+        </a>
+        <a href="<?= url('/messages') ?>" class="mobile-bottom-item">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="<?= url('/crm/pipeline') ?>" class="mobile-bottom-item">
+            <span class="icon">📊</span>
+            <span>CRM</span>
+        </a>
+        <a href="<?= url('/automation') ?>" class="mobile-bottom-item" style="color: #f68b1f;">
+            <span class="icon">⚡</span>
+            <span>Auto</span>
+        </a>
+    </nav>
 
     <!-- Main Content Area -->
     <main style="flex: 1;">

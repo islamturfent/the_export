@@ -43,4 +43,42 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => alert.remove(), 400);
         }, 6000);
     });
+
+    // 4. Mobile Navigation Drawer Toggle
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+    const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+
+    function toggleMobileDrawer(open) {
+        if (!mobileDrawer) return;
+        if (open) {
+            mobileDrawer.classList.add('open');
+            if (mobileDrawerOverlay) mobileDrawerOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        } else {
+            mobileDrawer.classList.remove('open');
+            if (mobileDrawerOverlay) mobileDrawerOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', () => toggleMobileDrawer(true));
+    }
+    if (mobileDrawerClose) {
+        mobileDrawerClose.addEventListener('click', () => toggleMobileDrawer(false));
+    }
+    if (mobileDrawerOverlay) {
+        mobileDrawerOverlay.addEventListener('click', () => toggleMobileDrawer(false));
+    }
+
+    // 5. Register PWA Service Worker
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch((err) => {
+                console.log('SW registration note:', err);
+            });
+        });
+    }
 });
