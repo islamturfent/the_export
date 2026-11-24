@@ -36,6 +36,9 @@ $isAdmin = Auth::isAdmin();
             <!-- Subnav / Primary Actions -->
             <ul class="nav-links">
                 <li><a href="<?= url('/dashboard') ?>" class="nav-link">Dashboard</a></li>
+                <li><a href="<?= url('/marketplace') ?>" class="nav-link">Marketplace</a></li>
+                <li><a href="<?= url('/catalog') ?>" class="nav-link">Catalog</a></li>
+                <li><a href="<?= url('/favorites') ?>" class="nav-link" title="My Favorites">❤️ Saved</a></li>
                 <li><a href="<?= url('/companies/members') ?>" class="nav-link"><?= __('team_members') ?></a></li>
                 <?php if ($isAdmin): ?>
                     <li><a href="<?= url('/companies/settings') ?>" class="nav-link">Settings</a></li>
