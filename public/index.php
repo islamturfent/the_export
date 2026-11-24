@@ -46,9 +46,11 @@ use App\Controllers\CatalogController;
 use App\Controllers\CompanyController;
 use App\Controllers\CrmController;
 use App\Controllers\DashboardController;
+use App\Controllers\ExhibitionController;
 use App\Controllers\FinanceController;
 use App\Controllers\HomeController;
 use App\Controllers\IntegrationController;
+use App\Controllers\LocalizationController;
 use App\Controllers\LogisticsController;
 use App\Controllers\MarketplaceController;
 use App\Controllers\MessageController;
@@ -268,6 +270,16 @@ $router->post('/automation/triggers/{id}/toggle', [AutomationController::class, 
 $router->post('/automation/triggers/{id}/delete', [AutomationController::class, 'deleteTrigger'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/automation/scan-matches', [AutomationController::class, 'scanMatches'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/automation/run-cycle', [AutomationController::class, 'runCycle'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 11: Multi-Currency Live Converter, Multilingual Expansion (TR, EN, DE, FR, ES, AR), Global SEO & Virtual Trade Pavilions
+$router->get('/lang/{lang}', [LocalizationController::class, 'setLanguage']);
+$router->get('/currency/{curr}', [LocalizationController::class, 'setCurrency']);
+$router->get('/sitemap.xml', [LocalizationController::class, 'sitemap']);
+
+$router->get('/expo', [ExhibitionController::class, 'index']);
+$router->get('/expo/{slug}', [ExhibitionController::class, 'show']);
+$router->get('/expo/{slug}/hall/{hallCode}', [ExhibitionController::class, 'hall']);
+$router->get('/expo/{slug}/booth/{boothNumber}', [ExhibitionController::class, 'booth']);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);

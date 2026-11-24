@@ -2,17 +2,20 @@
 
 use Core\Auth;
 use Core\I18n;
+use Core\Seo;
+use App\Models\CurrencyConverter;
 
 $currentLocale = I18n::getLocale();
+$userCurrency = CurrencyConverter::getUserCurrency();
 $authUser = Auth::user();
 $authCompany = Auth::company();
 ?>
 <!DOCTYPE html>
-<html lang="<?= e($currentLocale) ?>" data-theme="light">
+<html lang="<?= e($currentLocale) ?>" dir="<?= $currentLocale === 'ar' ? 'rtl' : 'ltr' ?>" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($title ?? __('app_name')) ?></title>
+    <?= Seo::renderHead(['title' => $title ?? __('app_name')]) ?>
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
 </head>
 <body>
@@ -34,15 +37,28 @@ $authCompany = Auth::company();
                 <li><a href="<?= url('/') ?>" class="nav-link"><?= __('nav_home') ?></a></li>
                 <li><a href="<?= url('/marketplace') ?>" class="nav-link"><?= __('nav_marketplace') ?></a></li>
                 <li><a href="<?= url('/rfq') ?>" class="nav-link">RFQ Hub</a></li>
+                <li><a href="<?= url('/expo') ?>" class="nav-link" style="color: #f68b1f; font-weight: 700;">🌐 Virtual Expo</a></li>
                 <li><a href="<?= url('/network/partners') ?>" class="nav-link">Partners</a></li>
                 <li><a href="<?= url('/track') ?>" class="nav-link">Track Freight</a></li>
             </ul>
 
             <div class="nav-actions">
-                <!-- Language Switcher -->
-                <div style="display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 3px; border-radius: 6px;">
-                    <a href="<?= url('/locale?lang=en') ?>" class="btn btn-sm <?= $currentLocale === 'en' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 8px; font-size: 0.75rem;">EN</a>
-                    <a href="<?= url('/locale?lang=tr') ?>" class="btn btn-sm <?= $currentLocale === 'tr' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 8px; font-size: 0.75rem;">TR</a>
+                <!-- Currency Switcher -->
+                <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 6px; font-size: 0.75rem;">
+                    <?php foreach (['USD', 'EUR', 'TRY'] as $cur): ?>
+                        <a href="<?= url('/currency/' . $cur . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" style="padding: 2px 6px; border-radius: 4px; text-decoration: none; font-weight: 700; <?= $userCurrency === $cur ? 'background: #f68b1f; color: #fff;' : 'color: #94a3b8;' ?>">
+                            <?= $cur ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+
+                <!-- 6-Language Switcher -->
+                <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 6px; font-size: 0.75rem;">
+                    <?php foreach (['en', 'tr', 'de', 'fr', 'es', 'ar'] as $lang): ?>
+                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" style="padding: 2px 6px; border-radius: 4px; text-decoration: none; font-weight: 700; <?= $currentLocale === $lang ? 'background: #0c2340; color: #f68b1f; border: 1px solid #f68b1f;' : 'color: #94a3b8;' ?>">
+                            <?= strtoupper($lang) ?>
+                        </a>
+                    <?php endforeach; ?>
                 </div>
 
                 <!-- Theme Toggle Button -->

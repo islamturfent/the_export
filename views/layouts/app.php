@@ -146,6 +146,13 @@ $isAdmin = Auth::isAdmin();
                         <span>⚡ Automations</span>
                     </a>
                 </li>
+
+                <!-- Virtual Trade Pavilions (Phase 11) -->
+                <li>
+                    <a href="<?= url('/expo') ?>" target="_blank" class="nav-link">
+                        <span>🌐 Expo</span>
+                    </a>
+                </li>
             </ul>
 
             <div class="nav-actions">
@@ -167,10 +174,13 @@ $isAdmin = Auth::isAdmin();
                     </span>
                 <?php endif; ?>
 
-                <!-- Language Switcher -->
-                <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.1); padding: 2px; border-radius: 6px;">
-                    <a href="<?= url('/locale?lang=en') ?>" class="btn btn-sm <?= $currentLocale === 'en' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 7px; font-size: 0.75rem;">EN</a>
-                    <a href="<?= url('/locale?lang=tr') ?>" class="btn btn-sm <?= $currentLocale === 'tr' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 7px; font-size: 0.75rem;">TR</a>
+                <!-- 6-Language Switcher -->
+                <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 6px; font-size: 0.72rem;">
+                    <?php foreach (['en', 'tr', 'de', 'fr', 'es', 'ar'] as $lang): ?>
+                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" style="padding: 2px 5px; border-radius: 3px; text-decoration: none; font-weight: 700; <?= $currentLocale === $lang ? 'background: #0c2340; color: #f68b1f; border: 1px solid #f68b1f;' : 'color: #94a3b8;' ?>">
+                            <?= strtoupper($lang) ?>
+                        </a>
+                    <?php endforeach; ?>
                 </div>
 
                 <!-- Theme Toggle -->
