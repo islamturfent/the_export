@@ -80,7 +80,7 @@
                             </div>
                         </div>
 
-                        <a href="/expo/<?= htmlspecialchars($expo['slug']) ?>" class="btn" style="display: block; text-align: center; background: #0c2340; color: #ffffff; font-weight: 700; font-size: 0.9rem; padding: 0.75rem 1rem; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(12, 35, 64, 0.2);">
+                        <a href="<?= url('/expo/' . htmlspecialchars($expo['slug'])) ?>" class="btn" style="display: block; text-align: center; background: #0c2340; color: #ffffff; font-weight: 700; font-size: 0.9rem; padding: 0.75rem 1rem; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(12, 35, 64, 0.2);">
                             Enter Virtual Exhibition Pavilion &rarr;
                         </a>
                     </div>

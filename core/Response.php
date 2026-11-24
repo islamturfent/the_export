@@ -26,6 +26,8 @@ class Response
         // Check if path is absolute URL or relative route
         if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
             $url = $path;
+        } elseif ($baseUrl !== '' && (str_starts_with($path, $baseUrl . '/') || $path === $baseUrl)) {
+            $url = $path;
         } else {
             $path = '/' . ltrim($path, '/');
             $url = $baseUrl . $path;

@@ -2,7 +2,7 @@
     <div class="container">
 
         <div style="margin-bottom: 1.5rem;">
-            <a href="/expo" style="color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+            <a href="<?= url('/expo') ?>" style="color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
                 ← Back to All Virtual Expos
             </a>
         </div>
@@ -72,7 +72,7 @@
                         </p>
                     </div>
 
-                    <a href="/expo/<?= htmlspecialchars($exhibition['slug']) ?>/hall/<?= htmlspecialchars($hall['hall_code']) ?>" class="btn" style="display: block; text-align: center; background: #f68b1f; color: #ffffff; font-weight: 700; font-size: 0.88rem; padding: 0.65rem 1rem; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(246, 139, 31, 0.3);">
+                    <a href="<?= url('/expo/' . htmlspecialchars($exhibition['slug']) . '/hall/' . htmlspecialchars($hall['hall_code'])) ?>" class="btn" style="display: block; text-align: center; background: #f68b1f; color: #ffffff; font-weight: 700; font-size: 0.88rem; padding: 0.65rem 1rem; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(246, 139, 31, 0.3);">
                         Enter <?= htmlspecialchars($hall['hall_code']) ?> &rarr;
                     </a>
                 </div>

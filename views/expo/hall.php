@@ -2,7 +2,7 @@
     <div class="container">
 
         <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center; font-size: 0.85rem; font-weight: 600;">
-            <a href="/expo/<?= htmlspecialchars($exhibition['slug']) ?>" style="color: #64748b; text-decoration: none;">
+            <a href="<?= url('/expo/' . htmlspecialchars($exhibition['slug'])) ?>" style="color: #64748b; text-decoration: none;">
                 ← Back to <?= htmlspecialchars($exhibition['title']) ?>
             </a>
             <span style="color: #cbd5e1;">/</span>
@@ -80,7 +80,7 @@
                             <span style="font-size: 0.75rem; color: #94a3b8;">
                                 👁 <?= (int)$b['visitor_count'] ?> Visitors
                             </span>
-                            <a href="/expo/<?= htmlspecialchars($exhibition['slug']) ?>/booth/<?= htmlspecialchars($b['booth_number']) ?>" class="btn" style="background: #0c2340; color: #ffffff; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none;">
+                            <a href="<?= url('/expo/' . htmlspecialchars($exhibition['slug']) . '/booth/' . htmlspecialchars($b['booth_number'])) ?>" class="btn" style="background: #0c2340; color: #ffffff; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none;">
                                 Visit Stand &rarr;
                             </a>
                         </div>

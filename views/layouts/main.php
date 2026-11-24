@@ -46,19 +46,21 @@ $authCompany = Auth::company();
             </ul>
 
             <div class="nav-actions">
-                <!-- Currency Switcher -->
-                <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 6px; font-size: 0.75rem;">
-                    <?php foreach (['USD', 'EUR', 'TRY'] as $cur): ?>
-                        <a href="<?= url('/currency/' . $cur . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" style="padding: 2px 6px; border-radius: 4px; text-decoration: none; font-weight: 700; <?= $userCurrency === $cur ? 'background: #f68b1f; color: #fff;' : 'color: #94a3b8;' ?>">
-                            <?= $cur ?>
-                        </a>
-                    <?php endforeach; ?>
+                <!-- Currency Switcher Dropdown -->
+                <div style="display: inline-flex; align-items: center;">
+                    <select onchange="window.location.href=this.value" aria-label="Operating Currency" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.25); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 0.78rem; cursor: pointer;">
+                        <?php foreach (['USD' => '$ USD', 'EUR' => '€ EUR', 'GBP' => '£ GBP', 'TRY' => '₺ TRY'] as $currCode => $currLabel): ?>
+                            <option value="<?= url('/currency/' . $currCode . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" <?= $userCurrency === $currCode ? 'selected' : '' ?> style="background: #0c2340; color: #ffffff;">
+                                <?= $currLabel ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
 
-                <!-- 6-Language Switcher -->
+                <!-- 2-Language Switcher (TR & EN Only) -->
                 <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 6px; font-size: 0.75rem;">
-                    <?php foreach (['en', 'tr', 'de', 'fr', 'es', 'ar'] as $lang): ?>
-                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" style="padding: 2px 6px; border-radius: 4px; text-decoration: none; font-weight: 700; <?= $currentLocale === $lang ? 'background: #0c2340; color: #f68b1f; border: 1px solid #f68b1f;' : 'color: #94a3b8;' ?>">
+                    <?php foreach (['en', 'tr'] as $lang): ?>
+                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" style="padding: 2px 7px; border-radius: 4px; text-decoration: none; font-weight: 700; <?= $currentLocale === $lang ? 'background: #0c2340; color: #f68b1f; border: 1px solid #f68b1f;' : 'color: #94a3b8;' ?>">
                             <?= strtoupper($lang) ?>
                         </a>
                     <?php endforeach; ?>

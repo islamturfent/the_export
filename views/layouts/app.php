@@ -184,10 +184,22 @@ $isAdmin = Auth::isAdmin();
                     </span>
                 <?php endif; ?>
 
-                <!-- 6-Language Switcher -->
+                <!-- Currency Switcher Dropdown -->
+                <?php $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency(); ?>
+                <div style="display: inline-flex; align-items: center;">
+                    <select onchange="window.location.href=this.value" aria-label="Select Operating Currency" style="background:#1e293b; color:#fff; border: 1px solid #334155; font-weight:700; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;">
+                        <?php foreach (['USD' => '$ USD', 'EUR' => '€ EUR', 'GBP' => '£ GBP', 'TRY' => '₺ TRY'] as $cCode => $cLabel): ?>
+                            <option value="<?= url('/currency/' . $cCode . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" <?= $currentCurrency === $cCode ? 'selected' : '' ?> style="background: #0c2340; color: #fff;">
+                                <?= $cLabel ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <!-- 2-Language Switcher (TR & EN Only) -->
                 <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 6px; font-size: 0.72rem;">
-                    <?php foreach (['en', 'tr', 'de', 'fr', 'es', 'ar'] as $lang): ?>
-                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" style="padding: 2px 5px; border-radius: 3px; text-decoration: none; font-weight: 700; <?= $currentLocale === $lang ? 'background: #0c2340; color: #f68b1f; border: 1px solid #f68b1f;' : 'color: #94a3b8;' ?>">
+                    <?php foreach (['en', 'tr'] as $lang): ?>
+                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" style="padding: 2px 6px; border-radius: 3px; text-decoration: none; font-weight: 700; <?= $currentLocale === $lang ? 'background: #0c2340; color: #f68b1f; border: 1px solid #f68b1f;' : 'color: #94a3b8;' ?>">
                             <?= strtoupper($lang) ?>
                         </a>
                     <?php endforeach; ?>

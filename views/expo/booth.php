@@ -3,11 +3,11 @@
 
         <!-- Navigation Breadcrumbs -->
         <div style="margin-bottom: 1.5rem; display: flex; gap: 0.75rem; align-items: center; font-size: 0.85rem; font-weight: 600;">
-            <a href="/expo" style="color: #64748b; text-decoration: none;">Virtual Expos</a>
+            <a href="<?= url('/expo') ?>" style="color: #64748b; text-decoration: none;">Virtual Expos</a>
             <span style="color: #cbd5e1;">/</span>
-            <a href="/expo/<?= htmlspecialchars($exhibition['slug']) ?>" style="color: #64748b; text-decoration: none;"><?= htmlspecialchars($exhibition['title']) ?></a>
+            <a href="<?= url('/expo/' . htmlspecialchars($exhibition['slug'])) ?>" style="color: #64748b; text-decoration: none;"><?= htmlspecialchars($exhibition['title']) ?></a>
             <span style="color: #cbd5e1;">/</span>
-            <a href="/expo/<?= htmlspecialchars($exhibition['slug']) ?>/hall/<?= htmlspecialchars($hall['hall_code']) ?>" style="color: #64748b; text-decoration: none;"><?= htmlspecialchars($hall['hall_code']) ?></a>
+            <a href="<?= url('/expo/' . htmlspecialchars($exhibition['slug']) . '/hall/' . htmlspecialchars($hall['hall_code'])) ?>" style="color: #64748b; text-decoration: none;"><?= htmlspecialchars($hall['hall_code']) ?></a>
             <span style="color: #cbd5e1;">/</span>
             <span style="color: #0c2340;">Stand <?= htmlspecialchars($booth['booth_number']) ?></span>
         </div>
@@ -42,13 +42,15 @@
 
             <!-- Stand Actions -->
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <a href="/showroom/<?= htmlspecialchars($booth['company_slug'] ?? '') ?>" target="_blank" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none;">
-                    🏢 Full Showroom
-                </a>
-                <a href="/catalog/pdf-export" target="_blank" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none;">
+                <?php if (!empty($booth['company_slug'])): ?>
+                    <a href="<?= url('/showroom/' . htmlspecialchars($booth['company_slug'])) ?>" target="_blank" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none;">
+                        🏢 Full Showroom
+                    </a>
+                <?php endif; ?>
+                <a href="<?= url('/catalog/pdf-export') ?>" target="_blank" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none;">
                     📥 Digital Catalog (PDF)
                 </a>
-                <a href="/messages" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; padding: 0.65rem 1.5rem; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 10px rgba(246, 139, 31, 0.3);">
+                <a href="<?= url('/messages') ?>" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; padding: 0.65rem 1.5rem; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 10px rgba(246, 139, 31, 0.3);">
                     💬 Request Sourcing Meeting
                 </a>
             </div>
@@ -92,7 +94,7 @@
                                         </div>
 
                                         <h3 style="font-size: 1rem; font-weight: 700; color: #0c2340; margin: 0 0 0.5rem 0; line-height: 1.3;">
-                                            <a href="/product/<?= htmlspecialchars($p['slug']) ?>" style="color: #0c2340; text-decoration: none;">
+                                            <a href="<?= url('/product/' . htmlspecialchars($p['slug'])) ?>" style="color: #0c2340; text-decoration: none;">
                                                 <?= htmlspecialchars($p['title']) ?>
                                             </a>
                                         </h3>
@@ -114,7 +116,7 @@
                                             <?php endif; ?>
                                         </div>
 
-                                        <a href="/samples/request/<?= $p['id'] ?>" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; font-size: 0.78rem; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none;">
+                                        <a href="<?= url('/samples/request/' . $p['id']) ?>" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; font-size: 0.78rem; padding: 0.4rem 0.8rem; border-radius: 6px; text-decoration: none;">
                                             Order Sample
                                         </a>
                                     </div>
@@ -135,7 +137,7 @@
                         <p style="font-size: 0.85rem; opacity: 0.8; max-width: 480px; margin: 0 auto 1.25rem;">
                             Direct audio-video conference channel with the plant export director. Schedule an inspected walkthrough of factory machinery.
                         </p>
-                        <a href="/messages" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; padding: 0.6rem 1.5rem; border-radius: 6px; text-decoration: none;">
+                        <a href="<?= url('/messages') ?>" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; padding: 0.6rem 1.5rem; border-radius: 6px; text-decoration: none;">
                             Launch Video Sourcing Meeting
                         </a>
                     </div>
@@ -184,8 +186,8 @@
                         View wholesale unit prices converted live to your operating trade currency.
                     </p>
                     <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                        <?php foreach (['USD', 'EUR', 'GBP', 'TRY', 'AED', 'CNY'] as $c): ?>
-                            <a href="/currency/<?= $c ?>?redirect=<?= urlencode($_SERVER['REQUEST_URI'] ?? '/expo') ?>" style="padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; <?= $userCurrency === $c ? 'background: #0c2340; color: #ffffff;' : 'background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;' ?>">
+                        <?php foreach (['USD', 'EUR', 'GBP', 'TRY'] as $c): ?>
+                            <a href="<?= url('/currency/' . $c . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/expo')) ?>" style="padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; <?= $userCurrency === $c ? 'background: #0c2340; color: #ffffff;' : 'background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;' ?>">
                                 <?= $c ?>
                             </a>
                         <?php endforeach; ?>
