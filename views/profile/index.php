@@ -11,6 +11,15 @@
 </div>
 
 <div class="container" style="padding: 2.5rem 1.5rem;">
+    <!-- Profile & Workspace Navigation Tabs -->
+    <div class="subnav-tabs">
+        <a href="<?= url('/profile') ?>" class="subnav-tab active">👤 <?= __('user_profile') ?></a>
+        <a href="<?= url('/companies/settings') ?>" class="subnav-tab">⚙️ Company Settings</a>
+        <a href="<?= url('/companies/members') ?>" class="subnav-tab">👥 <?= __('team_members') ?></a>
+        <a href="<?= url('/companies/verification') ?>" class="subnav-tab">🛡️ Company Verification</a>
+        <a href="<?= url('/companies/create') ?>" class="subnav-tab">➕ Create New Company</a>
+    </div>
+
     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
         
         <!-- Left Column: Profile Details & Password -->

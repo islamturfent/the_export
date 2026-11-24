@@ -52,6 +52,9 @@ $authCompany = Auth::company();
                     <a href="<?= url('/dashboard') ?>" class="btn btn-primary btn-sm">
                         <?= __('dashboard') ?> (<?= e($authCompany['name'] ?? 'Workspace') ?>)
                     </a>
+                    <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile">
+                        👤 <?= e($authUser['first_name'] ?? 'User') ?>
+                    </a>
                     <a href="<?= url('/logout') ?>" class="btn btn-outline btn-sm"><?= __('logout') ?></a>
                 <?php else: ?>
                     <a href="<?= url('/login') ?>" class="btn btn-outline btn-sm"><?= __('login') ?></a>

@@ -37,13 +37,59 @@ $isAdmin = Auth::isAdmin();
             <ul class="nav-links">
                 <li><a href="<?= url('/dashboard') ?>" class="nav-link">Dashboard</a></li>
                 <li><a href="<?= url('/marketplace') ?>" class="nav-link">Marketplace</a></li>
-                <li><a href="<?= url('/rfq') ?>" class="nav-link">RFQ Hub</a></li>
-                <li><a href="<?= url('/catalog') ?>" class="nav-link">Catalog</a></li>
-                <li><a href="<?= url('/messages') ?>" class="nav-link">💬 Messages</a></li>
-                <li><a href="<?= url('/crm/pipeline') ?>" class="nav-link">📊 CRM Pipeline</a></li>
-                <li><a href="<?= url('/my-rfqs') ?>" class="nav-link">My RFQs</a></li>
-                <li><a href="<?= url('/my-quotes') ?>" class="nav-link">My Quotes</a></li>
-                <li><a href="<?= url('/companies/members') ?>" class="nav-link"><?= __('team_members') ?></a></li>
+
+                <!-- Sourcing & RFQs Dropdown -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle">
+                        <span>RFQ Hub</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="<?= url('/rfq') ?>" class="nav-dropdown-item">⚡ Open Sourcing Pool</a>
+                        <a href="<?= url('/rfq/create') ?>" class="nav-dropdown-item">➕ Post New RFQ</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="<?= url('/my-rfqs') ?>" class="nav-dropdown-item">📋 My RFQ Inquiries</a>
+                        <a href="<?= url('/my-quotes') ?>" class="nav-dropdown-item">💼 My Submitted Quotes</a>
+                    </div>
+                </li>
+
+                <!-- Catalog & Production Dropdown -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle">
+                        <span>Catalog</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="<?= url('/catalog') ?>" class="nav-dropdown-item">📦 Products & Variants</a>
+                        <a href="<?= url('/catalog/create') ?>" class="nav-dropdown-item">➕ Add New Product</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="<?= url('/catalog/facilities') ?>" class="nav-dropdown-item">🏭 Production Facilities</a>
+                        <a href="<?= url('/catalog/certificates') ?>" class="nav-dropdown-item">📜 Verified Certificates</a>
+                        <?php if (!empty($authCompany['slug'])): ?>
+                            <a href="<?= url('/showroom/' . $authCompany['slug']) ?>" target="_blank" class="nav-dropdown-item">🏢 Public Showroom &rarr;</a>
+                        <?php endif; ?>
+                    </div>
+                </li>
+
+                <!-- Direct Messages -->
+                <li>
+                    <a href="<?= url('/messages') ?>" class="nav-link">
+                        <span>💬 Messages</span>
+                    </a>
+                </li>
+
+                <!-- CRM Pipeline Dropdown -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle">
+                        <span>📊 CRM</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="<?= url('/crm/pipeline') ?>" class="nav-dropdown-item">📈 Sales Pipeline (8 Stages)</a>
+                        <a href="<?= url('/crm/customers') ?>" class="nav-dropdown-item">👥 Private Customer Pool</a>
+                        <a href="<?= url('/crm/tasks') ?>" class="nav-dropdown-item">⏰ Tasks & Follow-ups</a>
+                    </div>
+                </li>
             </ul>
 
             <div class="nav-actions">
@@ -51,14 +97,13 @@ $isAdmin = Auth::isAdmin();
                 <?php if (count($userCompanies) > 1): ?>
                     <form action="<?= url('/dashboard/switch-company') ?>" method="POST" style="display:inline-flex; align-items:center; gap: 6px;">
                         <?= csrf_field() ?>
-                        <select name="company_id" id="company-switch-select" class="tenant-select" style="background:#1e293b; color:#fff; border-color:#334155; font-weight:600;">
+                        <select name="company_id" id="company-switch-select" class="tenant-select" style="background:#1e293b; color:#fff; border-color:#334155; font-weight:600; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem;" onchange="this.form.submit()">
                             <?php foreach ($userCompanies as $uc): ?>
                                 <option value="<?= (int)$uc['id'] ?>" <?= (int)$uc['id'] === (int)($authCompany['id'] ?? 0) ? 'selected' : '' ?>>
                                     🏢 <?= e($uc['name']) ?> (<?= ucfirst(e($uc['role'])) ?>)
                                 </option>
                             <?php endforeach; ?>
                         </select>
-                        <noscript><button type="submit" class="btn btn-sm btn-outline"><?= __('switch') ?></button></noscript>
                     </form>
                 <?php elseif ($authCompany): ?>
                     <span style="font-size: 0.85rem; color: #cbd5e1; display:flex; align-items:center; gap:6px;">
@@ -67,25 +112,40 @@ $isAdmin = Auth::isAdmin();
                 <?php endif; ?>
 
                 <!-- Language Switcher -->
-                <div style="display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 3px; border-radius: 6px;">
-                    <a href="<?= url('/locale?lang=en') ?>" class="btn btn-sm <?= $currentLocale === 'en' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 8px; font-size: 0.75rem;">EN</a>
-                    <a href="<?= url('/locale?lang=tr') ?>" class="btn btn-sm <?= $currentLocale === 'tr' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 8px; font-size: 0.75rem;">TR</a>
+                <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.1); padding: 2px; border-radius: 6px;">
+                    <a href="<?= url('/locale?lang=en') ?>" class="btn btn-sm <?= $currentLocale === 'en' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 7px; font-size: 0.75rem;">EN</a>
+                    <a href="<?= url('/locale?lang=tr') ?>" class="btn btn-sm <?= $currentLocale === 'tr' ? 'btn-primary' : 'btn-outline' ?>" style="padding: 2px 7px; font-size: 0.75rem;">TR</a>
                 </div>
 
                 <!-- Theme Toggle -->
                 <button type="button" id="theme-toggle" class="btn btn-outline btn-sm" style="padding: 4px 8px;" title="Toggle Theme">🌙</button>
 
                 <!-- Notifications Link -->
-                <a href="<?= url('/notifications') ?>" class="btn btn-outline btn-sm" title="Notifications">
+                <a href="<?= url('/notifications') ?>" class="btn btn-outline btn-sm" style="padding: 4px 8px;" title="Notifications">
                     🔔
                 </a>
 
-                <!-- Profile Link -->
-                <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile">
-                    👤 <?= e($authUser['first_name'] ?? 'User') ?>
-                </a>
-
-                <a href="<?= url('/logout') ?>" class="btn btn-outline btn-sm"><?= __('logout') ?></a>
+                <!-- User Account Dropdown Menu -->
+                <div class="nav-dropdown">
+                    <button type="button" class="btn btn-outline btn-sm" style="padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px;">
+                        <span>👤 <?= e($authUser['first_name'] ?? 'User') ?></span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-dropdown-menu dropdown-right">
+                        <div class="nav-dropdown-header">
+                            <div><?= e(($authUser['first_name'] ?? '') . ' ' . ($authUser['last_name'] ?? '')) ?></div>
+                            <div style="font-weight: 400; color: #94a3b8; text-transform: none;"><?= e($authUser['email'] ?? '') ?></div>
+                        </div>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="<?= url('/profile') ?>" class="nav-dropdown-item">👤 Personal Profile</a>
+                        <a href="<?= url('/companies/settings') ?>" class="nav-dropdown-item">⚙️ Company Settings</a>
+                        <a href="<?= url('/companies/members') ?>" class="nav-dropdown-item">👥 Team Members (RBAC)</a>
+                        <a href="<?= url('/companies/verification') ?>" class="nav-dropdown-item">🛡️ Verification Badge</a>
+                        <a href="<?= url('/companies/create') ?>" class="nav-dropdown-item">➕ Create Another Company</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="<?= url('/logout') ?>" class="nav-dropdown-item" style="color: #f87171;">🚪 Sign Out</a>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
