@@ -50,6 +50,7 @@ use App\Controllers\MessageController;
 use App\Controllers\NotificationController;
 use App\Controllers\ProfileController;
 use App\Controllers\QuotationController;
+use App\Controllers\RepresentativeController;
 use App\Controllers\RfqController;
 use App\Controllers\ShowroomController;
 use App\Middlewares\AuthMiddleware;
@@ -172,6 +173,16 @@ $router->post('/crm/customers/{id}/activities', [CrmController::class, 'storeAct
 $router->get('/crm/tasks', [CrmController::class, 'tasks'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/crm/tasks/store', [CrmController::class, 'storeTask'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/crm/tasks/{id}/toggle', [CrmController::class, 'toggleTask'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 5: Commercial Representatives, Exclusive Distributors & Partners Routes
+$router->get('/network/partners', [RepresentativeController::class, 'directory']);
+$router->get('/network/agreements', [RepresentativeController::class, 'agreements'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/network/agreements/create', [RepresentativeController::class, 'createAgreement'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/network/agreements/store', [RepresentativeController::class, 'storeAgreement'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/network/agreements/{id}/respond', [RepresentativeController::class, 'respondAgreement'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/network/commissions', [RepresentativeController::class, 'commissions'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/network/commissions/store', [RepresentativeController::class, 'storePayout'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/network/commissions/{id}/status', [RepresentativeController::class, 'updatePayoutStatus'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);

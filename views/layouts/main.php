@@ -34,6 +34,7 @@ $authCompany = Auth::company();
                 <li><a href="<?= url('/') ?>" class="nav-link"><?= __('nav_home') ?></a></li>
                 <li><a href="<?= url('/marketplace') ?>" class="nav-link"><?= __('nav_marketplace') ?></a></li>
                 <li><a href="<?= url('/rfq') ?>" class="nav-link">RFQ Hub</a></li>
+                <li><a href="<?= url('/network/partners') ?>" class="nav-link">Partners</a></li>
                 <li><a href="<?= url('/compare') ?>" class="nav-link">Compare</a></li>
                 <li><a href="<?= url('/#ai-agents') ?>" class="nav-link"><?= __('nav_ai_agents') ?></a></li>
             </ul>

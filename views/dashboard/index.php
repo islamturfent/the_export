@@ -146,6 +146,10 @@
                     </div>
                     <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
                         <span><strong>PHASE 4:</strong> Messaging, Real-time CRM & Sales Pipeline (Lead &rarr; Won/Lost)</span>
+                        <span class="badge badge-verified">Completed</span>
+                    </div>
+                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                        <span><strong>PHASE 5:</strong> Mümessil, Distribütör ve Bölgesel İş Ortakları Network & Komisyon</span>
                         <span class="badge badge-verified">Active</span>
                     </div>
                     <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--border-color); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">

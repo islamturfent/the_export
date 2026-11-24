@@ -90,6 +90,21 @@ $isAdmin = Auth::isAdmin();
                         <a href="<?= url('/crm/tasks') ?>" class="nav-dropdown-item">⏰ Tasks & Follow-ups</a>
                     </div>
                 </li>
+
+                <!-- Partner & Representative Network Dropdown (Phase 5) -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle">
+                        <span>🤝 Partners</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="<?= url('/network/partners') ?>" class="nav-dropdown-item">🔍 Find Distributors & Agents</a>
+                        <a href="<?= url('/network/agreements') ?>" class="nav-dropdown-item">📜 Agency Agreements</a>
+                        <a href="<?= url('/network/agreements/create') ?>" class="nav-dropdown-item">➕ Propose Representation</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="<?= url('/network/commissions') ?>" class="nav-dropdown-item">💰 Commission Ledger</a>
+                    </div>
+                </li>
             </ul>
 
             <div class="nav-actions">
