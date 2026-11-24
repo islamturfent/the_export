@@ -21,13 +21,13 @@ $authCompany = Auth::company();
     <header class="navbar">
         <div class="container">
             <a href="<?= url('/') ?>" class="brand-logo">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #38bdf8;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #f68b1f;">
                     <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                     <polyline points="2 17 12 22 22 17"></polyline>
                     <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
                 <span>THE EXPORT</span>
-                <span class="brand-badge">B2B</span>
+                <span class="brand-badge" style="background: #f68b1f; color: #fff;">B2B</span>
             </a>
 
             <ul class="nav-links">
@@ -35,8 +35,7 @@ $authCompany = Auth::company();
                 <li><a href="<?= url('/marketplace') ?>" class="nav-link"><?= __('nav_marketplace') ?></a></li>
                 <li><a href="<?= url('/rfq') ?>" class="nav-link">RFQ Hub</a></li>
                 <li><a href="<?= url('/network/partners') ?>" class="nav-link">Partners</a></li>
-                <li><a href="<?= url('/compare') ?>" class="nav-link">Compare</a></li>
-                <li><a href="<?= url('/#ai-agents') ?>" class="nav-link"><?= __('nav_ai_agents') ?></a></li>
+                <li><a href="<?= url('/track') ?>" class="nav-link">Track Freight</a></li>
             </ul>
 
             <div class="nav-actions">

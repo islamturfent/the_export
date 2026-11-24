@@ -24,7 +24,7 @@ $isAdmin = Auth::isAdmin();
     <header class="navbar">
         <div class="container">
             <a href="<?= url('/dashboard') ?>" class="brand-logo">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #38bdf8;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #f68b1f;">
                     <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                     <polyline points="2 17 12 22 22 17"></polyline>
                     <polyline points="2 12 12 17 22 12"></polyline>
@@ -123,6 +123,20 @@ $isAdmin = Auth::isAdmin();
                         <a href="<?= url('/samples') ?>" class="nav-dropdown-item">🧪 Sample Requests</a>
                         <a href="<?= url('/logistics') ?>" class="nav-dropdown-item">🚢 Logistics & Containers</a>
                         <a href="<?= url('/track') ?>" target="_blank" class="nav-dropdown-item">🔍 Public Freight Tracker</a>
+                    </div>
+                </li>
+
+                <!-- Finance, Escrow & Factoring Dropdown (Phase 9) -->
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle">
+                        <span>💳 Finance</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="<?= url('/finance') ?>" class="nav-dropdown-item">👛 Multi-Currency Wallet & Escrow</a>
+                        <a href="<?= url('/finance/trade-finance') ?>" class="nav-dropdown-item">📈 Factoring & Loans</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <a href="<?= url('/finance/disputes') ?>" class="nav-dropdown-item">⚖️ Dispute Resolution</a>
                     </div>
                 </li>
             </ul>

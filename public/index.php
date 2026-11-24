@@ -45,6 +45,7 @@ use App\Controllers\CatalogController;
 use App\Controllers\CompanyController;
 use App\Controllers\CrmController;
 use App\Controllers\DashboardController;
+use App\Controllers\FinanceController;
 use App\Controllers\HomeController;
 use App\Controllers\IntegrationController;
 use App\Controllers\LogisticsController;
@@ -241,6 +242,19 @@ $router->post('/logistics/shipments/store/{orderId}', [LogisticsController::clas
 $router->post('/logistics/shipments/{id}/status', [LogisticsController::class, 'updateShipmentStatus'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/logistics/inspections/store/{orderId}', [LogisticsController::class, 'storeInspection'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->get('/track', [LogisticsController::class, 'track']);
+
+// PHASE 9: Escrow Vault, Trade Finance, Factoring & Multi-Currency Wallet Routes
+$router->get('/finance', [FinanceController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/finance/wallet/deposit', [FinanceController::class, 'depositWallet'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/finance/escrow/{orderId}', [FinanceController::class, 'escrowShow'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/finance/escrow/{orderId}/fund', [FinanceController::class, 'fundEscrow'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/finance/escrow/{orderId}/release/{milestoneId}', [FinanceController::class, 'releaseEscrow'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/finance/trade-finance', [FinanceController::class, 'tradeFinance'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/finance/trade-finance/apply', [FinanceController::class, 'applyFinance'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/finance/disputes', [FinanceController::class, 'disputes'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/finance/disputes/create/{orderId}', [FinanceController::class, 'createDispute'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/finance/disputes/store/{orderId}', [FinanceController::class, 'storeDispute'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/finance/disputes/{id}/settle', [FinanceController::class, 'settleDispute'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);
