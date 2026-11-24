@@ -58,6 +58,7 @@ use App\Controllers\MessageController;
 use App\Controllers\MobileApiController;
 use App\Controllers\NotificationController;
 use App\Controllers\OrderController;
+use App\Controllers\PrivacyController;
 use App\Controllers\ProducerApiController;
 use App\Controllers\ProfileController;
 use App\Controllers\QuotationController;
@@ -68,6 +69,8 @@ use App\Controllers\ShowroomController;
 use App\Controllers\SubscriptionController;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
+use App\Middlewares\RateLimitMiddleware;
+use App\Middlewares\SecurityHeadersMiddleware;
 use App\Middlewares\TenantMiddleware;
 use Core\I18n;
 use Core\Request;
@@ -80,6 +83,7 @@ I18n::init();
 
 // 4. Instantiate Router & Define Routes
 $router = new Router();
+$router->use(SecurityHeadersMiddleware::class);
 
 // Public Routes
 $router->get('/', [HomeController::class, 'index']);
@@ -309,6 +313,11 @@ $router->get('/api/v1/mobile/orders', [MobileApiController::class, 'orders']);
 $router->get('/api/v1/mobile/analytics', [MobileApiController::class, 'analytics']);
 $router->post('/api/v1/mobile/device', [MobileApiController::class, 'registerDevice']);
 $router->post('/api/v1/mobile/logout', [MobileApiController::class, 'logout']);
+
+// PHASE 15: Enterprise Security, GDPR Data Privacy & KVKK Portability
+$router->get('/privacy/export-data', [PrivacyController::class, 'exportData'], [AuthMiddleware::class]);
+$router->post('/privacy/delete-account', [PrivacyController::class, 'deleteAccount'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/privacy/cookie-consent', [PrivacyController::class, 'cookieConsent']);
 
 // API Endpoints (General Health & Webhooks)
 $router->get('/api/v1/health', [ApiController::class, 'health']);
