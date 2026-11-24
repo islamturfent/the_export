@@ -40,6 +40,7 @@ require_once __DIR__ . '/../core/helpers.php';
 
 use App\Controllers\ApiController;
 use App\Controllers\AuthController;
+use App\Controllers\BatchCatalogController;
 use App\Controllers\CatalogController;
 use App\Controllers\CompanyController;
 use App\Controllers\CrmController;
@@ -136,6 +137,20 @@ $router->get('/catalog/facilities', [CatalogController::class, 'facilities'], [A
 $router->post('/catalog/facilities/store', [CatalogController::class, 'storeFacility'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->get('/catalog/certificates', [CatalogController::class, 'certificates'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/catalog/certificates/store', [CatalogController::class, 'storeCertificate'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 7: Batch CSV Import, Bulk Operations, Country Collections & Digital PDF Catalogs
+$router->get('/catalog/batch-import', [BatchCatalogController::class, 'importForm'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/catalog/batch-import/template', [BatchCatalogController::class, 'downloadTemplate'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/catalog/batch-import/preview', [BatchCatalogController::class, 'previewImport'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/catalog/batch-import/process', [BatchCatalogController::class, 'processImport'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/catalog/bulk-action', [BatchCatalogController::class, 'bulkAction'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/catalog/collections', [BatchCatalogController::class, 'collections'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/catalog/collections/create', [BatchCatalogController::class, 'createCollection'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/catalog/collections/store', [BatchCatalogController::class, 'storeCollection'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/catalog/collections/{id}', [BatchCatalogController::class, 'showCollection'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/catalog/collections/delete/{id}', [BatchCatalogController::class, 'deleteCollection'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/collections/{token}', [BatchCatalogController::class, 'publicCollection']);
+$router->get('/catalog/pdf-export', [BatchCatalogController::class, 'exportPdf'], [AuthMiddleware::class, TenantMiddleware::class]);
 
 // PHASE 3: RFQs (Alım Talepleri) Routes
 $router->get('/rfq', [RfqController::class, 'pool']);

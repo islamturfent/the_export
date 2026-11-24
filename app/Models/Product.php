@@ -170,4 +170,138 @@ class Product extends Model
 
         return $slug;
     }
+
+    public function upsertProduct(int $companyId, array $data): array
+    {
+        $sku = !empty($data['sku']) ? trim((string)$data['sku']) : null;
+        $existing = null;
+
+        if ($sku) {
+            $existing = Database::fetchOne(
+                "SELECT id, slug, sku FROM {$this->table} WHERE company_id = ? AND sku = ?",
+                [$companyId, $sku]
+            );
+        }
+
+        if ($existing) {
+            $productId = (int)$existing['id'];
+            $updateFields = [
+                'category_id' => $data['category_id'] ?? 1,
+                'title' => $data['title'],
+                'hs_code' => $data['hs_code'] ?? null,
+                'description' => $data['description'] ?? null,
+                'moq' => $data['moq'] ?? 1,
+                'moq_unit' => $data['moq_unit'] ?? 'pieces',
+                'lead_time_days' => $data['lead_time_days'] ?? 14,
+                'currency' => $data['currency'] ?? 'USD',
+                'base_price' => $data['base_price'] ?? 0.00,
+                'status' => $data['status'] ?? 'published'
+            ];
+
+            if (!empty($data['image_url'])) {
+                $updateFields['image_url'] = $data['image_url'];
+            }
+            if (isset($data['dynamic_attributes'])) {
+                $updateFields['dynamic_attributes'] = is_array($data['dynamic_attributes']) ? json_encode($data['dynamic_attributes']) : $data['dynamic_attributes'];
+            }
+
+            $setParts = [];
+            $params = [];
+            foreach ($updateFields as $col => $val) {
+                $setParts[] = "`{$col}` = ?";
+                $params[] = $val;
+            }
+            $params[] = $productId;
+            $params[] = $companyId;
+
+            Database::execute(
+                "UPDATE {$this->table} SET " . implode(', ', $setParts) . " WHERE id = ? AND company_id = ?",
+                $params
+            );
+
+            return ['action' => 'updated', 'id' => $productId, 'sku' => $sku];
+        } else {
+            $slug = $this->createSlug($data['title']);
+            $insertFields = [
+                'company_id' => $companyId,
+                'category_id' => $data['category_id'] ?? 1,
+                'title' => $data['title'],
+                'slug' => $slug,
+                'sku' => $sku,
+                'hs_code' => $data['hs_code'] ?? null,
+                'description' => $data['description'] ?? null,
+                'moq' => $data['moq'] ?? 1,
+                'moq_unit' => $data['moq_unit'] ?? 'pieces',
+                'lead_time_days' => $data['lead_time_days'] ?? 14,
+                'currency' => $data['currency'] ?? 'USD',
+                'base_price' => $data['base_price'] ?? 0.00,
+                'image_url' => $data['image_url'] ?? null,
+                'dynamic_attributes' => isset($data['dynamic_attributes']) ? (is_array($data['dynamic_attributes']) ? json_encode($data['dynamic_attributes']) : $data['dynamic_attributes']) : null,
+                'status' => $data['status'] ?? 'published'
+            ];
+
+            $cols = array_keys($insertFields);
+            $placeholders = array_fill(0, count($cols), '?');
+
+            Database::execute(
+                "INSERT INTO {$this->table} (`" . implode('`, `', $cols) . "`) VALUES (" . implode(', ', $placeholders) . ")",
+                array_values($insertFields)
+            );
+
+            $newId = (int)Database::lastInsertId();
+            return ['action' => 'inserted', 'id' => $newId, 'sku' => $sku];
+        }
+    }
+
+    public function bulkUpdatePrices(int $companyId, array $productIds, string $type, float $value): int
+    {
+        if (empty($productIds)) {
+            return 0;
+        }
+
+        $placeholders = implode(',', array_fill(0, count($productIds), '?'));
+        $params = [];
+
+        if ($type === 'percentage') {
+            // value e.g. 10.0 for +10% or -5.0 for -5%
+            $multiplier = 1.0 + ($value / 100.0);
+            $sql = "UPDATE {$this->table} SET base_price = GREATEST(0.01, ROUND(base_price * ?, 2)) WHERE company_id = ? AND id IN ({$placeholders})";
+            $params = array_merge([$multiplier, $companyId], $productIds);
+        } else {
+            // fixed amount e.g. 2.50 or -1.50
+            $sql = "UPDATE {$this->table} SET base_price = GREATEST(0.01, ROUND(base_price + ?, 2)) WHERE company_id = ? AND id IN ({$placeholders})";
+            $params = array_merge([$value, $companyId], $productIds);
+        }
+
+        Database::execute($sql, $params);
+        return count($productIds);
+    }
+
+    public function bulkUpdateStatus(int $companyId, array $productIds, string $status): int
+    {
+        if (empty($productIds) || !in_array($status, ['published', 'draft', 'archived'], true)) {
+            return 0;
+        }
+
+        $placeholders = implode(',', array_fill(0, count($productIds), '?'));
+        $sql = "UPDATE {$this->table} SET status = ? WHERE company_id = ? AND id IN ({$placeholders})";
+        $params = array_merge([$status, $companyId], $productIds);
+
+        Database::execute($sql, $params);
+        return count($productIds);
+    }
+
+    public function bulkUpdateCategory(int $companyId, array $productIds, int $categoryId): int
+    {
+        if (empty($productIds) || $categoryId <= 0) {
+            return 0;
+        }
+
+        $placeholders = implode(',', array_fill(0, count($productIds), '?'));
+        $sql = "UPDATE {$this->table} SET category_id = ? WHERE company_id = ? AND id IN ({$placeholders})";
+        $params = array_merge([$categoryId, $companyId], $productIds);
+
+        Database::execute($sql, $params);
+        return count($productIds);
+    }
 }

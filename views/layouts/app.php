@@ -62,6 +62,9 @@ $isAdmin = Auth::isAdmin();
                     <div class="nav-dropdown-menu">
                         <a href="<?= url('/catalog') ?>" class="nav-dropdown-item">📦 Products & Variants</a>
                         <a href="<?= url('/catalog/create') ?>" class="nav-dropdown-item">➕ Add New Product</a>
+                        <a href="<?= url('/catalog/batch-import') ?>" class="nav-dropdown-item">📥 Batch CSV Upload</a>
+                        <a href="<?= url('/catalog/collections') ?>" class="nav-dropdown-item">📁 Country Collections</a>
+                        <a href="<?= url('/catalog/pdf-export') ?>" target="_blank" class="nav-dropdown-item">📄 Digital PDF Catalog</a>
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/catalog/facilities') ?>" class="nav-dropdown-item">🏭 Production Facilities</a>
                         <a href="<?= url('/catalog/certificates') ?>" class="nav-dropdown-item">📜 Verified Certificates</a>

@@ -69,10 +69,14 @@ class Session
         session_destroy();
     }
 
-    public static function flash(string $key, string $message): void
+    public static function flash(string $key, ?string $message = null): ?string
     {
         self::start();
-        $_SESSION['_flash'][$key] = $message;
+        if ($message !== null) {
+            $_SESSION['_flash'][$key] = $message;
+            return null;
+        }
+        return self::getFlash($key);
     }
 
     public static function getFlash(string $key): ?string
