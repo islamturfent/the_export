@@ -45,9 +45,11 @@ use App\Controllers\CompanyController;
 use App\Controllers\CrmController;
 use App\Controllers\DashboardController;
 use App\Controllers\HomeController;
+use App\Controllers\IntegrationController;
 use App\Controllers\MarketplaceController;
 use App\Controllers\MessageController;
 use App\Controllers\NotificationController;
+use App\Controllers\ProducerApiController;
 use App\Controllers\ProfileController;
 use App\Controllers\QuotationController;
 use App\Controllers\RepresentativeController;
@@ -183,6 +185,20 @@ $router->post('/network/agreements/{id}/respond', [RepresentativeController::cla
 $router->get('/network/commissions', [RepresentativeController::class, 'commissions'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/network/commissions/store', [RepresentativeController::class, 'storePayout'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/network/commissions/{id}/status', [RepresentativeController::class, 'updatePayoutStatus'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 6: Producer Website & API Integrations, Webhooks & Embedded Forms
+$router->get('/integrations', [IntegrationController::class, 'index'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/integrations/keys/store', [IntegrationController::class, 'storeApiKey'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/integrations/keys/{id}/revoke', [IntegrationController::class, 'revokeApiKey'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/integrations/webhooks/store', [IntegrationController::class, 'storeWebhook'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/integrations/webhooks/{id}/test', [IntegrationController::class, 'testWebhook'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/integrations/inquiries', [IntegrationController::class, 'inquiries'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/integrations/inquiries/{id}/status', [IntegrationController::class, 'updateInquiryStatus'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// REST API Endpoints (For ERP Sync, External Website Embed & Mobile)
+$router->post('/api/v1/producer/products/sync', [ProducerApiController::class, 'syncProducts']);
+$router->get('/api/v1/producer/products', [ProducerApiController::class, 'getProducts']);
+$router->post('/api/v1/embed/inquiry', [ProducerApiController::class, 'embedInquiry']);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);

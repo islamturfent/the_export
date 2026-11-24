@@ -65,6 +65,7 @@ $isAdmin = Auth::isAdmin();
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/catalog/facilities') ?>" class="nav-dropdown-item">🏭 Production Facilities</a>
                         <a href="<?= url('/catalog/certificates') ?>" class="nav-dropdown-item">📜 Verified Certificates</a>
+                        <a href="<?= url('/integrations') ?>" class="nav-dropdown-item">⚡ ERP & API Sync</a>
                         <?php if (!empty($authCompany['slug'])): ?>
                             <a href="<?= url('/showroom/' . $authCompany['slug']) ?>" target="_blank" class="nav-dropdown-item">🏢 Public Showroom &rarr;</a>
                         <?php endif; ?>
@@ -156,6 +157,7 @@ $isAdmin = Auth::isAdmin();
                         <a href="<?= url('/companies/settings') ?>" class="nav-dropdown-item">⚙️ Company Settings</a>
                         <a href="<?= url('/companies/members') ?>" class="nav-dropdown-item">👥 Team Members (RBAC)</a>
                         <a href="<?= url('/companies/verification') ?>" class="nav-dropdown-item">🛡️ Verification Badge</a>
+                        <a href="<?= url('/integrations') ?>" class="nav-dropdown-item">⚡ API & Webhooks Hub</a>
                         <a href="<?= url('/companies/create') ?>" class="nav-dropdown-item">➕ Create Another Company</a>
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/logout') ?>" class="nav-dropdown-item" style="color: #f87171;">🚪 Sign Out</a>
