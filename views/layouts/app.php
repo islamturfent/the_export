@@ -37,14 +37,11 @@ $isAdmin = Auth::isAdmin();
             <ul class="nav-links">
                 <li><a href="<?= url('/dashboard') ?>" class="nav-link">Dashboard</a></li>
                 <li><a href="<?= url('/marketplace') ?>" class="nav-link">Marketplace</a></li>
+                <li><a href="<?= url('/rfq') ?>" class="nav-link">RFQ Hub</a></li>
                 <li><a href="<?= url('/catalog') ?>" class="nav-link">Catalog</a></li>
-                <li><a href="<?= url('/favorites') ?>" class="nav-link" title="My Favorites">❤️ Saved</a></li>
+                <li><a href="<?= url('/my-rfqs') ?>" class="nav-link">My RFQs</a></li>
+                <li><a href="<?= url('/my-quotes') ?>" class="nav-link">My Quotes</a></li>
                 <li><a href="<?= url('/companies/members') ?>" class="nav-link"><?= __('team_members') ?></a></li>
-                <?php if ($isAdmin): ?>
-                    <li><a href="<?= url('/companies/settings') ?>" class="nav-link">Settings</a></li>
-                    <li><a href="<?= url('/companies/verification') ?>" class="nav-link">Verification</a></li>
-                <?php endif; ?>
-                <li><a href="<?= url('/companies/create') ?>" class="nav-link" style="color: #60a5fa;">+ New Company</a></li>
             </ul>
 
             <div class="nav-actions">
@@ -75,6 +72,11 @@ $isAdmin = Auth::isAdmin();
 
                 <!-- Theme Toggle -->
                 <button type="button" id="theme-toggle" class="btn btn-outline btn-sm" style="padding: 4px 8px;" title="Toggle Theme">🌙</button>
+
+                <!-- Notifications Link -->
+                <a href="<?= url('/notifications') ?>" class="btn btn-outline btn-sm" title="Notifications">
+                    🔔
+                </a>
 
                 <!-- Profile Link -->
                 <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile">

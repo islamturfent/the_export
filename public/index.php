@@ -45,7 +45,10 @@ use App\Controllers\CompanyController;
 use App\Controllers\DashboardController;
 use App\Controllers\HomeController;
 use App\Controllers\MarketplaceController;
+use App\Controllers\NotificationController;
 use App\Controllers\ProfileController;
+use App\Controllers\QuotationController;
+use App\Controllers\RfqController;
 use App\Controllers\ShowroomController;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
@@ -128,6 +131,26 @@ $router->get('/catalog/facilities', [CatalogController::class, 'facilities'], [A
 $router->post('/catalog/facilities/store', [CatalogController::class, 'storeFacility'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->get('/catalog/certificates', [CatalogController::class, 'certificates'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/catalog/certificates/store', [CatalogController::class, 'storeCertificate'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+
+// PHASE 3: RFQs (Alım Talepleri) Routes
+$router->get('/rfq', [RfqController::class, 'pool']);
+$router->get('/rfq/create', [RfqController::class, 'create'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->post('/rfq/store', [RfqController::class, 'store'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/rfq/{slug}', [RfqController::class, 'show']);
+$router->get('/my-rfqs', [RfqController::class, 'myRfqs'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/rfq/compare/{id}', [RfqController::class, 'compareQuotes'], [AuthMiddleware::class, TenantMiddleware::class]);
+
+// PHASE 3: Quotations Management Routes
+$router->post('/quotations/store', [QuotationController::class, 'store'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/quotations/revise/{id}', [QuotationController::class, 'revise'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/quotations/accept/{id}', [QuotationController::class, 'accept'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/quotations/reject/{id}', [QuotationController::class, 'reject'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->get('/my-quotes', [QuotationController::class, 'myQuotes'], [AuthMiddleware::class, TenantMiddleware::class]);
+
+// PHASE 3: Notifications Routes
+$router->get('/notifications', [NotificationController::class, 'index'], [AuthMiddleware::class]);
+$router->post('/notifications/read/{id}', [NotificationController::class, 'markRead'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/notifications/read-all', [NotificationController::class, 'markAllRead'], [AuthMiddleware::class, CsrfMiddleware::class]);
 
 // API Endpoints (For Flutter Mobile & Webhooks/Integrations)
 $router->get('/api/v1/health', [ApiController::class, 'health']);
