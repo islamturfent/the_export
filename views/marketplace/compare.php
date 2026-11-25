@@ -2,10 +2,10 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">⚖️ Side-by-Side Product Comparison</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Side-by-Side Product Comparison</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Compare technical parameters, MOQs, supplier credentials, and pricing structures</p>
             </div>
-            <a href="<?= url('/marketplace') ?>" class="btn btn-sm btn-outline-dark">&larr; Back to Marketplace</a>
+            <a href="<?= url('/marketplace') ?>" class="btn btn-sm btn-outline-dark">Back to Marketplace</a>
         </div>
     </div>
 </div>
@@ -13,10 +13,10 @@
 <div class="container" style="padding: 2.5rem 1.5rem;">
     <?php if (empty($products)): ?>
         <div class="card" style="padding: 3rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚖️</div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No products selected for comparison</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Browse the marketplace and click "Compare" on products you want to evaluate side-by-side.</p>
-            <a href="<?= url('/marketplace') ?>" class="btn btn-primary btn-sm">Explore Marketplace &rarr;</a>
+            <a href="<?= url('/marketplace') ?>" class="btn btn-primary btn-sm">Explore Marketplace </a>
         </div>
     <?php else: ?>
         <div class="card" style="padding: 0; overflow-x: auto;">
@@ -40,9 +40,9 @@
                         <?php foreach ($products as $p): ?>
                             <td>
                                 <strong><?= e($p['company_name']) ?></strong><br>
-                                <span style="font-size: 0.8rem; color: var(--text-secondary);">📍 <?= e($p['city'] ? $p['city'] . ', ' : '') ?><?= e($p['country_code']) ?></span><br>
+                                <span style="font-size: 0.8rem; color: var(--text-secondary);"><?= e($p['city'] ? $p['city'] . ', ' : '') ?><?= e($p['country_code']) ?></span><br>
                                 <?php if ($p['verification_status'] === 'verified'): ?>
-                                    <span class="badge badge-verified" style="margin-top: 4px;">✓ Verified</span>
+                                    <span class="badge badge-verified" style="margin-top: 4px;">Verified</span>
                                 <?php endif; ?>
                             </td>
                         <?php endforeach; ?>
@@ -73,7 +73,7 @@
                         <td style="font-weight: 600; background: var(--bg-surface-muted);">Production Lead Time</td>
                         <?php foreach ($products as $p): ?>
                             <td>
-                                <strong><?= (int)$p['lead_time_days'] ?> Days</strong>
+                                <strong><?= (int)$p['lead_time_days'] ?>Days</strong>
                             </td>
                         <?php endforeach; ?>
                     </tr>
@@ -112,7 +112,7 @@
                         <?php foreach ($products as $p): ?>
                             <td>
                                 <a href="<?= url('/product/' . e($p['slug'])) ?>" class="btn btn-sm btn-primary" style="width: 100%;">
-                                    View Full Specs &rarr;
+                                    View Full Specs 
                                 </a>
                             </td>
                         <?php endforeach; ?>

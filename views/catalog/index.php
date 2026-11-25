@@ -2,7 +2,7 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">📦 Product Catalog Manager</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Product Catalog Manager</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage wholesale offerings, tiered pricing structures, and dynamic technical specifications</p>
             </div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -27,18 +27,18 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
     <?php if (empty($products)): ?>
         <div class="card" style="padding: 3rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📦</div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No products in your catalog yet</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Start publishing your products or upload a bulk CSV to make them visible to international buyers across the marketplace.</p>
             <div style="display: flex; gap: 1rem; justify-content: center;">
@@ -53,7 +53,7 @@
             <!-- Bulk Actions Toolbar -->
             <div class="card" style="padding: 1rem 1.5rem; margin-bottom: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                 <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <span style="font-weight: 700; font-size: 0.85rem;">⚡ Bulk Operations:</span>
+                    <span style="font-weight: 700; font-size: 0.85rem;">Bulk Operations:</span>
                     <select name="action_type" id="bulkActionSelect" class="form-control" style="font-size: 0.85rem; padding: 0.4rem 0.75rem; border-radius: 6px;" onchange="handleBulkActionChange()">
                         <option value="">-- Choose Bulk Action --</option>
                         <option value="price_percentage">Adjust Price by % (+/-)</option>
@@ -81,7 +81,7 @@
                 </div>
 
                 <div style="font-size: 0.85rem; color: var(--text-muted);">
-                    <span id="selectedCountBadge">0</span> products selected
+                    <span id="selectedCountBadge">0</span>products selected
                 </div>
             </div>
 
@@ -128,11 +128,11 @@
                                                 <?= e($p['title']) ?>
                                             </a>
                                             <?php if ($p['is_featured']): ?>
-                                                <span class="badge badge-verified" style="font-size: 0.65rem;">★ Featured</span>
+                                                <span class="badge badge-verified" style="font-size: 0.65rem;">Featured</span>
                                             <?php endif; ?>
-                                            <?php if (!empty($p['images_count']) && (int)$p['images_count'] > 1): ?>
+                                            <?php if (!empty($p['images_count']) && (int)$p['images_count'] >1): ?>
                                                 <span class="badge" style="background: rgba(14, 165, 233, 0.15); color: #0284c7; font-size: 0.65rem; border: 1px solid rgba(14, 165, 233, 0.3);">
-                                                    <?= (int)$p['images_count'] ?> photos
+                                                    <?= (int)$p['images_count'] ?>photos
                                                 </span>
                                             <?php endif; ?>
                                         </div>
@@ -161,7 +161,7 @@
                                             <a href="<?= url('/catalog/edit/' . (int)$p['id']) ?>" class="btn btn-sm btn-outline-dark" style="padding: 2px 6px; font-size: 0.75rem;">Edit</a>
                                             <form action="<?= url('/catalog/delete/' . (int)$p['id']) ?>" method="POST" onsubmit="return confirm('Delete this product permanently?');" style="display:inline;">
                                                 <?= csrf_field() ?>
-                                                <button type="submit" class="btn btn-sm btn-outline-dark" style="color: var(--danger); padding: 2px 6px; font-size: 0.75rem;">✕</button>
+                                                <button type="submit" class="btn btn-sm btn-outline-dark" style="color: var(--danger); padding: 2px 6px; font-size: 0.75rem;"></button>
                                             </form>
                                         </div>
                                     </td>

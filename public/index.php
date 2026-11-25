@@ -110,6 +110,7 @@ $router->post('/accept-invite', [CompanyController::class, 'processAcceptInvite'
 // User Profile Routes (Phase 1)
 $router->get('/profile', [ProfileController::class, 'index'], [AuthMiddleware::class]);
 $router->post('/profile/update', [ProfileController::class, 'update'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/profile/delete-avatar', [ProfileController::class, 'deleteAvatar'], [AuthMiddleware::class, CsrfMiddleware::class]);
 $router->post('/profile/change-password', [ProfileController::class, 'changePassword'], [AuthMiddleware::class, CsrfMiddleware::class]);
 $router->get('/profile/verify-email', [ProfileController::class, 'requestEmailVerification'], [AuthMiddleware::class]);
 

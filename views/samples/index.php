@@ -2,12 +2,12 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🧪 Sample Requests & Material Evaluations</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Sample Requests & Material Evaluations</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage pre-order prototypes, physical fabric swatches, lab dips, and quality sign-offs</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/marketplace') ?>" class="btn btn-sm btn-outline-dark">
-                    🔍 Browse Marketplace for Samples
+                    Browse Marketplace for Samples
                 </a>
             </div>
         </div>
@@ -18,12 +18,12 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -33,16 +33,16 @@
             All Requests (<?= count($samples) ?>)
         </a>
         <a href="<?= url('/samples?tab=buyer') ?>" class="btn btn-sm <?= $currentTab === 'buyer' ? 'btn-primary' : 'btn-outline-dark' ?>" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
-            📥 Requested by Us (Outgoing)
+            Requested by Us (Outgoing)
         </a>
         <a href="<?= url('/samples?tab=supplier') ?>" class="btn btn-sm <?= $currentTab === 'supplier' ? 'btn-primary' : 'btn-outline-dark' ?>" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
-            📤 Received from Buyers (Incoming)
+            Received from Buyers (Incoming)
         </a>
     </div>
 
     <?php if (empty($samples)): ?>
         <div class="card" style="padding: 3.5rem; text-align: center;">
-            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🧪</div>
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No Sample Requests Found</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 500px; margin: 0 auto 1.5rem;">
                 Request physical samples directly from any verified supplier's product page to test material composition and quality before committing to bulk container orders.
@@ -102,7 +102,7 @@
                                     <span class="badge" style="background: var(--bg-surface); border: 1px solid var(--border-color); font-size: 0.7rem;">
                                         <?= ucfirst(str_replace('_', ' ', e($s['cost_type']))) ?>
                                     </span>
-                                    <?php if ((float)$s['sample_fee'] > 0): ?>
+                                    <?php if ((float)$s['sample_fee'] >0): ?>
                                         <div style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 700; margin-top: 2px;">
                                             <?= e($s['currency']) ?> $<?= number_format((float)$s['sample_fee'], 2) ?>
                                         </div>
@@ -121,7 +121,7 @@
                                         ];
                                         $style = $statusColors[$s['status']] ?? 'background: var(--bg-surface);';
                                     ?>
-                                    <span class="badge" style="<?= $style ?> font-weight: 700;">
+                                    <span class="badge" style="<?= $style ?>font-weight: 700;">
                                         <?= ucfirst(e($s['status'])) ?>
                                     </span>
                                 </td>
@@ -144,7 +144,7 @@
                                 </td>
                                 <td>
                                     <a href="<?= url('/samples/' . (int)$s['id']) ?>" class="btn btn-sm btn-outline-dark" style="padding: 4px 10px; font-size: 0.75rem;">
-                                        View Details →
+                                        View Details
                                     </a>
                                 </td>
                             </tr>

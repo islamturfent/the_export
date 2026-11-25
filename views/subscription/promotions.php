@@ -3,7 +3,7 @@
 
         <div style="margin-bottom: 1.5rem;">
             <a href="/subscription" style="color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-                ← Back to Subscription Dashboard
+                Back to Subscription Dashboard
             </a>
         </div>
 
@@ -35,12 +35,12 @@
             <!-- Active Campaigns List -->
             <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                 <h2 style="font-size: 1.25rem; font-weight: 800; color: #0c2340; margin: 0 0 1rem 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
-                    📢 Running Ad Campaigns & Performance
+                    Running Ad Campaigns & Performance
                 </h2>
 
                 <?php if (empty($promotions)): ?>
                     <div style="text-align: center; padding: 3rem 1rem; color: #7f8c8d;">
-                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📢</div>
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
                         <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin: 0 0 0.5rem 0;">No advertising campaigns launched yet.</h3>
                         <p style="font-size: 0.85rem; margin: 0;">Create a sponsored placement on the right to start generating targeted buyer clicks.</p>
                     </div>
@@ -48,7 +48,7 @@
                     <div style="display: flex; flex-direction: column; gap: 1rem;">
                         <?php foreach ($promotions as $camp): ?>
                             <?php 
-                                $ctr = $camp['impressions'] > 0 ? round(($camp['clicks'] / $camp['impressions']) * 100, 2) : 0.0;
+                                $ctr = $camp['impressions'] >0 ? round(($camp['clicks'] / $camp['impressions']) * 100, 2) : 0.0;
                                 $spentPct = min(100, round(($camp['spent'] / max(1, $camp['budget'])) * 100));
                             ?>
                             <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; background: <?= $camp['status'] === 'active' ? '#ffffff' : '#f8fafc' ?>;">

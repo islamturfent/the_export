@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>🤝 Global Commercial Network</span>
+                    <span>Global Commercial Network</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Distributor & Regional Representative Finder</h1>
                 <p style="color: #cbd5e1; max-width: 720px; font-size: 1rem;">
@@ -12,7 +12,7 @@
             </div>
             <div>
                 <a href="<?= url('/network/agreements') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-                    📜 My Representation Agreements
+                    My Representation Agreements
                 </a>
             </div>
         </div>
@@ -66,7 +66,7 @@
                                 <?= str_replace('_', ' ', e($p['company_type'])) ?>
                             </span>
                             <span class="badge" style="background: #f1f5f9; color: #475569; font-weight: 700;">
-                                📍 <?= e($p['country_code']) ?>
+                                <?= e($p['country_code']) ?>
                             </span>
                         </div>
 
@@ -81,7 +81,7 @@
                         <?php if ($p['verification_status'] === 'verified'): ?>
                             <div style="margin-bottom: 0.75rem;">
                                 <span class="badge badge-verified" style="font-size: 0.75rem;">
-                                    ✓ <?= e($p['verification_badge'] ?? 'Verified Partner') ?>
+                                    <?= e($p['verification_badge'] ?? 'Verified Partner') ?>
                                 </span>
                             </div>
                         <?php endif; ?>
@@ -89,7 +89,7 @@
                         <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.75rem; margin-bottom: 1rem; font-size: 0.82rem;">
                             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
                                 <span style="color: var(--text-muted);">Active Representations:</span>
-                                <strong><?= (int)$p['active_representations_count'] ?> Factories</strong>
+                                <strong><?= (int)$p['active_representations_count'] ?>Factories</strong>
                             </div>
                             <?php if (!empty($p['website'])): ?>
                                 <div style="display: flex; justify-content: space-between;">
@@ -107,7 +107,7 @@
                             Showroom
                         </a>
                         <a href="<?= url('/network/agreements/create?rep_id=' . $p['id']) ?>" class="btn btn-sm btn-primary" style="flex: 2;">
-                            🤝 Propose Agency Contract
+                            Propose Agency Contract
                         </a>
                     </div>
                 </div>

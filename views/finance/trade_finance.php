@@ -2,7 +2,7 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">📈 Export Trade Finance & Factoring</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Export Trade Finance & Factoring</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Pre-shipment working capital loans, invoice factoring, and Letter of Credit (L/C) discounting</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
@@ -10,7 +10,7 @@
                     + Apply for Financing
                 </button>
                 <a href="<?= url('/finance') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Finance Hub
+                    Finance Hub
                 </a>
             </div>
         </div>
@@ -21,33 +21,33 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
     <!-- Information Cards -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
         <div class="card" style="padding: 1.5rem; border-top: 3px solid #f68b1f;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧾</div>
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Invoice Factoring</h3>
             <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
                 Get up to 90% of your verified export invoice value advanced immediately upon shipping cargo. Eliminate 60-90 day open account wait times.
             </p>
         </div>
         <div class="card" style="padding: 1.5rem; border-top: 3px solid #0066cc;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏭</div>
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Pre-Shipment Working Capital</h3>
             <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
                 Secure financing to procure raw materials, fibers, and packaging needed to fulfill confirmed wholesale purchase orders.
             </p>
         </div>
         <div class="card" style="padding: 1.5rem; border-top: 3px solid #10b981;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📜</div>
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Letter of Credit (L/C) Discounting</h3>
             <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
                 Discount irrevocable export L/Cs issued by European or international banks into instant liquid cash with competitive interest rates.
@@ -58,7 +58,7 @@
     <!-- Applications Table -->
     <div class="card" style="padding: 0; overflow: hidden;">
         <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">📋 Financing Applications History (<?= count($applications) ?>)</h3>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">Financing Applications History (<?= count($applications) ?>)</h3>
             <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('applyModal').style.display='block'">+ New Application</button>
         </div>
 
@@ -116,7 +116,7 @@
                                         <span style="color: var(--text-muted);">-</span>
                                     <?php endif; ?>
                                 </td>
-                                <td><?= (int)$app['repayment_term_days'] ?> Days</td>
+                                <td><?= (int)$app['repayment_term_days'] ?>Days</td>
                                 <td>
                                     <?php
                                         $badges = [
@@ -129,7 +129,7 @@
                                         ];
                                         $style = $badges[$app['status']] ?? 'background: var(--bg-surface);';
                                     ?>
-                                    <span class="badge" style="<?= $style ?> font-weight: 700;">
+                                    <span class="badge" style="<?= $style ?>font-weight: 700;">
                                         <?= str_replace('_', ' ', strtoupper(e($app['status']))) ?>
                                     </span>
                                 </td>

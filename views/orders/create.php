@@ -2,12 +2,12 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">📑 Draft Commercial Export Order</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Draft Commercial Export Order</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Issue purchase order contract, define Incoterms, and establish milestone payment schedules</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/orders') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Back to Orders
+                    Back to Orders
                 </a>
             </div>
         </div>
@@ -18,7 +18,7 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -153,7 +153,7 @@
         <div style="display: flex; justify-content: flex-end; gap: 1rem;">
             <a href="<?= url('/orders') ?>" class="btn btn-outline-dark">Cancel</a>
             <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2.5rem; font-weight: 700;">
-                📝 Issue Commercial Purchase Order
+                Issue Commercial Purchase Order
             </button>
         </div>
     </form>

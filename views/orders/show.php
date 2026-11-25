@@ -7,7 +7,7 @@
                         Order #<?= e($order['order_number']) ?>
                     </span>
                     <span class="badge badge-verified">
-                        <?= e($order['incoterm']) ?> Term
+                        <?= e($order['incoterm']) ?>Term
                     </span>
                     <span class="badge" style="background: #dbeafe; color: #1e40af; font-weight: 700;">
                         Stage: <?= str_replace('_', ' ', ucfirst(e($order['status']))) ?>
@@ -21,10 +21,10 @@
             </div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                 <a href="<?= url('/orders/' . (int)$order['id'] . '/proforma') ?>" target="_blank" class="btn btn-sm btn-outline-dark">
-                    📄 Proforma Invoice & Contract
+                    Proforma Invoice & Contract
                 </a>
                 <a href="<?= url('/orders') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Back to Orders
+                    Back to Orders
                 </a>
             </div>
         </div>
@@ -35,12 +35,12 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -69,7 +69,7 @@
                     $isPassed = $idx <= $currentIndex;
                     $isCurrent = $idx === $currentIndex;
                 ?>
-                <div style="flex: 1; min-width: 110px; text-align: center; padding: 0.5rem 0.25rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; background: <?= $isCurrent ? 'var(--brand-primary); color: #fff;' : ($isPassed ? '#dcfce7; color: #166534;' : 'var(--bg-surface); color: var(--text-muted);') ?> border: 1px solid var(--border-color);">
+                <div style="flex: 1; min-width: 110px; text-align: center; padding: 0.5rem 0.25rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; background: <?= $isCurrent ? 'var(--brand-primary); color: #fff;' : ($isPassed ? '#dcfce7; color: #166534;' : 'var(--bg-surface); color: var(--text-muted);') ?>border: 1px solid var(--border-color);">
                     <?= $stages[$stgKey] ?>
                 </div>
             <?php endforeach; ?>
@@ -99,7 +99,7 @@
         <div>
             <!-- Section 1: Line Items -->
             <div class="card" style="padding: 1.75rem; margin-bottom: 2rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">📦 Order Line Items (<?= count($items) ?> items)</h3>
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Order Line Items (<?= count($items) ?>items)</h3>
                 <div class="table-responsive">
                     <table class="table" style="font-size: 0.85rem; margin-bottom: 0;">
                         <thead>
@@ -139,7 +139,7 @@
 
             <!-- Section 2: Milestone Payment Schedule -->
             <div class="card" style="padding: 1.75rem; margin-bottom: 2rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">💰 Escrow & Milestone Payment Schedule</h3>
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Escrow & Milestone Payment Schedule</h3>
                 <div class="table-responsive">
                     <table class="table" style="font-size: 0.85rem; margin-bottom: 0;">
                         <thead>
@@ -179,7 +179,7 @@
                                                 </button>
                                             </form>
                                         <?php else: ?>
-                                            <span style="color: var(--brand-primary); font-size: 0.75rem; font-weight: 700;">✓ Settled</span>
+                                            <span style="color: var(--brand-primary); font-size: 0.75rem; font-weight: 700;">Settled</span>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
@@ -192,7 +192,7 @@
             <!-- Section 3: Quality Inspections & Pre-Shipment Audits -->
             <div class="card" style="padding: 1.75rem; margin-bottom: 2rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">🔍 Quality Inspections & AQL 2.5 Audits</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Quality Inspections & AQL 2.5 Audits</h3>
                     <button type="button" class="btn btn-sm btn-outline-dark" onclick="document.getElementById('qaModal').style.display='block'">+ Record QA Audit</button>
                 </div>
 
@@ -221,9 +221,9 @@
                                         </td>
                                         <td><?= e($qi['inspection_standard']) ?></td>
                                         <td>
-                                            <span style="color: #ef4444; font-weight: 700;"><?= (int)$qi['critical_defects'] ?> Crit</span> /
-                                            <span style="color: #f59e0b; font-weight: 700;"><?= (int)$qi['major_defects'] ?> Maj</span> /
-                                            <span style="color: var(--text-secondary);"><?= (int)$qi['minor_defects'] ?> Min</span>
+                                            <span style="color: #ef4444; font-weight: 700;"><?= (int)$qi['critical_defects'] ?>Crit</span> /
+                                            <span style="color: #f59e0b; font-weight: 700;"><?= (int)$qi['major_defects'] ?>Maj</span> /
+                                            <span style="color: var(--text-secondary);"><?= (int)$qi['minor_defects'] ?>Min</span>
                                         </td>
                                         <td>
                                             <span class="badge <?= $qi['result'] === 'passed' ? 'badge-verified' : 'badge-buyer' ?>" style="font-weight: 700;">
@@ -242,7 +242,7 @@
             <!-- Section 4: Freight Logistics & Container Milestones -->
             <div class="card" style="padding: 1.75rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">🚢 Freight Logistics & Container Tracking</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Freight Logistics & Container Tracking</h3>
                     <button type="button" class="btn btn-sm btn-outline-dark" onclick="document.getElementById('shipmentModal').style.display='block'">+ Add Container / Shipment</button>
                 </div>
 
@@ -316,7 +316,7 @@
         <!-- Right Sidebar: Contract Parties & Conditions -->
         <div>
             <div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
-                <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem;">🏢 Contract Parties</h4>
+                <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem;">Contract Parties</h4>
                 
                 <div style="margin-bottom: 1rem;">
                     <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Supplier:</span>
@@ -339,13 +339,13 @@
 
             <!-- Proforma Invoice Link -->
             <div class="card" style="padding: 1.5rem; background: var(--bg-surface); text-align: center;">
-                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📄</div>
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;"></div>
                 <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">Official Proforma Invoice</h4>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
                     Download or print the legal export contract and banking wire details for LC/TT opening.
                 </p>
                 <a href="<?= url('/orders/' . (int)$order['id'] . '/proforma') ?>" target="_blank" class="btn btn-primary btn-sm" style="width: 100%; font-weight: 700;">
-                    Open Proforma Invoice & Contract →
+                    Open Proforma Invoice & Contract
                 </a>
             </div>
         </div>

@@ -17,13 +17,13 @@
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/orders/' . (int)$order['id']) ?>" class="btn btn-sm btn-outline-dark">
-                    ← Order Hub
+                    Order Hub
                 </a>
                 <a href="<?= url('/finance') ?>" class="btn btn-sm btn-outline-dark">
                     Finance Hub
                 </a>
                 <a href="<?= url('/finance/disputes/create/' . (int)$order['id']) ?>" class="btn btn-sm btn-outline-dark" style="color: #ef4444;">
-                    ⚖️ Open Dispute
+                    Open Dispute
                 </a>
             </div>
         </div>
@@ -34,12 +34,12 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -79,7 +79,7 @@
         <div class="card" style="padding: 1.5rem; margin-bottom: 2rem; background: rgba(37, 99, 235, 0.05); border: 1px solid rgba(37, 99, 235, 0.2);">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <h3 style="font-size: 1.1rem; font-weight: 700; color: #1e40af; margin-bottom: 0.25rem;">🔒 Fund Escrow Account</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: #1e40af; margin-bottom: 0.25rem;">Fund Escrow Account</h3>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">
                         Deposit the contract funds into the secure escrow vault to greenlight factory production.
                     </p>
@@ -96,7 +96,7 @@
     <!-- Milestone Release Table -->
     <div class="card" style="padding: 0; margin-bottom: 2rem; overflow: hidden;">
         <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">📋 Milestone Release Conditions & Triggers</h3>
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Milestone Release Conditions & Triggers</h3>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Controlled release upon milestone fulfillment</span>
         </div>
 
@@ -126,14 +126,14 @@
                             </td>
                             <td>
                                 <?php if ($isBuyer && (float)$escrow['held_amount'] >= (float)$m['amount'] && $m['status'] !== 'verified'): ?>
-                                    <form action="<?= url('/finance/escrow/' . (int)$order['id'] . '/release/' . (int)$m['id']) ?>" method="POST" onsubmit="return confirm('Release <?= e($m['currency']) ?> $<?= number_format((float)$m['amount'], 2) ?> to supplier?');" style="margin: 0;">
+                                    <form action="<?= url('/finance/escrow/' . (int)$order['id'] . '/release/' . (int)$m['id']) ?>" method="POST" onsubmit="return confirm('Release <?= e($m['currency']) ?> $<?= number_format((float)$m['amount'], 2) ?>to supplier?');" style="margin: 0;">
                                         <?= csrf_field() ?>
                                         <button type="submit" class="btn btn-sm btn-primary" style="font-size: 0.75rem; padding: 4px 10px; font-weight: 700;">
-                                            🔓 Authorize & Release Funds
+                                            Authorize & Release Funds
                                         </button>
                                     </form>
                                 <?php elseif ($m['status'] === 'verified'): ?>
-                                    <span style="color: #10b981; font-weight: 700; font-size: 0.8rem;">✓ Released to Supplier</span>
+                                    <span style="color: #10b981; font-weight: 700; font-size: 0.8rem;">Released to Supplier</span>
                                 <?php else: ?>
                                     <span style="color: var(--text-muted); font-size: 0.75rem;">Awaiting escrow funding</span>
                                 <?php endif; ?>
@@ -148,7 +148,7 @@
     <!-- Escrow Transactions Ledger -->
     <div class="card" style="padding: 0; overflow: hidden;">
         <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color);">
-            <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">📜 Vault Audit Ledger</h3>
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Vault Audit Ledger</h3>
         </div>
 
         <?php if (empty($transactions)): ?>

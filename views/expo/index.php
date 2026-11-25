@@ -5,7 +5,7 @@
         <div style="background: linear-gradient(135deg, #0c2340 0%, #173860 100%); border-radius: 12px; padding: 3rem 2.5rem; margin-bottom: 2.5rem; color: #ffffff; box-shadow: 0 4px 15px rgba(12, 35, 64, 0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
             <div>
                 <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(246, 139, 31, 0.2); color: #f68b1f; border: 1px solid rgba(246, 139, 31, 0.4); padding: 0.3rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.75rem;">
-                    🌐 International Trade Pavilions & Virtual Expos
+                    International Trade Pavilions & Virtual Expos
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; margin: 0 0 0.75rem 0; letter-spacing: -0.02em;">
                     Digital Export Trade Fairs & 3D Pavilions
@@ -26,7 +26,7 @@
                 Active & Live Global Exhibitions
             </h2>
             <span style="font-size: 0.85rem; color: #64748b; font-weight: 600;">
-                Showing <?= count($exhibitions) ?> virtual pavilions
+                Showing <?= count($exhibitions) ?>virtual pavilions
             </span>
         </div>
 
@@ -42,7 +42,7 @@
                                 <?= htmlspecialchars($expo['featured_sector'] ?? 'Global B2B') ?>
                             </span>
                             <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; color: #2ecc71; background: rgba(46, 204, 113, 0.2); padding: 0.2rem 0.5rem; border-radius: 9999px;">
-                                <span style="width: 6px; height: 6px; border-radius: 50%; background: #2ecc71;"></span> LIVE EXPO
+                                <span style="width: 6px; height: 6px; border-radius: 50%; background: #2ecc71;"></span>LIVE EXPO
                             </span>
                         </div>
                         <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.5rem 0; line-height: 1.3;">
@@ -81,7 +81,7 @@
                         </div>
 
                         <a href="<?= url('/expo/' . htmlspecialchars($expo['slug'])) ?>" class="btn" style="display: block; text-align: center; background: #0c2340; color: #ffffff; font-weight: 700; font-size: 0.9rem; padding: 0.75rem 1rem; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(12, 35, 64, 0.2);">
-                            Enter Virtual Exhibition Pavilion &rarr;
+                            Enter Virtual Exhibition Pavilion 
                         </a>
                     </div>
 

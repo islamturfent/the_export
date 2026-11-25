@@ -2,7 +2,7 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">📋 My Posted RFQs</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">My Posted RFQs</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Monitor purchase inquiries, received supplier quotations, and awarded procurement contracts</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
@@ -16,7 +16,7 @@
 <div class="container" style="padding: 2.5rem 1.5rem;">
     <?php if (empty($rfqs)): ?>
         <div class="card" style="padding: 3rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📋</div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No RFQs posted yet</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Post your first RFQ to receive competitive bids from verified manufacturers.</p>
             <a href="<?= url('/rfq/create') ?>" class="btn btn-sm btn-primary">+ Post a Request for Quotation</a>
@@ -43,7 +43,7 @@
                                 <td>
                                     <strong><a href="<?= url('/rfq/' . e($r['slug'])) ?>"><?= e($r['title']) ?></a></strong>
                                     <?php if ($r['is_confidential']): ?>
-                                        <span class="badge" style="font-size: 0.65rem; background: #f1f5f9; color: #475569;">🔒 Confidential</span>
+                                        <span class="badge" style="font-size: 0.65rem; background: #f1f5f9; color: #475569;">Confidential</span>
                                     <?php endif; ?>
                                 </td>
                                 <td><span class="badge badge-buyer"><?= e($r['category_name']) ?></span></td>
@@ -53,7 +53,7 @@
                                 </td>
                                 <td><span class="badge badge-verified"><?= e($r['incoterm']) ?></span></td>
                                 <td>
-                                    <strong><?= (int)$r['quote_count'] ?> Quotes</strong>
+                                    <strong><?= (int)$r['quote_count'] ?>Quotes</strong>
                                 </td>
                                 <td>
                                     <span class="badge <?= $r['status'] === 'awarded' ? 'badge-verified' : ($r['status'] === 'published' ? 'badge-buyer' : 'badge-supplier') ?>">

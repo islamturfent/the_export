@@ -23,7 +23,7 @@
                         <?= htmlspecialchars($hall['name']) ?>
                     </span>
                     <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; color: #2ecc71; background: rgba(46, 204, 113, 0.2); padding: 0.2rem 0.6rem; border-radius: 9999px;">
-                        <span style="width: 6px; height: 6px; border-radius: 50%; background: #2ecc71;"></span> STAND OPEN
+                        <span style="width: 6px; height: 6px; border-radius: 50%; background: #2ecc71;"></span>STAND OPEN
                     </span>
                 </div>
 
@@ -32,11 +32,11 @@
                 </h1>
 
                 <div style="display: flex; gap: 1rem; font-size: 0.9rem; opacity: 0.9;">
-                    <span>📍 <?= htmlspecialchars($booth['city'] ? $booth['city'] . ', ' . $booth['country_code'] : $booth['country_code']) ?></span>
+                    <span><?= htmlspecialchars($booth['city'] ? $booth['city'] . ', ' . $booth['country_code'] : $booth['country_code']) ?></span>
                     <span>•</span>
-                    <span>🏢 Verified Manufacturer & Exporter</span>
+                    <span>Verified Manufacturer & Exporter</span>
                     <span>•</span>
-                    <span>👁 <?= (int)$booth['visitor_count'] ?> Total Stand Visits</span>
+                    <span><?= (int)$booth['visitor_count'] ?>Total Stand Visits</span>
                 </div>
             </div>
 
@@ -44,14 +44,14 @@
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
                 <?php if (!empty($booth['company_slug'])): ?>
                     <a href="<?= url('/showroom/' . htmlspecialchars($booth['company_slug'])) ?>" target="_blank" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none;">
-                        🏢 Full Showroom
+                        Full Showroom
                     </a>
                 <?php endif; ?>
                 <a href="<?= url('/catalog/pdf-export') ?>" target="_blank" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none;">
-                    📥 Digital Catalog (PDF)
+                    Digital Catalog (PDF)
                 </a>
                 <a href="<?= url('/messages') ?>" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; padding: 0.65rem 1.5rem; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 10px rgba(246, 139, 31, 0.3);">
-                    💬 Request Sourcing Meeting
+                    Request Sourcing Meeting
                 </a>
             </div>
         </div>
@@ -63,7 +63,7 @@
                 <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
                         <h2 style="font-size: 1.25rem; font-weight: 800; color: #0c2340; margin: 0;">
-                            📦 Featured Expo Collections & Products
+                            Featured Expo Collections & Products
                         </h2>
                         <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">
                             Prices displayed in <?= htmlspecialchars($userCurrency) ?>
@@ -129,10 +129,10 @@
                 <!-- Factory Tour Presentation / Video Block -->
                 <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                     <h2 style="font-size: 1.15rem; font-weight: 800; color: #0c2340; margin: 0 0 1rem 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
-                        🏭 Interactive Digital Stand & Factory Presentation
+                        Interactive Digital Stand & Factory Presentation
                     </h2>
                     <div style="background: #0c2340; border-radius: 8px; padding: 3rem; text-align: center; color: #ffffff;">
-                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎥</div>
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
                         <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0 0 0.5rem 0;">Virtual Stand Presentation & 3D Walkthrough</h3>
                         <p style="font-size: 0.85rem; opacity: 0.8; max-width: 480px; margin: 0 auto 1.25rem;">
                             Direct audio-video conference channel with the plant export director. Schedule an inspected walkthrough of factory machinery.
@@ -148,7 +148,7 @@
             <div>
                 <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 1.5rem;">
                     <h3 style="font-size: 1.1rem; font-weight: 800; color: #0c2340; margin: 0 0 1rem 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.5rem;">
-                        🏢 Exhibitor Overview
+                        Exhibitor Overview
                     </h3>
 
                     <div style="display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.88rem;">
@@ -170,7 +170,7 @@
                             <div>
                                 <span style="color: #64748b; font-size: 0.8rem; display: block;">Website</span>
                                 <a href="<?= htmlspecialchars($booth['website']) ?>" target="_blank" style="color: #0c2340; font-weight: 600;">
-                                    <?= htmlspecialchars($booth['website']) ?> &rarr;
+                                    <?= htmlspecialchars($booth['website']) ?> 
                                 </a>
                             </div>
                         <?php endif; ?>
@@ -180,7 +180,7 @@
                 <!-- Currency Switcher Tool -->
                 <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                     <h3 style="font-size: 1rem; font-weight: 800; color: #0c2340; margin: 0 0 0.75rem 0;">
-                        💱 Live Wholesale Currency
+                        Live Wholesale Currency
                     </h3>
                     <p style="font-size: 0.8rem; color: #64748b; margin: 0 0 1rem 0;">
                         View wholesale unit prices converted live to your operating trade currency.

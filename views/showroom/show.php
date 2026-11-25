@@ -10,15 +10,15 @@
                         <h1 style="font-size: 2rem; font-weight: 800; color: #ffffff;"><?= e($company['name']) ?></h1>
                         <?php if ($company['verification_status'] === 'verified'): ?>
                             <span class="badge badge-verified" style="font-size: 0.85rem; padding: 4px 10px;">
-                                ✓ <?= e($company['verification_badge'] ?? 'Verified Enterprise') ?>
+                                <?= e($company['verification_badge'] ?? 'Verified Enterprise') ?>
                             </span>
                         <?php endif; ?>
                     </div>
                     <p style="color: #cbd5e1; font-size: 0.95rem;">
-                        📍 <?= e($company['city'] ? $company['city'] . ', ' : '') ?><?= e($company['country_code']) ?> &bull;
+                        <?= e($company['city'] ? $company['city'] . ', ' : '') ?><?= e($company['country_code']) ?> &bull;
                         Primary: <strong><?= ucfirst(e($company['company_type'])) ?></strong>
                         <?php if (!empty($company['website'])): ?>
-                            &bull; 🌐 <a href="<?= e($company['website']) ?>" target="_blank" rel="noopener" style="color: #93c5fd;"><?= e($company['website']) ?></a>
+                            &bull; <a href="<?= e($company['website']) ?>" target="_blank" rel="noopener" style="color: #93c5fd;"><?= e($company['website']) ?></a>
                         <?php endif; ?>
                     </p>
                 </div>
@@ -31,7 +31,7 @@
                     <input type="hidden" name="context_type" value="direct">
                     <input type="hidden" name="subject" value="Commercial Sourcing Inquiry with <?= e($company['name']) ?>">
                     <button type="submit" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-                        💬 Contact Supplier
+                        Contact Supplier
                     </button>
                 </form>
                 <a href="#catalog" class="btn btn-primary">Browse Catalog (<?= count($products) ?>)</a>
@@ -45,7 +45,7 @@
     <?php if (!empty($facilities)): ?>
         <section style="margin-bottom: 3rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-                <h2 style="font-size: 1.35rem; font-weight: 700;">🏭 Production Facilities & Industrial Capacity</h2>
+                <h2 style="font-size: 1.35rem; font-weight: 700;">Production Facilities & Industrial Capacity</h2>
                 <span class="badge badge-buyer">Direct Manufacturing Infrastructure</span>
             </div>
 
@@ -54,7 +54,7 @@
                     <div class="card">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
                             <span class="badge badge-verified"><?= strtoupper(e($fac['facility_type'])) ?></span>
-                            <span style="font-size: 0.8rem; color: var(--text-muted);">📍 <?= e($fac['city'] ?? '') ?>, <?= e($fac['country_code']) ?></span>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);"><?= e($fac['city'] ?? '') ?>, <?= e($fac['country_code']) ?></span>
                         </div>
                         <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;"><?= e($fac['facility_name']) ?></h3>
                         
@@ -91,7 +91,7 @@
     <?php if (!empty($certificates)): ?>
         <section style="margin-bottom: 3rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-                <h2 style="font-size: 1.35rem; font-weight: 700;">📜 Verified Compliance Standards & Certifications</h2>
+                <h2 style="font-size: 1.35rem; font-weight: 700;">Verified Compliance Standards & Certifications</h2>
                 <span class="badge badge-verified">Third-Party Audited</span>
             </div>
 
@@ -99,7 +99,7 @@
                 <?php foreach ($certificates as $cert): ?>
                     <div class="card" style="padding: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-                            <span style="font-size: 1.25rem;">🏅</span>
+                            <span style="font-size: 1.25rem;"></span>
                             <strong style="font-size: 1rem;"><?= e($cert['certificate_name']) ?></strong>
                         </div>
                         <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem;">
@@ -117,7 +117,7 @@
     <!-- Company Published Products (Showroom Catalog) -->
     <section id="catalog">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.35rem; font-weight: 700;">📦 Product Showroom & Collections (<?= count($products) ?>)</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 700;">Product Showroom & Collections (<?= count($products) ?>)</h2>
             <span style="font-size: 0.85rem; color: var(--text-secondary);">Direct Export Ready</span>
         </div>
 
@@ -137,7 +137,7 @@
                                 <a href="<?= url('/product/' . e($p['slug'])) ?>"><?= e($p['title']) ?></a>
                             </h3>
                             <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
-                                MOQ: <strong><?= number_format($p['moq']) ?> <?= e($p['moq_unit']) ?></strong> &bull; Lead Time: <strong><?= (int)$p['lead_time_days'] ?> Days</strong>
+                                MOQ: <strong><?= number_format($p['moq']) ?> <?= e($p['moq_unit']) ?></strong> &bull; Lead Time: <strong><?= (int)$p['lead_time_days'] ?>Days</strong>
                             </p>
                         </div>
 
@@ -148,7 +148,7 @@
                                     <?= e($p['currency']) ?> $<?= number_format((float)$p['base_price'], 2) ?>
                                 </span>
                             </div>
-                            <a href="<?= url('/product/' . e($p['slug'])) ?>" class="btn btn-sm btn-primary">Details &rarr;</a>
+                            <a href="<?= url('/product/' . e($p['slug'])) ?>" class="btn btn-sm btn-primary">Details </a>
                         </div>
                     </div>
                 <?php endforeach; ?>

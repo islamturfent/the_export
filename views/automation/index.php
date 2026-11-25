@@ -18,12 +18,12 @@
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
                 <form action="/automation/scan-matches" method="POST" style="margin: 0;">
                     <button type="submit" class="btn" style="background-color: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.6rem 1.2rem; border-radius: 8px;">
-                        🔄 Scan Match Radar
+                        Scan Match Radar
                     </button>
                 </form>
                 <form action="/automation/run-cycle" method="POST" style="margin: 0;">
                     <button type="submit" class="btn" style="background-color: #f68b1f; color: #ffffff; border: none; font-weight: 700; padding: 0.6rem 1.25rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(246, 139, 31, 0.3);">
-                        ⚡ Run Automation Cycle
+                        Run Automation Cycle
                     </button>
                 </form>
             </div>
@@ -42,20 +42,20 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.85rem;">
                 <div>
                     <h2 style="font-size: 1.25rem; font-weight: 800; color: #0c2340; margin: 0;">
-                        🎯 Lead Compatibility Match Radar
+                        Lead Compatibility Match Radar
                     </h2>
                     <p style="margin: 0.25rem 0 0; font-size: 0.85rem; color: #5a6e85;">
                         Active buyer RFQs matched against your factory production specs, volume tiers, and export destinations.
                     </p>
                 </div>
                 <span style="font-size: 0.85rem; font-weight: 700; color: #0c2340; background: #eef3f8; padding: 0.35rem 0.85rem; border-radius: 20px;">
-                    <?= count($matches) ?> High-Affinity Leads
+                    <?= count($matches) ?>High-Affinity Leads
                 </span>
             </div>
 
             <?php if (empty($matches)): ?>
                 <div style="text-align: center; padding: 3rem 1rem; color: #7f8c8d;">
-                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📡</div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
                     <p style="font-size: 1rem; font-weight: 600; margin: 0;">No active matched leads currently detected.</p>
                     <p style="font-size: 0.85rem; margin: 0.25rem 0 1rem;">Click "Scan Match Radar" above to re-index all open requests.</p>
                 </div>
@@ -72,7 +72,7 @@
                             <div>
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
                                     <div style="background: <?= $scoreBg ?>; color: <?= $scoreColor ?>; border: 1px solid <?= $scoreColor ?>; padding: 0.25rem 0.65rem; border-radius: 6px; font-weight: 800; font-size: 0.85rem;">
-                                        ★ <?= $score ?>% Match Score
+                                        <?= $score ?>% Match Score
                                     </div>
                                     <span style="font-size: 0.75rem; color: #8898aa; font-weight: 600;">
                                         <?= date('d M Y', strtotime($match['rfq_date'])) ?>
@@ -86,11 +86,11 @@
                                 </h3>
 
                                 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; font-size: 0.8rem; color: #5a6e85;">
-                                    <span>🏢 <?= htmlspecialchars($match['buyer_company_name']) ?> (<?= htmlspecialchars($match['buyer_country']) ?>)</span>
+                                    <span><?= htmlspecialchars($match['buyer_company_name']) ?> (<?= htmlspecialchars($match['buyer_country']) ?>)</span>
                                     <span>•</span>
-                                    <span>📦 <?= number_format((float)$match['quantity']) ?> <?= htmlspecialchars($match['quantity_unit']) ?></span>
+                                    <span><?= number_format((float)$match['quantity']) ?> <?= htmlspecialchars($match['quantity_unit']) ?></span>
                                     <span>•</span>
-                                    <span>📍 <?= htmlspecialchars($match['incoterm']) ?></span>
+                                    <span><?= htmlspecialchars($match['incoterm']) ?></span>
                                 </div>
 
                                 <?php if (!empty($reasons)): ?>
@@ -115,7 +115,7 @@
                                     </strong>
                                 </div>
                                 <a href="/rfq/<?= htmlspecialchars($match['rfq_slug']) ?>" class="btn" style="background: #0c2340; color: #ffffff; font-size: 0.85rem; font-weight: 700; padding: 0.45rem 1rem; border-radius: 6px; text-decoration: none;">
-                                    Submit Quotation →
+                                    Submit Quotation
                                 </a>
                             </div>
                         </div>
@@ -131,7 +131,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
                     <div>
                         <h2 style="font-size: 1.15rem; font-weight: 800; color: #0c2340; margin: 0;">
-                            ⚡ Automated Lead Routing Rules
+                            Automated Lead Routing Rules
                         </h2>
                         <span style="font-size: 0.8rem; color: #64748b;">Auto-assign incoming buyer RFQs & inquiries by territory</span>
                     </div>
@@ -171,8 +171,7 @@
                                     </form>
                                     <form action="/automation/rules/<?= $rule['id'] ?>/delete" method="POST" style="margin: 0;" onsubmit="return confirm('Delete this routing rule?');">
                                         <button type="submit" class="btn" style="background: none; border: 1px solid #fee2e2; color: #ef4444; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
-                                            ✕
-                                        </button>
+                                                                                    </button>
                                     </form>
                                 </div>
                             </div>
@@ -186,7 +185,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
                     <div>
                         <h2 style="font-size: 1.15rem; font-weight: 800; color: #0c2340; margin: 0;">
-                            ⏱️ Pipeline Follow-up Triggers
+                            ⏱Pipeline Follow-up Triggers
                         </h2>
                         <span style="font-size: 0.8rem; color: #64748b;">Automate quote reminders & idle deal actions</span>
                     </div>
@@ -226,7 +225,7 @@
                                     <div style="font-size: 0.78rem; color: #64748b;">
                                         <span>Trigger: <?= $triggerOptions[$trig['trigger_event']] ?? $trig['trigger_event'] ?></span><br>
                                         <span>Action: <?= $actionOptions[$trig['action_type']] ?? $trig['action_type'] ?></span> •
-                                        <span>Executed: <strong><?= (int)$trig['execution_count'] ?> times</strong></span>
+                                        <span>Executed: <strong><?= (int)$trig['execution_count'] ?>times</strong></span>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 0.4rem;">
@@ -237,8 +236,7 @@
                                     </form>
                                     <form action="/automation/triggers/<?= $trig['id'] ?>/delete" method="POST" style="margin: 0;" onsubmit="return confirm('Delete this trigger?');">
                                         <button type="submit" class="btn" style="background: none; border: 1px solid #fee2e2; color: #ef4444; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; cursor: pointer;">
-                                            ✕
-                                        </button>
+                                                                                    </button>
                                     </form>
                                 </div>
                             </div>
@@ -252,7 +250,7 @@
         <!-- SECTION 4: AUTOMATION EXECUTION AUDIT LOGS -->
         <div style="background: #ffffff; border-radius: 12px; padding: 1.75rem; border: 1px solid #e1e8ed; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
             <h2 style="font-size: 1.15rem; font-weight: 800; color: #0c2340; margin: 0 0 1rem 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
-                📋 Automation Execution History & Audit Logs
+                Automation Execution History & Audit Logs
             </h2>
 
             <?php if (empty($logs)): ?>

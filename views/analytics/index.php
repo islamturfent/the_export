@@ -41,8 +41,8 @@
                     <?= number_format((int)$summary['total_views']) ?>
                 </div>
                 <div style="font-size: 0.8rem; color: #64748b;">
-                    <span>🏢 Showroom: <?= (int)$summary['showroom_views'] ?></span> • 
-                    <span>📦 Catalog: <?= (int)$summary['product_views'] ?></span>
+                    <span>Showroom: <?= (int)$summary['showroom_views'] ?></span> • 
+                    <span>Catalog: <?= (int)$summary['product_views'] ?></span>
                 </div>
             </div>
 
@@ -68,7 +68,7 @@
                     <?= $summary['win_rate'] ?>%
                 </div>
                 <div style="font-size: 0.8rem; color: #64748b;">
-                    <span><?= (int)$summary['rfqs_won'] ?> won</span> of <?= (int)$summary['rfqs_quoted'] ?> submitted bids
+                    <span><?= (int)$summary['rfqs_won'] ?>won</span>of <?= (int)$summary['rfqs_quoted'] ?>submitted bids
                 </div>
             </div>
 
@@ -95,7 +95,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
                     <div>
                         <h2 style="font-size: 1.15rem; font-weight: 800; color: #0c2340; margin: 0;">
-                            📈 Daily Buyer Traffic & Interest (Last 14 Days)
+                            Daily Buyer Traffic & Interest (Last 14 Days)
                         </h2>
                         <span style="font-size: 0.8rem; color: #64748b;">Pure native SVG trajectory of catalog visits</span>
                     </div>
@@ -109,7 +109,7 @@
             <!-- Right: Top 5 Sourcing Buyer Countries -->
             <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                 <h2 style="font-size: 1.15rem; font-weight: 800; color: #0c2340; margin: 0 0 1rem 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
-                    🌍 Top Sourcing Buyer Countries
+                    Top Sourcing Buyer Countries
                 </h2>
 
                 <div style="display: flex; flex-direction: column; gap: 1rem;">
@@ -118,7 +118,7 @@
                             <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.3rem;">
                                 <strong style="color: #0c2340;"><?= htmlspecialchars($tc['country']) ?></strong>
                                 <span style="color: #64748b; font-weight: 600;">
-                                    <?= (int)$tc['count'] ?> visits (<?= $tc['pct'] ?>%)
+                                    <?= (int)$tc['count'] ?>visits (<?= $tc['pct'] ?>%)
                                 </span>
                             </div>
                             <div style="background: #f1f5f9; height: 8px; border-radius: 9999px; overflow: hidden;">
@@ -139,10 +139,10 @@
         <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
                 <h2 style="font-size: 1.15rem; font-weight: 800; color: #0c2340; margin: 0;">
-                    ⭐ Most Viewed Export Products
+                    Most Viewed Export Products
                 </h2>
                 <a href="<?= url('/catalog') ?>" style="color: #f68b1f; font-weight: 700; font-size: 0.85rem; text-decoration: none;">
-                    Manage All Catalog &rarr;
+                    Manage All Catalog 
                 </a>
             </div>
 
@@ -174,11 +174,11 @@
                                     <?= htmlspecialchars($tp['currency']) ?> <?= number_format((float)$tp['base_price'], 2) ?>
                                 </td>
                                 <td style="padding: 0.75rem 1rem; font-weight: 800; color: #f68b1f;">
-                                    <?= number_format((int)$tp['view_count']) ?> views
+                                    <?= number_format((int)$tp['view_count']) ?>views
                                 </td>
                                 <td style="padding: 0.75rem 1rem; text-align: right;">
                                     <a href="<?= url('/product/' . htmlspecialchars($tp['slug'])) ?>" target="_blank" class="btn" style="background: none; border: 1px solid #cbd5e1; font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 4px; color: #0c2340; text-decoration: none;">
-                                        View Product &rarr;
+                                        View Product 
                                     </a>
                                 </td>
                             </tr>

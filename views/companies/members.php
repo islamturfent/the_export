@@ -5,7 +5,7 @@
                 <h1 style="font-size: 1.5rem; font-weight: 800;"><?= __('team_members') ?></h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Assign granular roles, manage user permissions, and invite commercial colleagues</p>
             </div>
-            <a href="<?= url('/dashboard') ?>" class="btn btn-sm btn-outline-dark">&larr; Dashboard</a>
+            <a href="<?= url('/dashboard') ?>" class="btn btn-sm btn-outline-dark">Dashboard</a>
         </div>
     </div>
 </div>
@@ -122,9 +122,9 @@
         <!-- Right: Invite Form -->
         <div>
             <div class="card">
-                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">✉️ <?= __('invite_team_member') ?></h3>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;"><?= __('invite_team_member') ?></h3>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-                    Send an invitation token allowing a teammate to join this corporate workspace.
+                    Send an invitation token allowing a teammate to join this company.
                 </p>
 
                 <?php if ($isAdmin): ?>
@@ -148,7 +148,7 @@
                             </select>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Generate & Send Invite &rarr;</button>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Generate & Send Invite </button>
                     </form>
                 <?php else: ?>
                     <div class="alert alert-info" style="font-size: 0.85rem;">

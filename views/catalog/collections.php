@@ -2,7 +2,7 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">📁 Country & Buyer Product Collections</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Country & Buyer Product Collections</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Create market-specific catalogs, tailored country showcases, and private buyer offerings with customized pricing</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
@@ -10,7 +10,7 @@
                     + Create New Collection
                 </a>
                 <a href="<?= url('/catalog') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Back to Catalog
+                    Back to Catalog
                 </a>
             </div>
         </div>
@@ -21,18 +21,18 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
     <?php if (empty($collections)): ?>
         <div class="card" style="padding: 3.5rem; text-align: center;">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">🌍</div>
+            <div style="font-size: 3rem; margin-bottom: 1rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No Collections Created Yet</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 500px; margin: 0 auto 1.5rem;">
                 Curate tailored product selections for specific export markets (e.g., German Summer Collection) or specific key account buyers with custom wholesale pricing.
@@ -48,7 +48,7 @@
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
                             <span class="badge" style="background: var(--bg-surface); border: 1px solid var(--border-color); font-weight: 700; font-size: 0.75rem;">
-                                <?= !empty($col['target_country']) ? '🌍 ' . e($col['target_country']) : '🌐 Global' ?>
+                                <?= !empty($col['target_country']) ? '' . e($col['target_country']) : 'Global' ?>
                             </span>
                             <span class="badge <?= $col['access_type'] === 'public' ? 'badge-verified' : 'badge-supplier' ?>" style="font-size: 0.7rem;">
                                 <?= ucfirst(str_replace('_', ' ', e($col['access_type']))) ?>
@@ -69,12 +69,12 @@
 
                         <?php if (!empty($col['customer_name'])): ?>
                             <div style="font-size: 0.8rem; margin-bottom: 0.75rem; background: rgba(37, 99, 235, 0.08); padding: 0.35rem 0.65rem; border-radius: 4px; color: #1e40af;">
-                                👤 Dedicated Buyer: <strong><?= e($col['customer_name']) ?></strong>
+                                Dedicated Buyer: <strong><?= e($col['customer_name']) ?></strong>
                             </div>
                         <?php endif; ?>
 
                         <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                            📦 Products Included: <strong style="color: var(--text-primary);"><?= (int)$col['product_count'] ?> items</strong>
+                            Products Included: <strong style="color: var(--text-primary);"><?= (int)$col['product_count'] ?>items</strong>
                         </div>
                     </div>
 
@@ -85,15 +85,15 @@
                                     Manage
                                 </a>
                                 <a href="<?= url('/collections/' . e($col['access_token'])) ?>" target="_blank" class="btn btn-sm btn-outline-dark" style="font-size: 0.75rem; padding: 4px 8px;">
-                                    🔗 Share Link
+                                    Share Link
                                 </a>
                                 <a href="<?= url('/catalog/pdf-export?collection_id=' . (int)$col['id']) ?>" target="_blank" class="btn btn-sm btn-outline-dark" style="font-size: 0.75rem; padding: 4px 8px;">
-                                    📄 PDF
+                                    PDF
                                 </a>
                             </div>
                             <form action="<?= url('/catalog/collections/delete/' . (int)$col['id']) ?>" method="POST" onsubmit="return confirm('Delete this collection?');" style="margin: 0;">
                                 <?= csrf_field() ?>
-                                <button type="submit" class="btn btn-sm btn-outline-dark" style="color: #ef4444; font-size: 0.75rem; padding: 4px 8px;">✕</button>
+                                <button type="submit" class="btn btn-sm btn-outline-dark" style="color: #ef4444; font-size: 0.75rem; padding: 4px 8px;"></button>
                             </form>
                         </div>
                     </div>

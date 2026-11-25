@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>📊 Private Commercial Pipeline</span>
+                    <span>Private Commercial Pipeline</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">B2B Sales Pipeline & Opportunities</h1>
                 <p style="color: #cbd5e1; max-width: 680px; font-size: 1rem;">
@@ -15,7 +15,7 @@
                     + New Deal Opportunity
                 </button>
                 <a href="<?= url('/crm/customers') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">
-                    👥 Customer Directory
+                    Customer Directory
                 </a>
                 <a href="<?= url('/crm/tasks') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">
                     ⏰ Follow-up Tasks
@@ -34,7 +34,7 @@
             <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem 1.25rem;">
                 <div style="font-size: 0.85rem; color: #94a3b8; font-weight: 500;">Total Deals in Motion</div>
                 <div style="font-size: 1.75rem; font-weight: 800; color: #facc15; margin-top: 0.25rem;">
-                    <?= (int)$totalDeals ?> Deals
+                    <?= (int)$totalDeals ?>Deals
                 </div>
             </div>
             <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem 1.25rem;">
@@ -52,7 +52,7 @@
     <div style="display: flex; gap: 1rem; min-width: 1700px; padding-bottom: 1.5rem;">
         <?php foreach ($stages as $stageKey => $stageLabel): ?>
             <?php 
-                $col = $pipeline[$stageKey] ?? ['deals' => [], 'total_value' => 0, 'count' => 0];
+                $col = $pipeline[$stageKey] ?? ['deals' => [], 'total_value' =>0, 'count' =>0];
                 $isWon = ($stageKey === 'won');
                 $isLost = ($stageKey === 'lost');
             ?>
@@ -85,7 +85,7 @@
 
                                 <div style="font-size: 0.82rem; color: #0284c7; font-weight: 600; margin-bottom: 0.35rem;">
                                     <a href="<?= url('/crm/customers/' . $deal['customer_id']) ?>" style="color: inherit; text-decoration: none;">
-                                        🏢 <?= e($deal['customer_name']) ?> (<?= e($deal['customer_country']) ?>)
+                                        <?= e($deal['customer_name']) ?> (<?= e($deal['customer_country']) ?>)
                                     </a>
                                 </div>
 
@@ -100,7 +100,7 @@
 
                                 <?php if (!empty($deal['expected_close_date'])): ?>
                                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-                                        📅 Close: <?= e($deal['expected_close_date']) ?>
+                                        Close: <?= e($deal['expected_close_date']) ?>
                                     </div>
                                 <?php endif; ?>
 

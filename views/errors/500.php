@@ -5,6 +5,6 @@
         An unexpected server exception occurred while processing this transaction. The issue has been safely recorded in the platform security logs.
     </p>
     <a href="<?= url('/') ?>" class="btn" style="background: #0c2340; color: #ffffff; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 700;">
-        Return to Home Page &rarr;
+        Return to Home Page 
     </a>
 </div>

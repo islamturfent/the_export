@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>💬 Direct B2B Communication</span>
+                    <span>Direct B2B Communication</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Commercial Messages</h1>
                 <p style="color: #cbd5e1; max-width: 680px; font-size: 1rem;">
@@ -23,9 +23,6 @@
 
             <?php if (empty($conversations)): ?>
                 <div style="padding: 3rem 1.5rem; text-align: center; color: var(--text-muted);">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 1rem; color: #94a3b8;">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg>
                     <h4>No commercial messages yet</h4>
                     <p>Start a conversation directly with verified buyers and suppliers from the Marketplace or RFQ Hub.</p>
                     <a href="<?= url('/marketplace') ?>" class="btn btn-outline" style="margin-top: 1rem;">Explore Marketplace</a>
@@ -57,9 +54,9 @@
                                 <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">
                                     <?= date('M d, H:i', strtotime($conv['last_message_time'] ?? $conv['last_message_at'])) ?>
                                 </div>
-                                <?php if (!empty($conv['unread_count']) && (int)$conv['unread_count'] > 0): ?>
+                                <?php if (!empty($conv['unread_count']) && (int)$conv['unread_count'] >0): ?>
                                     <span class="badge" style="background: #ef4444; color: #fff; font-size: 0.8rem; padding: 2px 8px; border-radius: 9999px;">
-                                        <?= (int)$conv['unread_count'] ?> new
+                                        <?= (int)$conv['unread_count'] ?>new
                                     </span>
                                 <?php endif; ?>
                             </div>

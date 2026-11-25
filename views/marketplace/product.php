@@ -28,7 +28,7 @@
                 <?php
                 $galleryImages = !empty($product['images']) ? $product['images'] : [];
                 if (empty($galleryImages) && !empty($product['image_url'])) {
-                    $galleryImages = [['id' => 0, 'image_url' => $product['image_url'], 'is_primary' => 1]];
+                    $galleryImages = [['id' =>0, 'image_url' => $product['image_url'], 'is_primary' =>1]];
                 }
                 ?>
                 <?php if (!empty($galleryImages)): ?>
@@ -41,8 +41,8 @@
                             </span>
                         </div>
 
-                        <!-- Thumbnails Row (if > 1 image) -->
-                        <?php if (count($galleryImages) > 1): ?>
+                        <!-- Thumbnails Row (if >1 image) -->
+                        <?php if (count($galleryImages) >1): ?>
                             <div style="display: flex; gap: 0.6rem; margin-top: 0.75rem; overflow-x: auto; padding-bottom: 4px;">
                                 <?php foreach ($galleryImages as $idx => $gImg): ?>
                                     <button type="button" onclick="selectGalleryImage('<?= e($gImg['image_url']) ?>', <?= $idx + 1 ?>, <?= count($galleryImages) ?>, this)" class="gallery-thumb-btn <?= $idx === 0 ? 'active' : '' ?>" style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 6px; overflow: hidden; border: 2px solid <?= $idx === 0 ? 'var(--brand-primary)' : 'var(--border-color)' ?>; background: var(--bg-surface-muted); padding: 0; cursor: pointer; transition: border-color 0.2s;">
@@ -78,7 +78,7 @@
                 <!-- Wholesale Tiered Pricing Matrix -->
                 <?php if (!empty($product['price_tiers'])): ?>
                     <div style="margin-bottom: 2rem;">
-                        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.85rem;">📦 Volume Tiered Wholesale Pricing</h3>
+                        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.85rem;">Volume Tiered Wholesale Pricing</h3>
                         <div class="table-responsive">
                             <table class="table" style="background: var(--bg-surface-muted); border-radius: var(--radius-md);">
                                 <thead>
@@ -93,7 +93,7 @@
                                     $firstPrice = (float)$product['price_tiers'][0]['unit_price'];
                                     foreach ($product['price_tiers'] as $t):
                                         $price = (float)$t['unit_price'];
-                                        $discount = $firstPrice > 0 ? round((($firstPrice - $price) / $firstPrice) * 100) : 0;
+                                        $discount = $firstPrice >0 ? round((($firstPrice - $price) / $firstPrice) * 100) : 0;
                                     ?>
                                         <tr>
                                             <td>
@@ -105,7 +105,7 @@
                                                 </strong>
                                             </td>
                                             <td>
-                                                <?php if ($discount > 0): ?>
+                                                <?php if ($discount >0): ?>
                                                     <span class="badge badge-verified">-<?= $discount ?>% Volume Discount</span>
                                                 <?php else: ?>
                                                     <span style="color: var(--text-muted); font-size: 0.8rem;">Base Tier</span>
@@ -122,7 +122,7 @@
                 <!-- Dynamic Industry Technical Specifications (Roadmap Page 4 requirement) -->
                 <div>
                     <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.85rem;">
-                        ⚙️ Dynamic Technical Specifications (<?= ucfirst(str_replace('_', ' ', $product['sector'] ?? 'General')) ?>)
+                        Dynamic Technical Specifications (<?= ucfirst(str_replace('_', ' ', $product['sector'] ?? 'General')) ?>)
                     </h3>
                     
                     <?php if (empty($product['dynamic_attributes'])): ?>
@@ -143,7 +143,7 @@
                                     <?php endforeach; ?>
                                     <tr>
                                         <td style="font-weight: 600; color: var(--text-secondary);">Production Lead Time</td>
-                                        <td><strong><?= (int)$product['lead_time_days'] ?> Days from Order Confirmation</strong></td>
+                                        <td><strong><?= (int)$product['lead_time_days'] ?>Days from Order Confirmation</strong></td>
                                     </tr>
                                     <tr>
                                         <td style="font-weight: 600; color: var(--text-secondary);">Minimum Order Quantity (MOQ)</td>
@@ -169,12 +169,12 @@
                         </a>
                     </h2>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
-                        📍 <?= e($product['city'] ? $product['city'] . ', ' : '') ?><?= e($product['country_code']) ?> &bull; <?= ucfirst(e($product['company_type'])) ?>
+                        <?= e($product['city'] ? $product['city'] . ', ' : '') ?><?= e($product['country_code']) ?> &bull; <?= ucfirst(e($product['company_type'])) ?>
                     </p>
 
                     <?php if ($product['verification_status'] === 'verified'): ?>
                         <span class="badge badge-verified">
-                            ✓ <?= e($product['verification_badge'] ?? 'Verified Manufacturer') ?>
+                            <?= e($product['verification_badge'] ?? 'Verified Manufacturer') ?>
                         </span>
                     <?php endif; ?>
                 </div>
@@ -200,28 +200,28 @@
                         <input type="hidden" name="context_id" value="<?= (int)$product['id'] ?>">
                         <input type="hidden" name="subject" value="Commercial Inquiry: <?= e($product['title']) ?>">
                         <button type="submit" class="btn btn-primary" style="width: 100%;">
-                            💬 Send Direct Product Inquiry
+                            Send Direct Product Inquiry
                         </button>
                     </form>
 
                     <a href="<?= url('/samples/request/' . (int)$product['id']) ?>" class="btn btn-outline-dark" style="width: 100%; font-weight: 600;">
-                        🧪 Request Commercial Sample
+                        Request Commercial Sample
                     </a>
 
                     <a href="<?= url('/showroom/' . e($product['company_slug'])) ?>" class="btn btn-outline" style="width: 100%;">
-                        🏢 Visit Verified Showroom &rarr;
+                        Visit Verified Showroom 
                     </a>
 
                     <form action="<?= url('/marketplace/favorite') ?>" method="POST">
                         <?= csrf_field() ?>
                         <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
                         <button type="submit" class="btn btn-outline-dark" style="width: 100%;">
-                            <?= $isFavorite ? '❤️ In Your Favorites' : '🤍 Add to Favorites' ?>
+                            <?= $isFavorite ? 'In Your Favorites' : 'Add to Favorites' ?>
                         </button>
                     </form>
 
                     <a href="<?= url('/compare?ids=' . (int)$product['id']) ?>" class="btn btn-outline-dark" style="width: 100%;">
-                        ⚖️ Add to Product Comparison
+                        Add to Product Comparison
                     </a>
                 </div>
             </div>

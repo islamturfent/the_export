@@ -5,7 +5,7 @@
                 <h1 style="font-size: 1.5rem; font-weight: 800;">+ Post Request for Quotation (RFQ)</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Submit procurement requirements to verified international manufacturers</p>
             </div>
-            <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-outline-dark">&larr; Back to RFQ Board</a>
+            <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-outline-dark">Back to RFQ Board</a>
         </div>
     </div>
 </div>
@@ -108,16 +108,16 @@
                 <label style="display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer;">
                     <input type="checkbox" name="is_confidential" value="1" style="margin-top: 3px;">
                     <div>
-                        <strong style="color: var(--text-primary); font-size: 0.95rem;">🔒 Confidential Inquiry (Mask Buyer Identity)</strong>
+                        <strong style="color: var(--text-primary); font-size: 0.95rem;">Confidential Inquiry (Mask Buyer Identity)</strong>
                         <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
-                            Your company brand name will be masked as <em>"Confidential Verified Buyer"</em> on public boards. Your identity will only be revealed to a supplier whose quotation you accept.
+                            Your company brand name will be masked as <em>"Confidential Verified Buyer"</em>on public boards. Your identity will only be revealed to a supplier whose quotation you accept.
                         </p>
                     </div>
                 </label>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-                Publish RFQ to Global Sourcing Pool &rarr;
+                Publish RFQ to Global Sourcing Pool 
             </button>
         </form>
     </div>

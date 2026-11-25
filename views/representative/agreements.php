@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>📜 Commercial Representation & Agency Hub</span>
+                    <span>Commercial Representation & Agency Hub</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Representation Agreements & Contracts</h1>
                 <p style="color: #cbd5e1; max-width: 700px; font-size: 1rem;">
@@ -15,10 +15,10 @@
                     + Draft New Agreement
                 </a>
                 <a href="<?= url('/network/commissions') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-                    💰 Commission Ledger
+                    Commission Ledger
                 </a>
                 <a href="<?= url('/network/partners') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-                    🔍 Find Partners
+                    Find Partners
                 </a>
             </div>
         </div>
@@ -28,7 +28,7 @@
             <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem 1.25rem;">
                 <div style="font-size: 0.85rem; color: #94a3b8;">Active Agreements</div>
                 <div style="font-size: 1.75rem; font-weight: 800; color: #38bdf8; margin-top: 0.25rem;">
-                    <?= count($agreements) ?> Agreements
+                    <?= count($agreements) ?>Agreements
                 </div>
             </div>
             <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem 1.25rem;">
@@ -83,7 +83,7 @@
                                 <td style="padding: 1rem 1.25rem;">
                                     <strong>#AGR-<?= str_pad((string)$ag['id'], 4, '0', STR_PAD_LEFT) ?></strong>
                                     <div style="margin-top: 4px;">
-                                        <span class="badge" style="<?= $ag['agreement_type'] === 'exclusive' ? 'background: #fef3c7; color: #92400e; border: 1px solid #fde68a;' : 'background: #f1f5f9; color: #475569;' ?> font-size: 0.75rem; text-transform: uppercase;">
+                                        <span class="badge" style="<?= $ag['agreement_type'] === 'exclusive' ? 'background: #fef3c7; color: #92400e; border: 1px solid #fde68a;' : 'background: #f1f5f9; color: #475569;' ?>font-size: 0.75rem; text-transform: uppercase;">
                                             <?= str_replace('_', ' ', $ag['agreement_type']) ?>
                                         </span>
                                     </div>
@@ -91,7 +91,7 @@
 
                                 <td style="padding: 1rem 1rem;">
                                     <a href="<?= url('/showroom/' . $ag['producer_slug']) ?>" target="_blank" style="font-weight: 700; color: var(--text-heading); text-decoration: none;">
-                                        🏭 <?= e($ag['producer_name']) ?>
+                                        <?= e($ag['producer_name']) ?>
                                     </a>
                                     <div style="font-size: 0.78rem; color: var(--text-muted);">
                                         <?= e($ag['producer_country']) ?> &bull; <?= e($ag['authorized_sectors'] ?? 'All Sectors') ?>
@@ -100,7 +100,7 @@
 
                                 <td style="padding: 1rem 1rem;">
                                     <a href="<?= url('/showroom/' . $ag['representative_slug']) ?>" target="_blank" style="font-weight: 700; color: #0284c7; text-decoration: none;">
-                                        🤝 <?= e($ag['representative_name']) ?>
+                                        <?= e($ag['representative_name']) ?>
                                     </a>
                                     <div style="font-size: 0.78rem; color: var(--text-muted);">
                                         <?= e($ag['representative_country']) ?> &bull; Agent
@@ -122,17 +122,17 @@
                                         <?= (float)$ag['commission_rate'] ?>%
                                     </strong>
                                     <div style="font-size: 0.78rem; color: var(--text-muted);">
-                                        <?= ucfirst(e($ag['commission_type'])) ?> rate
+                                        <?= ucfirst(e($ag['commission_type'])) ?>rate
                                     </div>
                                 </td>
 
                                 <td style="padding: 1rem 1rem;">
                                     <div style="font-size: 0.85rem;">
-                                        <?= date('d.m.Y', strtotime($ag['start_date'])) ?> &rarr; <?= date('d.m.Y', strtotime($ag['end_date'])) ?>
+                                        <?= date('d.m.Y', strtotime($ag['start_date'])) ?> <?= date('d.m.Y', strtotime($ag['end_date'])) ?>
                                     </div>
                                     <?php if (!empty($ag['contract_document_url'])): ?>
                                         <a href="<?= e($ag['contract_document_url']) ?>" target="_blank" style="font-size: 0.75rem; color: #0284c7; text-decoration: underline;">
-                                            📄 Contract PDF
+                                            Contract PDF
                                         </a>
                                     <?php endif; ?>
                                 </td>
@@ -146,7 +146,7 @@
                                             'expired' => 'background: #f1f5f9; color: #64748b;'
                                         ];
                                     ?>
-                                    <span class="badge" style="<?= $statusColors[$ag['status']] ?? '' ?> font-size: 0.8rem; text-transform: uppercase;">
+                                    <span class="badge" style="<?= $statusColors[$ag['status']] ?? '' ?>font-size: 0.8rem; text-transform: uppercase;">
                                         <?= e($ag['status']) ?>
                                     </span>
                                 </td>

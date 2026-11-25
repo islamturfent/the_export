@@ -5,7 +5,7 @@
                 <h1 style="font-size: 1.5rem; font-weight: 800;"><?= __('create_company') ?></h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Register a new business organization and initiate its multi-tenant profile</p>
             </div>
-            <a href="<?= url('/dashboard') ?>" class="btn btn-sm btn-outline-dark">&larr; Dashboard</a>
+            <a href="<?= url('/dashboard') ?>" class="btn btn-sm btn-outline-dark">Dashboard</a>
         </div>
     </div>
 </div>
@@ -13,7 +13,7 @@
 <div class="container" style="padding: 2.5rem 1.5rem; max-width: 800px;">
     <?php if (!empty($duplicates)): ?>
         <div class="card" style="border: 2px solid var(--warning); margin-bottom: 2rem; background: #fffbeb;">
-            <h3 style="color: #92400e; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">⚠️ <?= __('duplicate_warning') ?></h3>
+            <h3 style="color: #92400e; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;"><?= __('duplicate_warning') ?></h3>
             <p style="color: #78350f; font-size: 0.9rem; margin-bottom: 1rem;">
                 One or more existing companies match the details you entered. If your organization already exists on The Export, you can claim it instead of creating a duplicate.
             </p>
@@ -126,7 +126,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-                <?= !empty($duplicates) ? 'Confirm & Create New Entity' : 'Create Company Workspace' ?> &rarr;
+                <?= !empty($duplicates) ? 'Confirm & Create New Entity' : 'Create Company' ?> 
             </button>
         </form>
     </div>

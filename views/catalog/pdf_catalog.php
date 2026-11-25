@@ -195,10 +195,10 @@
         <header class="catalog-header">
             <div class="company-brand">
                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-                    <span class="badge-verified">✓ Verified FourSource Supplier</span>
+                    <span class="badge-verified">Verified FourSource Supplier</span>
                     <?php if ($collection && !empty($collection['target_country'])): ?>
                         <span style="font-size: 8pt; font-weight: 700; color: #2563eb; background: #dbeafe; padding: 2px 8px; border-radius: 4px;">
-                            🌍 <?= e($collection['target_country']) ?> Target Market
+                            <?= e($collection['target_country']) ?>Target Market
                         </span>
                     <?php endif; ?>
                 </div>
@@ -292,12 +292,12 @@
                         </td>
                         <td>
                             <strong><?= number_format($p['moq']) ?> <?= e($p['moq_unit']) ?></strong>
-                            <span class="meta-tag"><?= (int)$p['lead_time_days'] ?> days lead time</span>
+                            <span class="meta-tag"><?= (int)$p['lead_time_days'] ?>days lead time</span>
                         </td>
                         <td>
                             <span class="price-badge"><?= e($p['currency']) ?> $<?= number_format($price, 2) ?></span>
                             <?php if (isset($p['custom_price']) && $p['custom_price'] !== null): ?>
-                                <span class="meta-tag" style="color: var(--brand-primary); font-weight: 700;">★ Special Price</span>
+                                <span class="meta-tag" style="color: var(--brand-primary); font-weight: 700;">Special Price</span>
                             <?php endif; ?>
                         </td>
                         <td>
@@ -332,7 +332,7 @@
         <!-- Footer -->
         <footer class="catalog-footer">
             <div>
-                Generated via <strong>THE EXPORT</strong> B2B Ecosystem Platform (<?= date('F d, Y') ?>)
+                Generated via <strong>THE EXPORT</strong>B2B Ecosystem Platform (<?= date('F d, Y') ?>)
             </div>
             <div>
                 Official Showroom: <?= url('/showroom/' . e($company['slug'])) ?>

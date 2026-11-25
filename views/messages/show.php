@@ -1,7 +1,7 @@
 <div class="container" style="padding: 2rem 1.5rem;">
     <div style="margin-bottom: 1rem;">
         <a href="<?= url('/messages') ?>" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">
-            &larr; Back to all conversations
+             Back to all conversations
         </a>
     </div>
 
@@ -62,7 +62,7 @@
                                 <strong><?= e($msg['sender_company_name']) ?></strong> (<?= e($msg['first_name'] . ' ' . $msg['last_name']) ?>)
                                 <span>&bull; <?= date('M d, H:i', strtotime($msg['created_at'])) ?></span>
                                 <?php if ($isMine): ?>
-                                    <span><?= (int)$msg['is_read'] === 1 ? '✓✓ Seen' : '✓ Sent' ?></span>
+                                    <span><?= (int)$msg['is_read'] === 1 ? 'Seen' : 'Sent' ?></span>
                                 <?php endif; ?>
                             </div>
                             <div style="max-width: 70%; padding: 0.85rem 1.15rem; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; <?= $isMine ? 'background: #0284c7; color: #ffffff; border-bottom-right-radius: 2px;' : 'background: #ffffff; color: #1e293b; border: 1px solid var(--border-color); border-bottom-left-radius: 2px;' ?>">
@@ -71,7 +71,7 @@
                                 <?php if (!empty($msg['attachment_url'])): ?>
                                     <div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.2);">
                                         <a href="<?= e($msg['attachment_url']) ?>" target="_blank" style="color: inherit; text-decoration: underline; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px;">
-                                            📎 Attachment Document
+                                            Attachment Document
                                         </a>
                                     </div>
                                 <?php endif; ?>
@@ -90,12 +90,8 @@
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <input type="text" name="attachment_url" class="form-control" placeholder="Optional attachment URL (e.g. lab dips, specification sheet, draft contract)" style="max-width: 450px; font-size: 0.85rem;">
-                        <button type="submit" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <button type="submit" class="btn btn-primary">
                             <span>Send Message</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="22" y1="2" x2="11" y2="13"></line>
-                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                            </svg>
                         </button>
                     </div>
                 </form>

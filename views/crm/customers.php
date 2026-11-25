@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>👥 Private Tenant Customer Pool</span>
+                    <span>Private Tenant Customer Pool</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Customer & Client Directory</h1>
                 <p style="color: #cbd5e1; max-width: 680px; font-size: 1rem;">
@@ -15,7 +15,7 @@
                     + Add New Customer
                 </a>
                 <a href="<?= url('/crm/pipeline') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">
-                    📊 Sales Pipeline
+                    Sales Pipeline
                 </a>
             </div>
         </div>
@@ -84,7 +84,7 @@
                                     </a>
                                     <?php if (!empty($c['target_company_id'])): ?>
                                         <div style="font-size: 0.75rem; color: #0284c7; margin-top: 2px;">
-                                            🔗 Linked to Directory: <?= e($c['target_company_name']) ?>
+                                            Linked to Directory: <?= e($c['target_company_name']) ?>
                                         </div>
                                     <?php endif; ?>
                                 </td>
@@ -105,7 +105,7 @@
                                             'inactive' => 'background: #f1f5f9; color: #64748b;'
                                         ];
                                     ?>
-                                    <span class="badge" style="<?= $statusColors[$c['status']] ?? '' ?> font-size: 0.8rem; text-transform: uppercase;">
+                                    <span class="badge" style="<?= $statusColors[$c['status']] ?? '' ?>font-size: 0.8rem; text-transform: uppercase;">
                                         <?= str_replace('_', ' ', e($c['status'])) ?>
                                     </span>
                                 </td>
@@ -114,7 +114,7 @@
                                         $<?= number_format((float)$c['deals_total_value'], 0) ?>
                                     </div>
                                     <div style="font-size: 0.78rem; color: var(--text-muted);">
-                                        <?= (int)$c['deals_count'] ?> deals &bull; <?= (int)$c['pending_tasks_count'] ?> tasks
+                                        <?= (int)$c['deals_count'] ?>deals &bull; <?= (int)$c['pending_tasks_count'] ?>tasks
                                     </div>
                                 </td>
                                 <td style="padding: 1rem 1rem;">

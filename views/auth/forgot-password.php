@@ -14,7 +14,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-                <?= __('send_reset_link') ?> &rarr;
+                <?= __('send_reset_link') ?> 
             </button>
         </form>
 

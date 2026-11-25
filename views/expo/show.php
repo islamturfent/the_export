@@ -3,7 +3,7 @@
 
         <div style="margin-bottom: 1.5rem;">
             <a href="<?= url('/expo') ?>" style="color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-                ← Back to All Virtual Expos
+                Back to All Virtual Expos
             </a>
         </div>
 
@@ -23,7 +23,7 @@
                 </div>
 
                 <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: #eafaf1; color: #27ae60; border: 1px solid #c7f0db; padding: 0.4rem 0.85rem; border-radius: 20px; font-weight: 700; font-size: 0.85rem;">
-                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #27ae60;"></span> Exhibition Live Now
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #27ae60;"></span>Exhibition Live Now
                 </div>
             </div>
 
@@ -61,7 +61,7 @@
                                 <?= htmlspecialchars($hall['hall_code']) ?>
                             </span>
                             <span style="font-size: 0.8rem; font-weight: 600; color: #64748b;">
-                                <?= (int)$hall['booth_count'] ?> Active Booths
+                                <?= (int)$hall['booth_count'] ?>Active Booths
                             </span>
                         </div>
                         <h3 style="font-size: 1.15rem; font-weight: 700; color: #0c2340; margin: 0 0 0.75rem 0; line-height: 1.3;">
@@ -73,7 +73,7 @@
                     </div>
 
                     <a href="<?= url('/expo/' . htmlspecialchars($exhibition['slug']) . '/hall/' . htmlspecialchars($hall['hall_code'])) ?>" class="btn" style="display: block; text-align: center; background: #f68b1f; color: #ffffff; font-weight: 700; font-size: 0.88rem; padding: 0.65rem 1rem; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(246, 139, 31, 0.3);">
-                        Enter <?= htmlspecialchars($hall['hall_code']) ?> &rarr;
+                        Enter <?= htmlspecialchars($hall['hall_code']) ?> 
                     </a>
                 </div>
             <?php endforeach; ?>

@@ -2,12 +2,12 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🧪 Request Commercial Sample</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Request Commercial Sample</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Order pre-production sample or fabric swatch directly from the manufacturer</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/product/' . e($product['slug'])) ?>" class="btn btn-sm btn-outline-dark">
-                    ← Back to Product
+                    Back to Product
                 </a>
             </div>
         </div>
@@ -18,7 +18,7 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -100,7 +100,7 @@
                 <div style="display: flex; justify-content: flex-end; gap: 1rem;">
                     <a href="<?= url('/product/' . e($product['slug'])) ?>" class="btn btn-outline-dark">Cancel</a>
                     <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; font-weight: 700;">
-                        🚀 Submit Sample Request
+                        Submit Sample Request
                     </button>
                 </div>
             </form>
@@ -109,12 +109,12 @@
         <!-- Sidebar / Guidance -->
         <div>
             <div class="card" style="padding: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-color); margin-bottom: 1.5rem;">
-                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">💡 FourSource Sample Best Practices</h4>
+                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">FourSource Sample Best Practices</h4>
                 <ul style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 1.2rem; line-height: 1.6;">
-                    <li><strong>Inspection & Testing:</strong> When the physical sample arrives, test for shrinkage, rub fastness, and dimensional stability.</li>
-                    <li><strong>Evaluation Loop:</strong> You will be able to mark the sample as <em>Accepted for Bulk</em>, <em>Revision Required</em>, or <em>Rejected</em> with detailed notes.</li>
-                    <li><strong>Courier Tracking:</strong> The supplier will provide a DHL / FedEx tracking number once dispatched.</li>
-                    <li><strong>Direct Conversion:</strong> Approved samples can be directly converted into a commercial purchase order.</li>
+                    <li><strong>Inspection & Testing:</strong>When the physical sample arrives, test for shrinkage, rub fastness, and dimensional stability.</li>
+                    <li><strong>Evaluation Loop:</strong>You will be able to mark the sample as <em>Accepted for Bulk</em>, <em>Revision Required</em>, or <em>Rejected</em>with detailed notes.</li>
+                    <li><strong>Courier Tracking:</strong>The supplier will provide a DHL / FedEx tracking number once dispatched.</li>
+                    <li><strong>Direct Conversion:</strong>Approved samples can be directly converted into a commercial purchase order.</li>
                 </ul>
             </div>
         </div>

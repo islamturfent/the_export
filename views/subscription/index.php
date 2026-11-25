@@ -17,10 +17,10 @@
 
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
                 <a href="/subscription/plans" class="btn" style="background: #f68b1f; color: #ffffff; font-weight: 700; padding: 0.65rem 1.35rem; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 10px rgba(246, 139, 31, 0.3);">
-                    ★ Upgrade Exporter Tier
+                    Upgrade Exporter Tier
                 </a>
                 <a href="/subscription/promotions" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none;">
-                    📢 Sponsored Ads
+                    Sponsored Ads
                 </a>
             </div>
         </div>
@@ -71,7 +71,7 @@
                 <div style="border-top: 1px solid #f1f5f9; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #64748b;">
                     <span>Valid until: <strong><?= date('d M Y', strtotime($subscription['expires_at'])) ?></strong></span>
                     <a href="/subscription/plans" style="color: #f68b1f; font-weight: 700; text-decoration: none;">
-                        Change Tier &rarr;
+                        Change Tier 
                     </a>
                 </div>
             </div>
@@ -80,7 +80,7 @@
             <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
                     <h2 style="font-size: 1.25rem; font-weight: 800; color: #0c2340; margin: 0 0 1rem 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
-                        📊 Capacity Allowances & Quotas
+                        Capacity Allowances & Quotas
                     </h2>
 
                     <!-- Product Quota -->
@@ -124,7 +124,7 @@
                             </span>
                         </div>
                         <span style="background: <?= $subscription['plan_code'] === 'freemium' ? '#e2e8f0' : '#fef5ec' ?>; color: <?= $subscription['plan_code'] === 'freemium' ? '#64748b' : '#f68b1f' ?>; font-weight: 800; font-size: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 6px;">
-                            <?= $subscription['plan_code'] === 'freemium' ? 'Standard' : '★ Gold Verified' ?>
+                            <?= $subscription['plan_code'] === 'freemium' ? 'Standard' : 'Gold Verified' ?>
                         </span>
                     </div>
                 </div>
@@ -142,10 +142,10 @@
         <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e1e8ed; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid #f0f4f8; padding-bottom: 0.75rem;">
                 <h2 style="font-size: 1.25rem; font-weight: 800; color: #0c2340; margin: 0;">
-                    📑 Recent Commercial Invoices & Receipts
+                    Recent Commercial Invoices & Receipts
                 </h2>
                 <a href="/subscription/invoices" style="color: #f68b1f; font-weight: 700; font-size: 0.85rem; text-decoration: none;">
-                    View All Invoices &rarr;
+                    View All Invoices 
                 </a>
             </div>
 
@@ -185,8 +185,7 @@
                                 </td>
                                 <td style="padding: 0.75rem 1rem; text-align: right;">
                                     <a href="/subscription/invoices/<?= htmlspecialchars($inv['invoice_number']) ?>" target="_blank" class="btn" style="background: none; border: 1px solid #cbd5e1; font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 4px; color: #0c2340; text-decoration: none;">
-                                        Print Invoice 🖨
-                                    </a>
+                                        Print Invoice </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

@@ -1,12 +1,12 @@
 <div class="container" style="padding: 2.5rem 1.5rem; max-width: 840px;">
     <div style="margin-bottom: 1.5rem;">
         <a href="<?= url('/network/agreements') ?>" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">
-            &larr; Back to Representation Agreements
+             Back to Representation Agreements
         </a>
     </div>
 
     <div class="card">
-        <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">🤝 Establish Commercial Agency / Representation Agreement</h2>
+        <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Establish Commercial Agency / Representation Agreement</h2>
         <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">
             Formally contract international sales representatives, exclusive country distributors, or commission agents with clear territory rights and commission rates.
         </p>
@@ -19,13 +19,13 @@
                 <label class="form-label">Producer / Manufacturer Company *</label>
                 <?php if ($activeCompany['company_type'] === 'manufacturer' || $activeCompany['company_type'] === 'supplier'): ?>
                     <input type="hidden" name="producer_company_id" value="<?= (int)$activeCompany['id'] ?>">
-                    <input type="text" class="form-control" value="🏭 <?= e($activeCompany['name']) ?> (Your Company)" disabled style="background: var(--bg-surface-muted);">
+                    <input type="text" class="form-control" value="<?= e($activeCompany['name']) ?> (Your Company)" disabled style="background: var(--bg-surface-muted);">
                 <?php else: ?>
                     <select name="producer_company_id" class="form-select" required>
                         <option value="">Select Producer / Manufacturer...</option>
                         <?php foreach ($candidateProducers as $p): ?>
                             <option value="<?= (int)$p['id'] ?>" <?= $targetProducerId === (int)$p['id'] ? 'selected' : '' ?>>
-                                🏭 <?= e($p['name']) ?> (<?= e($p['country_code']) ?> &bull; <?= e($p['city']) ?>)
+                                <?= e($p['name']) ?> (<?= e($p['country_code']) ?> &bull; <?= e($p['city']) ?>)
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -37,13 +37,13 @@
                 <label class="form-label">Representative / Commercial Agent / Distributor *</label>
                 <?php if ($activeCompany['company_type'] === 'agent_representative' || $activeCompany['company_type'] === 'distributor'): ?>
                     <input type="hidden" name="representative_company_id" value="<?= (int)$activeCompany['id'] ?>">
-                    <input type="text" class="form-control" value="🤝 <?= e($activeCompany['name']) ?> (Your Agency)" disabled style="background: var(--bg-surface-muted);">
+                    <input type="text" class="form-control" value="<?= e($activeCompany['name']) ?> (Your Agency)" disabled style="background: var(--bg-surface-muted);">
                 <?php else: ?>
                     <select name="representative_company_id" class="form-select" required>
                         <option value="">Select Representative / Distributor...</option>
                         <?php foreach ($candidateReps as $r): ?>
                             <option value="<?= (int)$r['id'] ?>" <?= $targetRepId === (int)$r['id'] ? 'selected' : '' ?>>
-                                🤝 <?= e($r['name']) ?> (<?= e($r['country_code']) ?> &bull; <?= e($r['city']) ?>)
+                                <?= e($r['name']) ?> (<?= e($r['country_code']) ?> &bull; <?= e($r['city']) ?>)
                             </option>
                         <?php endforeach; ?>
                     </select>

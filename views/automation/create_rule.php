@@ -3,7 +3,7 @@
         
         <div style="margin-bottom: 1.5rem;">
             <a href="/automation" style="color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-                ← Back to Automations Hub
+                Back to Automations Hub
             </a>
         </div>
 

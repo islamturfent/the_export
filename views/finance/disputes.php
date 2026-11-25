@@ -2,7 +2,7 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">⚖️ Trade Dispute Resolution & Arbitration</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Trade Dispute Resolution & Arbitration</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Fair, evidence-based commercial mediation conforming to ICC International Arbitration standards</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
@@ -10,7 +10,7 @@
                     Orders Board
                 </a>
                 <a href="<?= url('/finance') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Finance Hub
+                    Finance Hub
                 </a>
             </div>
         </div>
@@ -21,12 +21,12 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -35,7 +35,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <h3 style="font-size: 1.05rem; font-weight: 700; color: #991b1b; margin-bottom: 0.25rem;">
-                    🛡️ Protected Escrow Guarantee
+                    Protected Escrow Guarantee
                 </h3>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.4;">
                     When an official dispute is opened, held escrow funds for the order are immediately frozen to protect both parties. An independent neutral mediator evaluates laboratory test reports, photos, and Bill of Lading records to issue a binding award.
@@ -47,12 +47,12 @@
     <!-- Disputes Table -->
     <div class="card" style="padding: 0; overflow: hidden;">
         <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">📋 Dispute Cases History (<?= count($disputes) ?>)</h3>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">Dispute Cases History (<?= count($disputes) ?>)</h3>
         </div>
 
         <?php if (empty($disputes)): ?>
             <div style="padding: 3rem; text-align: center;">
-                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🕊️</div>
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
                 <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem;">Zero Active Disputes</h4>
                 <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">All transactions are running cleanly without pending arbitration claims.</p>
             </div>
@@ -100,7 +100,7 @@
                                     </strong>
                                 </td>
                                 <td>
-                                    <?php if ((float)$d['settlement_amount'] > 0): ?>
+                                    <?php if ((float)$d['settlement_amount'] >0): ?>
                                         <strong style="color: #10b981;">
                                             <?= e($d['currency']) ?> $<?= number_format((float)$d['settlement_amount'], 2) ?>
                                         </strong>
@@ -119,7 +119,7 @@
                                         ];
                                         $style = $badges[$d['status']] ?? 'background: var(--bg-surface);';
                                     ?>
-                                    <span class="badge" style="<?= $style ?> font-weight: 700;">
+                                    <span class="badge" style="<?= $style ?>font-weight: 700;">
                                         <?= str_replace('_', ' ', strtoupper(e($d['status']))) ?>
                                     </span>
                                 </td>

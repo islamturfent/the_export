@@ -2,7 +2,7 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🔔 Notifications & Activity Alerts</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Notifications & Activity Alerts</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Commercial inquiries, quotations, status updates, and contract milestones</p>
             </div>
             <?php if (!empty($notifications)): ?>
@@ -18,7 +18,7 @@
 <div class="container" style="padding: 2.5rem 1.5rem; max-width: 800px;">
     <?php if (empty($notifications)): ?>
         <div class="card" style="padding: 3rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔔</div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">You're all caught up!</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem;">No unread trade notifications or alerts.</p>
         </div>
@@ -38,7 +38,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <?php if (!empty($n['link'])): ?>
                             <a href="<?= url(e($n['link'])) ?>" class="btn btn-sm btn-primary" style="padding: 2px 8px; font-size: 0.8rem;">
-                                View Details &rarr;
+                                View Details 
                             </a>
                         <?php else: ?>
                             <span></span>

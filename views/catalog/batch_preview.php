@@ -2,12 +2,12 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🔍 CSV Import Preview & Validation</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">CSV Import Preview & Validation</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Review data integrity, deduplication forecasts, and validation errors before committing</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/catalog/batch-import') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Discard & Back
+                    Discard & Back
                 </a>
             </div>
         </div>
@@ -34,7 +34,7 @@
     <!-- Preview Table -->
     <div class="card" style="padding: 0; margin-bottom: 2rem; overflow: hidden;">
         <div style="padding: 1rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0;">📋 Rows Verification Table (<?= e($originalFilename) ?>)</h3>
+            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0;">Rows Verification Table (<?= e($originalFilename) ?>)</h3>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Review before synchronizing to live catalog</span>
         </div>
 
@@ -85,7 +85,7 @@
                                         <?= implode('; ', array_map('htmlspecialchars', $r['errors'])) ?>
                                     </div>
                                 <?php else: ?>
-                                    <span style="color: var(--brand-primary); font-size: 0.75rem; font-weight: 600;">✓ Ready to sync</span>
+                                    <span style="color: var(--brand-primary); font-size: 0.75rem; font-weight: 600;">Ready to sync</span>
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -100,7 +100,7 @@
         <div>
             <div style="font-weight: 700;">Ready to proceed with catalog synchronization?</div>
             <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                <?= (int)$stats['valid'] ?> products will be processed (new items created, existing SKUs updated). <?= (int)$stats['invalid'] ?> invalid rows will be skipped.
+                <?= (int)$stats['valid'] ?>products will be processed (new items created, existing SKUs updated). <?= (int)$stats['invalid'] ?>invalid rows will be skipped.
             </div>
         </div>
         <div style="display: flex; gap: 0.75rem;">
@@ -110,7 +110,7 @@
                 <input type="hidden" name="payload" value="<?= e($rawCsvPayload) ?>">
                 <input type="hidden" name="filename" value="<?= e($originalFilename) ?>">
                 <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1.75rem; font-weight: 700;">
-                    🚀 Confirm & Commit Import (<?= (int)$stats['valid'] ?> Items)
+                    Confirm & Commit Import (<?= (int)$stats['valid'] ?>Items)
                 </button>
             </form>
         </div>

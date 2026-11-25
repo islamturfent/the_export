@@ -2,10 +2,10 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🛡️ <?= __('verify_company') ?></h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;"><?= __('verify_company') ?></h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Submit corporate credentials to acquire the verified international trade badge</p>
             </div>
-            <a href="<?= url('/dashboard') ?>" class="btn btn-sm btn-outline-dark">&larr; Dashboard</a>
+            <a href="<?= url('/dashboard') ?>" class="btn btn-sm btn-outline-dark">Dashboard</a>
         </div>
     </div>
 </div>
@@ -19,7 +19,7 @@
                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
                     <?php if ($company['verification_status'] === 'verified'): ?>
                         <span class="badge badge-verified" style="font-size: 0.95rem; padding: 0.35rem 0.85rem;">
-                            ✓ Verified Enterprise Badge Active
+                            Verified Enterprise Badge Active
                         </span>
                     <?php elseif ($company['verification_status'] === 'pending'): ?>
                         <span class="badge badge-supplier" style="font-size: 0.95rem; padding: 0.35rem 0.85rem; background: #fffbeb; color: #b45309; border-color: #fde68a;">
@@ -41,7 +41,7 @@
 
     <?php if ($company['verification_status'] === 'verified'): ?>
         <div class="card" style="border: 2px solid #10b981; background: #ecfdf5;">
-            <h3 style="color: #065f46; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">🎉 Verified Enterprise Status</h3>
+            <h3 style="color: #065f46; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Verified Enterprise Status</h3>
             <p style="color: #047857; font-size: 0.9rem;">
                 Your organization is fully verified. Verified badges are displayed on your company storefront, RFQ responses, and catalog listings.
             </p>
@@ -50,7 +50,7 @@
         <div class="card" style="border: 1px solid #fde68a; background: #fffbeb;">
             <h3 style="color: #92400e; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Review in Progress</h3>
             <p style="color: #78350f; font-size: 0.9rem; margin-bottom: 0.5rem;">
-                Application details submitted by <strong><?= e($application['first_name'] ?? 'Team') ?></strong> on <?= date('M d, Y', strtotime($application['created_at'])) ?>:
+                Application details submitted by <strong><?= e($application['first_name'] ?? 'Team') ?></strong>on <?= date('M d, Y', strtotime($application['created_at'])) ?>:
             </p>
             <ul style="font-size: 0.85rem; color: #78350f; margin-left: 1.5rem;">
                 <li>Trade Registry No: <strong><?= e($application['trade_registry_no'] ?? '') ?></strong></li>
@@ -80,7 +80,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    Submit Verification Application &rarr;
+                    Submit Verification Application 
                 </button>
             </form>
         </div>

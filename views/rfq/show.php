@@ -8,7 +8,7 @@
                         <?= strtoupper(e($rfq['status'])) ?>
                     </span>
                     <?php if ($rfq['is_masked']): ?>
-                        <span class="badge" style="background:#f1f5f9; color:#475569;">🔒 Confidential Buyer</span>
+                        <span class="badge" style="background:#f1f5f9; color:#475569;">Confidential Buyer</span>
                     <?php endif; ?>
                 </div>
                 <h1 style="font-size: 1.65rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.25rem;">
@@ -22,10 +22,10 @@
             </div>
             
             <div style="display: flex; gap: 0.5rem;">
-                <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-outline-dark">&larr; RFQ Board</a>
+                <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-outline-dark">RFQ Board</a>
                 <?php if ($isBuyer && !empty($rfq['quotations'])): ?>
                     <a href="<?= url('/rfq/compare/' . (int)$rfq['id']) ?>" class="btn btn-sm btn-primary">
-                        ⚖️ Compare <?= count($rfq['quotations']) ?> Proposals
+                        Compare <?= count($rfq['quotations']) ?>Proposals
                     </a>
                 <?php endif; ?>
             </div>
@@ -57,7 +57,7 @@
                     </div>
                 </div>
 
-                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">📋 Technical Specifications & Requirements</h3>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">Technical Specifications & Requirements</h3>
                 <div style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; white-space: pre-wrap; background: var(--bg-surface); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: var(--radius-md);">
                     <?= e($rfq['technical_specifications']) ?>
                 </div>
@@ -68,11 +68,11 @@
                 <div class="card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                         <h3 style="font-size: 1.2rem; font-weight: 700;">
-                            📥 Received Supplier Quotations (<?= count($rfq['quotations']) ?>)
+                            Received Supplier Quotations (<?= count($rfq['quotations']) ?>)
                         </h3>
                         <?php if (count($rfq['quotations']) >= 2): ?>
                             <a href="<?= url('/rfq/compare/' . (int)$rfq['id']) ?>" class="btn btn-sm btn-primary">
-                                ⚖️ Side-by-Side Comparison
+                                Side-by-Side Comparison
                             </a>
                         <?php endif; ?>
                     </div>
@@ -103,9 +103,9 @@
                                                     </a>
                                                 </strong>
                                                 <?php if ($q['verification_status'] === 'verified'): ?>
-                                                    <span class="badge badge-verified" style="font-size: 0.65rem;">✓ Verified</span>
+                                                    <span class="badge badge-verified" style="font-size: 0.65rem;">Verified</span>
                                                 <?php endif; ?>
-                                                <?php if ($q['version'] > 1): ?>
+                                                <?php if ($q['version'] >1): ?>
                                                     <span class="badge badge-buyer" style="font-size: 0.65rem;">v<?= (int)$q['version'] ?></span>
                                                 <?php endif; ?>
                                             </td>
@@ -117,7 +117,7 @@
                                             <td>
                                                 <strong><?= e($q['currency']) ?> $<?= number_format((float)$q['total_price'], 2) ?></strong>
                                             </td>
-                                            <td><?= (int)$q['lead_time_days'] ?> Days</td>
+                                            <td><?= (int)$q['lead_time_days'] ?>Days</td>
                                             <td style="font-size: 0.8rem; color: var(--text-secondary);"><?= e($q['payment_terms']) ?></td>
                                             <td>
                                                 <span class="badge <?= $q['status'] === 'accepted' ? 'badge-verified' : ($q['status'] === 'rejected' ? 'badge-supplier' : 'badge-buyer') ?>">
@@ -137,7 +137,7 @@
                                                         </form>
                                                     </div>
                                                 <?php elseif ($q['status'] === 'accepted'): ?>
-                                                    <strong style="color: var(--success); font-size: 0.8rem;">✓ Contract Awarded</strong>
+                                                    <strong style="color: var(--success); font-size: 0.8rem;">Contract Awarded</strong>
                                                 <?php else: ?>
                                                     <span style="color: var(--text-muted); font-size: 0.8rem;">Closed</span>
                                                 <?php endif; ?>
@@ -159,7 +159,7 @@
                     <?php if ($myQuote): ?>
                         <!-- Already Quoted View -->
                         <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem;">
-                            <span class="badge badge-verified" style="margin-bottom: 0.5rem;">✓ Proposal Submitted</span>
+                            <span class="badge badge-verified" style="margin-bottom: 0.5rem;">Proposal Submitted</span>
                             <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.25rem;">Your Submitted Quotation</h3>
                             <div style="font-size: 1.5rem; font-weight: 800; color: var(--brand-primary); margin: 0.5rem 0;">
                                 <?= e($myQuote['currency']) ?> $<?= number_format((float)$myQuote['unit_price'], 2) ?>
@@ -167,7 +167,7 @@
                             </div>
                             <p style="font-size: 0.85rem; color: var(--text-secondary);">
                                 Total: <strong><?= e($myQuote['currency']) ?> $<?= number_format((float)$myQuote['total_price'], 2) ?></strong> &bull;
-                                Lead Time: <strong><?= (int)$myQuote['lead_time_days'] ?> Days</strong> &bull;
+                                Lead Time: <strong><?= (int)$myQuote['lead_time_days'] ?>Days</strong> &bull;
                                 Version: <strong>v<?= (int)$myQuote['version'] ?></strong>
                             </p>
                             <div style="font-size: 0.85rem; margin-top: 0.5rem;">
@@ -197,7 +197,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary" style="width: 100%;">
-                                    Submit Revised Proposal &rarr;
+                                    Submit Revised Proposal 
                                 </button>
                             </form>
                         <?php endif; ?>
@@ -206,7 +206,7 @@
                         <!-- Submit First Quote Form -->
                         <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                             <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.25rem;">Submit Commercial Quotation</h3>
-                            <p style="font-size: 0.85rem; color: var(--text-secondary);">Direct wholesale proposal submitted on behalf of your manufacturing workspace.</p>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">Direct wholesale proposal submitted on behalf of your manufacturing company.</p>
                         </div>
 
                         <?php if ($isLoggedIn): ?>
@@ -250,7 +250,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary" style="width: 100%;">
-                                    Submit Commercial Bid &rarr;
+                                    Submit Commercial Bid 
                                 </button>
                             </form>
                         <?php else: ?>
@@ -258,7 +258,7 @@
                                 <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
                                     Please log in to your supplier company account to submit commercial quotations for this RFQ.
                                 </p>
-                                <a href="<?= url('/login') ?>" class="btn btn-primary" style="width: 100%;">Log In as Supplier &rarr;</a>
+                                <a href="<?= url('/login') ?>" class="btn btn-primary" style="width: 100%;">Log In as Supplier </a>
                             </div>
                         <?php endif; ?>
                     <?php endif; ?>
@@ -266,7 +266,7 @@
             <?php else: ?>
                 <!-- Buyer Summary Sidebar -->
                 <div class="card" style="position: sticky; top: 90px;">
-                    <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">📊 Procurement Summary</h3>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">Procurement Summary</h3>
                     <div style="font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.75rem;">
                         <div>Status: <span class="badge badge-buyer"><?= strtoupper(e($rfq['status'])) ?></span></div>
                         <div>Total Received Quotes: <strong><?= count($rfq['quotations']) ?></strong></div>

@@ -27,11 +27,6 @@ $authCompany = Auth::company();
     <header class="navbar">
         <div class="container">
             <a href="<?= url('/') ?>" class="brand-logo">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #f68b1f;">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
                 <span>THE EXPORT</span>
                 <span class="brand-badge" style="background: #f68b1f; color: #fff;">B2B</span>
             </a>
@@ -50,7 +45,7 @@ $authCompany = Auth::company();
                 <div style="display: inline-flex; align-items: center;">
                     <select onchange="window.location.href=this.value" aria-label="Operating Currency" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.25); font-weight: 600; padding: 5px 8px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;">
                         <?php foreach (['USD' => 'USD ($)', 'EUR' => 'EUR (€)', 'GBP' => 'GBP (£)', 'TRY' => 'TRY (₺)'] as $currCode => $currLabel): ?>
-                            <option value="<?= url('/currency/' . $currCode . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" <?= $userCurrency === $currCode ? 'selected' : '' ?> style="background: #0c2340; color: #ffffff;">
+                            <option value="<?= url('/currency/' . $currCode . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/')) ?>" <?= $userCurrency === $currCode ? 'selected' : '' ?>style="background: #0c2340; color: #ffffff;">
                                 <?= $currLabel ?>
                             </option>
                         <?php endforeach; ?>
@@ -73,7 +68,7 @@ $authCompany = Auth::company();
 
                 <?php if ($authUser): ?>
                     <a href="<?= url('/dashboard') ?>" class="btn btn-primary btn-sm">
-                        <?= __('dashboard') ?> (<?= e($authCompany['name'] ?? 'Workspace') ?>)
+                        <?= __('dashboard') ?><?php if (!empty($authCompany['name'])): ?> (<?= e($authCompany['name']) ?>)<?php endif; ?>
                     </a>
                     <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile">
                         <?= e($authUser['first_name'] ?? 'Account') ?>

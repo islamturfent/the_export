@@ -2,7 +2,7 @@
 <div class="hero" style="background: linear-gradient(180deg, #0c2340 0%, #112e52 100%); padding: 4rem 0 4.5rem; text-align: center; color: #ffffff;">
     <div class="container">
         <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.35rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.25rem; color: #f68b1f;">
-            🌍 European & Global B2B Sourcing Directory
+            European & Global B2B Sourcing Directory
         </div>
         
         <h1 style="font-size: 2.75rem; font-weight: 800; line-height: 1.2; max-width: 900px; margin: 0 auto 1rem; letter-spacing: -0.02em;">
@@ -40,7 +40,7 @@
 
                 <!-- Big Orange Search Button -->
                 <button type="submit" class="btn btn-primary" style="background: #f68b1f; color: #ffffff; padding: 0.85rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.2s;">
-                    Search ➔
+                    Search 
                 </button>
             </form>
         </div>
@@ -96,66 +96,66 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem;">
             <!-- Sector 1: Textile -->
             <a href="<?= url('/marketplace?sector=textile') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #f68b1f; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🧵</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Textile, Apparel & Fabrics</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Yarn, cotton fabrics, denim, garments, OEM clothing, OEKO-TEX certified lines.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #f68b1f;">Explore Suppliers &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #f68b1f;">Explore Suppliers </div>
             </a>
 
             <!-- Sector 2: Food & Agriculture -->
             <a href="<?= url('/marketplace?sector=food') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #10b981; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🌾</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Food, Agriculture & Commodities</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Olive oil, dried fruits, nuts, grains, organic certified foods, wholesale bulk produce.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #10b981;">Explore Suppliers &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #10b981;">Explore Suppliers </div>
             </a>
 
             <!-- Sector 3: Machinery -->
             <a href="<?= url('/marketplace?sector=machinery') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #0066cc; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">⚙️</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Machinery, Industrial & Tools</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">CNC machining, packaging lines, agricultural equipment, precision metal spare parts.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #0066cc;">Explore Suppliers &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #0066cc;">Explore Suppliers </div>
             </a>
 
             <!-- Sector 4: Chemicals & Polymers -->
             <a href="<?= url('/marketplace?sector=chemicals') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #8b5cf6; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🧪</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Chemicals, Plastics & Raw Materials</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Industrial polymers, masterbatches, detergents, cosmetic bases, coating resins.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #8b5cf6;">Explore Suppliers &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #8b5cf6;">Explore Suppliers </div>
             </a>
 
             <!-- Sector 5: Construction -->
             <a href="<?= url('/marketplace?sector=construction') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #d97706; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🏗️</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Building Materials & Construction</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Natural marble, ceramic tiles, aluminum profiles, insulation panels, hardware.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #d97706;">Explore Suppliers &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #d97706;">Explore Suppliers </div>
             </a>
 
             <!-- Sector 6: Packaging & Paper -->
             <a href="<?= url('/marketplace?sector=packaging') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #06b6d4; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📦</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Packaging, Containers & Paper</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Corrugated cartons, biodegradable bags, glass containers, thermoformed blister packs.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #06b6d4;">Explore Suppliers &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #06b6d4;">Explore Suppliers </div>
             </a>
 
             <!-- Sector 7: Electronics & Energy -->
             <a href="<?= url('/marketplace?sector=electronics') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #ef4444; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">⚡</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">Electrical, Lighting & Solar Energy</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Cables, industrial LED fixtures, solar photovoltaic modules, switchboards.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #ef4444;">Explore Suppliers &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #ef4444;">Explore Suppliers </div>
             </a>
 
             <!-- Sector 8: Freight & Logistics -->
             <a href="<?= url('/logistics') ?>" class="card" style="padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid #2563eb; display: block;">
-                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🚢</div>
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;"></div>
                 <h3 style="font-size: 1.1rem; font-weight: 700; color: #0c2340; margin-bottom: 0.25rem;">International Freight & Logistics</h3>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Ocean FCL/LCL, air cargo, intermodal trucking, customs brokerage, B/L tracking.</p>
-                <div style="font-size: 0.8rem; font-weight: 600; color: #2563eb;">Track Shipments &rarr;</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #2563eb;">Track Shipments </div>
             </a>
         </div>
     </div>
@@ -180,7 +180,7 @@
             
             <!-- Automation 1: Automated RFQ Matching -->
             <div class="card" style="padding: 2rem; border-left: 4px solid #f68b1f;">
-                <div style="font-size: 2rem; margin-bottom: 0.75rem;">⚡</div>
+                <div style="font-size: 2rem; margin-bottom: 0.75rem;"></div>
                 <h3 style="font-size: 1.15rem; font-weight: 700; color: #0c2340; margin-bottom: 0.5rem;">
                     Automated RFQ & Sourcing Matching
                 </h3>
@@ -191,7 +191,7 @@
 
             <!-- Automation 2: Two-Way Catalog & SKU Auto-Sync -->
             <div class="card" style="padding: 2rem; border-left: 4px solid #0066cc;">
-                <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔄</div>
+                <div style="font-size: 2rem; margin-bottom: 0.75rem;"></div>
                 <h3 style="font-size: 1.15rem; font-weight: 700; color: #0c2340; margin-bottom: 0.5rem;">
                     Two-Way Catalog & SKU Auto-Sync
                 </h3>
@@ -202,7 +202,7 @@
 
             <!-- Automation 3: Automated Freight & Container Tracking -->
             <div class="card" style="padding: 2rem; border-left: 4px solid #10b981;">
-                <div style="font-size: 2rem; margin-bottom: 0.75rem;">🚢</div>
+                <div style="font-size: 2rem; margin-bottom: 0.75rem;"></div>
                 <h3 style="font-size: 1.15rem; font-weight: 700; color: #0c2340; margin-bottom: 0.5rem;">
                     Automated Container & Freight Milestones
                 </h3>
@@ -213,7 +213,7 @@
 
             <!-- Automation 4: Automated Escrow & Milestone Payments -->
             <div class="card" style="padding: 2rem; border-left: 4px solid #8b5cf6;">
-                <div style="font-size: 2rem; margin-bottom: 0.75rem;">🛡️</div>
+                <div style="font-size: 2rem; margin-bottom: 0.75rem;"></div>
                 <h3 style="font-size: 1.15rem; font-weight: 700; color: #0c2340; margin-bottom: 0.5rem;">
                     Automated Escrow Milestone Settlement
                 </h3>
@@ -239,7 +239,7 @@
                 </p>
             </div>
             <a href="<?= url('/marketplace') ?>" class="btn btn-outline-dark btn-sm">
-                View All Verified Suppliers &rarr;
+                View All Verified Suppliers 
             </a>
         </div>
 
@@ -252,18 +252,18 @@
                         </span>
                         <?php if ($c['verification_status'] === 'verified'): ?>
                             <span class="badge badge-verified">
-                                ✓ <?= e($c['verification_badge'] ?? 'Verified Manufacturer') ?>
+                                <?= e($c['verification_badge'] ?? 'Verified Manufacturer') ?>
                             </span>
                         <?php endif; ?>
                     </div>
 
                     <h3 class="card-title"><?= e($c['name']) ?></h3>
                     <p class="card-text">
-                        📍 <?= e($c['city'] ? $c['city'] . ', ' : '') ?><?= e($c['country_code']) ?>
+                        <?= e($c['city'] ? $c['city'] . ', ' : '') ?><?= e($c['country_code']) ?>
                     </p>
                     <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-size: 0.8rem; color: var(--text-muted);">Direct Factory</span>
-                        <a href="<?= url('/showroom/' . e($c['slug'])) ?>" class="btn btn-sm btn-outline-dark">View Showroom &rarr;</a>
+                        <a href="<?= url('/showroom/' . e($c['slug'])) ?>" class="btn btn-sm btn-outline-dark">View Showroom </a>
                     </div>
                 </div>
             <?php endforeach; ?>

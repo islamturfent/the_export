@@ -2,10 +2,10 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🏭 Production Facilities & Capacities</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Production Facilities & Capacities</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Showcase your factory infrastructure, machine parks, and covered industrial areas to global buyers</p>
             </div>
-            <a href="<?= url('/catalog') ?>" class="btn btn-sm btn-outline-dark">&larr; Back to Catalog</a>
+            <a href="<?= url('/catalog') ?>" class="btn btn-sm btn-outline-dark">Back to Catalog</a>
         </div>
     </div>
 </div>
@@ -29,7 +29,7 @@
                                     <span class="badge badge-verified"><?= strtoupper(e($fac['facility_type'])) ?></span>
                                 </div>
                                 <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
-                                    📍 <?= e($fac['city'] ? $fac['city'] . ', ' : '') ?><?= e($fac['country_code']) ?> &bull;
+                                    <?= e($fac['city'] ? $fac['city'] . ', ' : '') ?><?= e($fac['country_code']) ?> &bull;
                                     Area: <strong><?= $fac['area_sqm'] ? number_format($fac['area_sqm']) . ' m²' : 'N/A' ?></strong> &bull;
                                     Workers: <strong><?= $fac['worker_count'] ? number_format($fac['worker_count']) : 'N/A' ?></strong>
                                 </div>
@@ -110,7 +110,7 @@
                         <textarea id="fac-mach" name="machinery_summary" class="form-control" rows="2" placeholder="e.g. 40x Picanol Airjet Looms, Monforts Stenters"></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Facility &rarr;</button>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Facility </button>
                 </form>
             </div>
         </div>

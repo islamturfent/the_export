@@ -12,10 +12,10 @@
             </div>
             <div style="display: flex; gap: 0.75rem;">
                 <a href="<?= url('/crm/pipeline') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">
-                    📊 Sales Pipeline
+                    Sales Pipeline
                 </a>
                 <a href="<?= url('/crm/customers') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">
-                    👥 Customer Directory
+                    Customer Directory
                 </a>
             </div>
         </div>
@@ -46,7 +46,7 @@
                                 <form action="<?= url('/crm/tasks/' . $t['id'] . '/toggle') ?>" method="POST" style="margin: 0;">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="redirect_to" value="/crm/tasks">
-                                    <input type="checkbox" onchange="this.form.submit()" <?= (int)$t['is_completed'] === 1 ? 'checked' : '' ?> style="cursor: pointer; width: 18px; height: 18px;">
+                                    <input type="checkbox" onchange="this.form.submit()" <?= (int)$t['is_completed'] === 1 ? 'checked' : '' ?>style="cursor: pointer; width: 18px; height: 18px;">
                                 </form>
                                 <div>
                                     <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-heading); <?= (int)$t['is_completed'] === 1 ? 'text-decoration: line-through; color: var(--text-muted);' : '' ?>">
@@ -59,19 +59,19 @@
                                     <?php endif; ?>
                                     <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; display: flex; gap: 0.75rem; align-items: center;">
                                         <?php if (!empty($t['customer_name'])): ?>
-                                            <span>🏢 <?= e($t['customer_name']) ?></span>
+                                            <span><?= e($t['customer_name']) ?></span>
                                         <?php endif; ?>
                                         <?php if (!empty($t['deal_title'])): ?>
-                                            <span>💼 <?= e($t['deal_title']) ?></span>
+                                            <span><?= e($t['deal_title']) ?></span>
                                         <?php endif; ?>
-                                        <span>👤 <?= e($t['assigned_first_name'] . ' ' . $t['assigned_last_name']) ?></span>
+                                        <span><?= e($t['assigned_first_name'] . ' ' . $t['assigned_last_name']) ?></span>
                                     </div>
                                 </div>
                             </div>
 
                             <div style="text-align: right;">
                                 <div style="font-size: 0.85rem; font-weight: 700; color: <?= (int)$t['is_completed'] === 1 ? '#10b981' : ($isOverdue ? '#ef4444' : '#0284c7') ?>;">
-                                    <?= (int)$t['is_completed'] === 1 ? '✓ Completed' : ($isOverdue ? '⚠️ Overdue' : 'Due: ' . date('M d, H:i', strtotime($t['due_date']))) ?>
+                                    <?= (int)$t['is_completed'] === 1 ? 'Completed' : ($isOverdue ? 'Overdue' : 'Due: ' . date('M d, H:i', strtotime($t['due_date']))) ?>
                                 </div>
                                 <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
                                     <?= date('d.m.Y H:i', strtotime($t['due_date'])) ?>

@@ -2,10 +2,10 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🏢 <?= __('claim_company') ?></h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;"><?= __('claim_company') ?></h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Submit a verification claim to manage an existing registered company</p>
             </div>
-            <a href="<?= url('/companies/create') ?>" class="btn btn-sm btn-outline-dark">&larr; Back</a>
+            <a href="<?= url('/companies/create') ?>" class="btn btn-sm btn-outline-dark">Back</a>
         </div>
     </div>
 </div>
@@ -33,7 +33,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-                Submit Official Ownership Claim &rarr;
+                Submit Official Ownership Claim 
             </button>
         </form>
     </div>

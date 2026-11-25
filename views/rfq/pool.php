@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>⚡ Live Commercial Sourcing Board</span>
+                    <span>Live Commercial Sourcing Board</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Global RFQ Open Sourcing Pool</h1>
                 <p style="color: #cbd5e1; max-width: 680px; font-size: 1rem;">
@@ -63,7 +63,7 @@
 
     <?php if (empty($rfqs)): ?>
         <div class="card" style="padding: 3rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📋</div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No active RFQs match your filters</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Try resetting your filters or check back shortly.</p>
             <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-primary">Reset Filters</a>
@@ -76,15 +76,15 @@
                         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                             <span class="badge badge-buyer"><?= e($r['category_name']) ?></span>
                             <span class="badge" style="background: var(--bg-surface-muted); color: var(--text-secondary); border-color: var(--border-color);">
-                                🚢 <?= e($r['incoterm']) ?> &bull; Dest: <?= e($r['destination_country']) ?>
+                                <?= e($r['incoterm']) ?> &bull; Dest: <?= e($r['destination_country']) ?>
                             </span>
                             <?php if ($r['is_masked']): ?>
                                 <span class="badge" style="background: #f1f5f9; color: #475569; border-color: #cbd5e1;">
-                                    🔒 Confidential Buyer
+                                    Confidential Buyer
                                 </span>
                             <?php elseif ($r['verification_badge']): ?>
                                 <span class="badge badge-verified">
-                                    ✓ Verified Buyer
+                                    Verified Buyer
                                 </span>
                             <?php endif; ?>
                         </div>
@@ -121,13 +121,13 @@
 
                             <div>
                                 <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; display: block;">Proposals</span>
-                                <strong style="font-size: 1.15rem;"><?= (int)$r['quote_count'] ?> Quotes</strong>
+                                <strong style="font-size: 1.15rem;"><?= (int)$r['quote_count'] ?>Quotes</strong>
                             </div>
                         </div>
 
                         <div>
                             <a href="<?= url('/rfq/' . e($r['slug'])) ?>" class="btn btn-primary btn-sm">
-                                View Specs & Quote &rarr;
+                                View Specs & Quote 
                             </a>
                         </div>
                     </div>

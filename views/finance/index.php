@@ -2,15 +2,15 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">💳 Multi-Currency Wallet & Escrow Vault</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Multi-Currency Wallet & Escrow Vault</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage international B2B funds, secure escrow milestone releases, and currency balances</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/finance/trade-finance') ?>" class="btn btn-sm btn-outline-dark">
-                    📈 Export Factoring & Loans
+                    Export Factoring & Loans
                 </a>
                 <a href="<?= url('/finance/disputes') ?>" class="btn btn-sm btn-outline-dark">
-                    ⚖️ Dispute Resolution
+                    Dispute Resolution
                 </a>
                 <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('depositModal').style.display='block'">
                     + Deposit Funds
@@ -24,12 +24,12 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -40,7 +40,7 @@
         <div class="card" style="padding: 1.5rem; border-top: 4px solid #2563eb;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                 <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">USD Balance</span>
-                <span style="font-size: 1.25rem;">💵</span>
+                <span style="font-size: 1.25rem;"></span>
             </div>
             <div style="font-size: 1.85rem; font-weight: 800; color: #0c2340;">
                 $<?= number_format((float)$wallet['balance_usd'], 2) ?>
@@ -54,7 +54,7 @@
         <div class="card" style="padding: 1.5rem; border-top: 4px solid #0066cc;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                 <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">EUR Balance</span>
-                <span style="font-size: 1.25rem;">💶</span>
+                <span style="font-size: 1.25rem;"></span>
             </div>
             <div style="font-size: 1.85rem; font-weight: 800; color: #0c2340;">
                 €<?= number_format((float)$wallet['balance_eur'], 2) ?>
@@ -68,7 +68,7 @@
         <div class="card" style="padding: 1.5rem; border-top: 4px solid #8b5cf6;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                 <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">GBP Balance</span>
-                <span style="font-size: 1.25rem;">💷</span>
+                <span style="font-size: 1.25rem;"></span>
             </div>
             <div style="font-size: 1.85rem; font-weight: 800; color: #0c2340;">
                 £<?= number_format((float)$wallet['balance_gbp'], 2) ?>
@@ -97,7 +97,7 @@
     <!-- Active Escrow Vaults Section -->
     <div class="card" style="padding: 0; margin-bottom: 2.5rem; overflow: hidden;">
         <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">🛡️ Active Escrow Vaults (<?= count($escrows) ?>)</h3>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">Active Escrow Vaults (<?= count($escrows) ?>)</h3>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Protected milestone funds held until inspection & B/L verified</span>
         </div>
 
@@ -155,13 +155,13 @@
                                         ];
                                         $style = $statusBadges[$esc['status']] ?? 'background: var(--bg-surface);';
                                     ?>
-                                    <span class="badge" style="<?= $style ?> font-weight: 700;">
+                                    <span class="badge" style="<?= $style ?>font-weight: 700;">
                                         <?= str_replace('_', ' ', strtoupper(e($esc['status']))) ?>
                                     </span>
                                 </td>
                                 <td>
                                     <a href="<?= url('/finance/escrow/' . (int)$esc['order_id']) ?>" class="btn btn-sm btn-outline-dark" style="font-size: 0.75rem; padding: 4px 8px;">
-                                        Manage Vault &rarr;
+                                        Manage Vault 
                                     </a>
                                 </td>
                             </tr>
@@ -175,7 +175,7 @@
     <!-- Wallet Transactions Ledger -->
     <div class="card" style="padding: 0; overflow: hidden;">
         <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">📜 Enterprise Transaction Ledger</h3>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0;">Enterprise Transaction Ledger</h3>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Audited financial records</span>
         </div>
 

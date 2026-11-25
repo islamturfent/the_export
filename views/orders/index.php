@@ -2,7 +2,7 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">📑 Commercial Orders & Export Contracts</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Commercial Orders & Export Contracts</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage international wholesale purchase orders, proforma invoices, milestone payments, and shipments</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
@@ -10,7 +10,7 @@
                     + Draft New Commercial Order
                 </a>
                 <a href="<?= url('/logistics') ?>" class="btn btn-sm btn-outline-dark">
-                    🚢 Logistics & Containers
+                    Logistics & Containers
                 </a>
             </div>
         </div>
@@ -21,12 +21,12 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -36,16 +36,16 @@
             All Orders (<?= count($orders) ?>)
         </a>
         <a href="<?= url('/orders?tab=buyer') ?>" class="btn btn-sm <?= $currentTab === 'buyer' ? 'btn-primary' : 'btn-outline-dark' ?>" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
-            🛒 Buying Orders (We are Buyer)
+            Buying Orders (We are Buyer)
         </a>
         <a href="<?= url('/orders?tab=supplier') ?>" class="btn btn-sm <?= $currentTab === 'supplier' ? 'btn-primary' : 'btn-outline-dark' ?>" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
-            🏭 Production Orders (We are Supplier)
+            Production Orders (We are Supplier)
         </a>
     </div>
 
     <?php if (empty($orders)): ?>
         <div class="card" style="padding: 3.5rem; text-align: center;">
-            <div style="font-size: 3rem; margin-bottom: 0.5rem;">📑</div>
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No Commercial Orders Found</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 500px; margin: 0 auto 1.5rem;">
                 Create commercial purchase contracts directly from approved quotations, samples, or manual drafting to initiate production, escrow milestones, and freight logistics.
@@ -83,7 +83,7 @@
                                         </a>
                                     </strong>
                                     <div style="font-size: 0.75rem; color: var(--text-muted);">
-                                        <?= date('M d, Y', strtotime($o['created_at'])) ?> • <?= (int)$o['item_count'] ?> lines
+                                        <?= date('M d, Y', strtotime($o['created_at'])) ?> • <?= (int)$o['item_count'] ?>lines
                                     </div>
                                 </td>
                                 <td>
@@ -124,18 +124,18 @@
                                         ];
                                         $badgeStyle = $statusBadges[$o['status']] ?? 'background: var(--bg-surface);';
                                     ?>
-                                    <span class="badge" style="<?= $badgeStyle ?> font-weight: 700; font-size: 0.75rem;">
+                                    <span class="badge" style="<?= $badgeStyle ?>font-weight: 700; font-size: 0.75rem;">
                                         <?= str_replace('_', ' ', ucfirst(e($o['status']))) ?>
                                     </span>
                                 </td>
                                 <td>
                                     <span style="font-size: 0.8rem;">
-                                        🔍 QA Audits: <strong><?= (int)$o['inspection_count'] ?></strong>
+                                        QA Audits: <strong><?= (int)$o['inspection_count'] ?></strong>
                                     </span>
                                 </td>
                                 <td>
                                     <span style="font-size: 0.8rem;">
-                                        🚢 Containers: <strong><?= (int)$o['shipment_count'] ?></strong>
+                                        Containers: <strong><?= (int)$o['shipment_count'] ?></strong>
                                     </span>
                                 </td>
                                 <td>
@@ -144,7 +144,7 @@
                                             Manage
                                         </a>
                                         <a href="<?= url('/orders/' . (int)$o['id'] . '/proforma') ?>" target="_blank" class="btn btn-sm btn-outline-dark" style="font-size: 0.75rem; padding: 4px 8px;">
-                                            📄 Proforma
+                                            Proforma
                                         </a>
                                     </div>
                                 </td>

@@ -5,7 +5,7 @@
             <div>
                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                     <span class="badge" style="background: var(--bg-main); border: 1px solid var(--border-color); font-weight: 700; font-size: 0.8rem;">
-                        <?= !empty($collection['target_country']) ? '🌍 ' . e($collection['target_country']) . ' Market Special' : '🌐 Global Export Selection' ?>
+                        <?= !empty($collection['target_country']) ? '' . e($collection['target_country']) . ' Market Special' : 'Global Export Selection' ?>
                     </span>
                     <span class="badge badge-verified">Verified Supplier Catalog</span>
                 </div>
@@ -24,7 +24,7 @@
                                 <?= e($collection['company_name']) ?>
                             </a>
                         </strong>
-                        <span class="badge badge-verified" style="font-size: 0.7rem; margin-left: 0.25rem;">✓ Verified</span>
+                        <span class="badge badge-verified" style="font-size: 0.7rem; margin-left: 0.25rem;">Verified</span>
                     </div>
                     <?php if (!empty($collection['company_country'])): ?>
                         <div>
@@ -37,10 +37,10 @@
 
             <div style="display: flex; flex-direction: column; gap: 0.5rem; min-width: 200px;">
                 <a href="<?= url('/showroom/' . e($collection['company_slug'])) ?>" class="btn btn-outline-dark" style="text-align: center;">
-                    🏢 View Full Showroom
+                    View Full Showroom
                 </a>
                 <a href="<?= url('/rfqs/create') ?>" class="btn btn-primary" style="text-align: center;">
-                    📩 Request Wholesale Quote
+                    Request Wholesale Quote
                 </a>
             </div>
         </div>
@@ -68,7 +68,7 @@
                         <?php if (!empty($p['images']) || !empty($p['image_url'])): ?>
                             <img src="<?= e($p['image_url'] ?: '/assets/img/product-placeholder.png') ?>" alt="<?= e($p['title']) ?>" style="width: 100%; height: 100%; object-fit: cover;">
                         <?php else: ?>
-                            <div style="font-size: 3rem; opacity: 0.3;">📦</div>
+                            <div style="font-size: 3rem; opacity: 0.3;"></div>
                         <?php endif; ?>
 
                         <?php if ($p['custom_price'] !== null): ?>
@@ -114,7 +114,7 @@
                             </div>
 
                             <a href="<?= url('/product/' . e($p['slug'])) ?>" class="btn btn-outline-dark btn-sm" style="width: 100%; text-align: center; font-weight: 600;">
-                                View Specifications →
+                                View Specifications
                             </a>
                         </div>
                     </div>

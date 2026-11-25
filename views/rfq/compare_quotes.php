@@ -2,12 +2,12 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">⚖️ Side-by-Side Quotation Comparison</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Side-by-Side Quotation Comparison</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                    Comparing <strong><?= count($quotations) ?></strong> proposals submitted for: <em><?= e($rfq['title']) ?></em>
+                    Comparing <strong><?= count($quotations) ?></strong>proposals submitted for: <em><?= e($rfq['title']) ?></em>
                 </p>
             </div>
-            <a href="<?= url('/rfq/' . e($rfq['slug'])) ?>" class="btn btn-sm btn-outline-dark">&larr; Back to RFQ</a>
+            <a href="<?= url('/rfq/' . e($rfq['slug'])) ?>" class="btn btn-sm btn-outline-dark">Back to RFQ</a>
         </div>
     </div>
 </div>
@@ -29,9 +29,9 @@
                                     <?= e($q['supplier_company_name']) ?>
                                 </div>
                                 <?php if ($q['verification_status'] === 'verified'): ?>
-                                    <span class="badge badge-verified">✓ Verified Supplier</span>
+                                    <span class="badge badge-verified">Verified Supplier</span>
                                 <?php endif; ?>
-                                <?php if ($q['version'] > 1): ?>
+                                <?php if ($q['version'] >1): ?>
                                     <span class="badge badge-buyer">Revision v<?= (int)$q['version'] ?></span>
                                 <?php endif; ?>
                             </th>
@@ -64,7 +64,7 @@
                         <td style="font-weight: 600; background: var(--bg-surface-muted);">Lead Time</td>
                         <?php foreach ($quotations as $q): ?>
                             <td style="<?= $q['status'] === 'accepted' ? 'background: #ecfdf5;' : '' ?>">
-                                <strong><?= (int)$q['lead_time_days'] ?> Days</strong>
+                                <strong><?= (int)$q['lead_time_days'] ?>Days</strong>
                             </td>
                         <?php endforeach; ?>
                     </tr>
@@ -121,7 +121,7 @@
                                         </form>
                                     </div>
                                 <?php elseif ($q['status'] === 'accepted'): ?>
-                                    <span class="badge badge-verified" style="font-size: 0.85rem; padding: 4px 8px;">✓ Accepted & Awarded</span>
+                                    <span class="badge badge-verified" style="font-size: 0.85rem; padding: 4px 8px;">Accepted & Awarded</span>
                                 <?php else: ?>
                                     <span class="badge badge-supplier"><?= strtoupper(e($q['status'])) ?></span>
                                 <?php endif; ?>

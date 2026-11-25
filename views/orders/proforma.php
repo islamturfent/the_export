@@ -314,7 +314,7 @@
 
         <!-- Contract Clauses -->
         <div class="contract-clauses">
-            <strong>Standard Export Conditions:</strong> Merchandise remains the legal property of the Seller until full payment is received. Quality inspections conform to ISO / AQL 2.5 standards prior to loading. Any dispute arising out of this contract shall be settled amicably or under the Rules of Arbitration of the International Chamber of Commerce (ICC).
+            <strong>Standard Export Conditions:</strong>Merchandise remains the legal property of the Seller until full payment is received. Quality inspections conform to ISO / AQL 2.5 standards prior to loading. Any dispute arising out of this contract shall be settled amicably or under the Rules of Arbitration of the International Chamber of Commerce (ICC).
         </div>
 
         <!-- Signatures -->

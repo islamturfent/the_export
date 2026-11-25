@@ -3,7 +3,7 @@
 
         <div style="margin-bottom: 1.5rem;">
             <a href="/subscription" style="color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-                ← Back to Subscription Dashboard
+                Back to Subscription Dashboard
             </a>
         </div>
 
@@ -32,7 +32,7 @@
                     
                     <?php if ($isGold): ?>
                         <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #f68b1f; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.3rem 1rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em;">
-                            ★ RECOMMENDED FOR EXPORTERS
+                            RECOMMENDED FOR EXPORTERS
                         </div>
                     <?php endif; ?>
 
@@ -46,9 +46,9 @@
                                 $<?= number_format((float)$plan['monthly_price'], 0) ?>
                             </span>
                             <span style="font-size: 0.9rem; color: #64748b; font-weight: 600;">/ month</span>
-                            <?php if ((float)$plan['annual_price'] > 0): ?>
+                            <?php if ((float)$plan['annual_price'] >0): ?>
                                 <div style="font-size: 0.8rem; color: #27ae60; font-weight: 700; margin-top: 0.25rem;">
-                                    or $<?= number_format((float)$plan['annual_price'], 0) ?> billed annually (Save 17%)
+                                    or $<?= number_format((float)$plan['annual_price'], 0) ?>billed annually (Save 17%)
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -66,7 +66,7 @@
                     <div>
                         <?php if ($isCurrent): ?>
                             <button type="button" disabled class="btn" style="width: 100%; background: #e2e8f0; color: #64748b; font-weight: 700; padding: 0.75rem; border-radius: 8px; border: none;">
-                                ✓ Current Active Plan
+                                Current Active Plan
                             </button>
                         <?php else: ?>
                             <form action="/subscription/change" method="POST">

@@ -120,7 +120,7 @@
 
     <div class="no-print" style="max-width: 800px; margin: 0 auto 20px; display: flex; justify-content: space-between; align-items: center;">
         <button onclick="window.print()" style="background: #0c2340; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer;">
-            🖨 Print / Save as PDF
+            Print / Save as PDF
         </button>
         <button onclick="window.close()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;">
             Close Window

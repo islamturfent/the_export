@@ -4,7 +4,7 @@
             <div>
                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
                     <span class="badge" style="background: var(--bg-surface); border: 1px solid var(--border-color); font-weight: 700;">
-                        <?= !empty($collection['target_country']) ? '🌍 ' . e($collection['target_country']) : '🌐 Global' ?>
+                        <?= !empty($collection['target_country']) ? '' . e($collection['target_country']) : 'Global' ?>
                     </span>
                     <span class="badge <?= $collection['access_type'] === 'public' ? 'badge-verified' : 'badge-supplier' ?>">
                         <?= ucfirst(str_replace('_', ' ', e($collection['access_type']))) ?>
@@ -17,13 +17,13 @@
             </div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                 <a href="<?= url('/catalog/pdf-export?collection_id=' . (int)$collection['id']) ?>" target="_blank" class="btn btn-sm btn-outline-dark">
-                    📄 Export PDF Catalog
+                    Export PDF Catalog
                 </a>
                 <a href="<?= url('/collections/' . e($collection['access_token'])) ?>" target="_blank" class="btn btn-sm btn-primary">
-                    👁️ Public View
+                    Public View
                 </a>
                 <a href="<?= url('/catalog/collections') ?>" class="btn btn-sm btn-outline-dark">
-                    ← All Collections
+                    All Collections
                 </a>
             </div>
         </div>
@@ -35,14 +35,14 @@
     <div class="card" style="padding: 1.5rem; margin-bottom: 2rem; background: var(--bg-surface); border-left: 4px solid var(--brand-primary);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <strong style="font-size: 0.9rem; display: block;">🔗 Shareable Collection Link</strong>
+                <strong style="font-size: 0.9rem; display: block;">Shareable Collection Link</strong>
                 <span style="font-size: 0.8rem; color: var(--text-secondary);">Direct access URL for potential buyers and overseas partners</span>
             </div>
             <div style="display: flex; gap: 0.5rem; flex-grow: 1; max-width: 600px;">
                 <?php $shareUrl = url('/collections/' . e($collection['access_token'])); ?>
                 <input type="text" id="shareUrlInput" readonly value="<?= $shareUrl ?>" class="form-control" style="font-size: 0.85rem; font-family: monospace; background: var(--bg-main); border-radius: 6px; padding: 0.5rem;">
                 <button type="button" class="btn btn-sm btn-outline-dark" onclick="copyShareUrl()" style="white-space: nowrap;">
-                    📋 Copy Link
+                    Copy Link
                 </button>
             </div>
         </div>
@@ -51,7 +51,7 @@
     <!-- Collection Products Table -->
     <div class="card" style="padding: 0; overflow: hidden;">
         <div style="padding: 1rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0;">📦 Included Products (<?= count($products) ?> items)</h3>
+            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0;">Included Products (<?= count($products) ?>items)</h3>
         </div>
 
         <?php if (empty($products)): ?>

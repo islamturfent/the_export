@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>📥 External Website Sourcing Inquiries</span>
+                    <span>External Website Sourcing Inquiries</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Website Talep Form Submissions</h1>
                 <p style="color: #cbd5e1; max-width: 700px; font-size: 1rem;">
@@ -12,7 +12,7 @@
             </div>
             <div>
                 <a href="<?= url('/integrations') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-                    &larr; API & Integrations Hub
+                     API & Integrations Hub
                 </a>
             </div>
         </div>
@@ -61,7 +61,7 @@
                                 <td style="padding: 1rem 1rem;">
                                     <div><?= e($inq['buyer_email']) ?></div>
                                     <div style="font-size: 0.78rem; color: var(--text-muted);">
-                                        📍 <?= e($inq['buyer_country']) ?> <?= !empty($inq['buyer_phone']) ? '&bull; ' . e($inq['buyer_phone']) : '' ?>
+                                        <?= e($inq['buyer_country']) ?> <?= !empty($inq['buyer_phone']) ? '&bull; ' . e($inq['buyer_phone']) : '' ?>
                                     </div>
                                 </td>
 
@@ -75,7 +75,7 @@
                                 </td>
 
                                 <td style="padding: 1rem 1rem; font-weight: 700;">
-                                    <?= number_format((float)$inq['quantity']) ?> units
+                                    <?= number_format((float)$inq['quantity']) ?>units
                                 </td>
 
                                 <td style="padding: 1rem 1rem;">
@@ -87,7 +87,7 @@
                                             'archived' => 'background: #f1f5f9; color: #64748b;'
                                         ];
                                     ?>
-                                    <span class="badge" style="<?= $statusColors[$inq['status']] ?? '' ?> font-size: 0.8rem; text-transform: uppercase;">
+                                    <span class="badge" style="<?= $statusColors[$inq['status']] ?? '' ?>font-size: 0.8rem; text-transform: uppercase;">
                                         <?= str_replace('_', ' ', e($inq['status'])) ?>
                                     </span>
                                 </td>

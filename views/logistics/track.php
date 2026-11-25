@@ -2,7 +2,7 @@
     
     <div style="text-align: center; margin-bottom: 2.5rem;">
         <span class="badge badge-verified" style="font-size: 0.8rem; margin-bottom: 0.5rem; display: inline-block;">
-            🌐 Global B2B Supply Chain Infrastructure
+            Global B2B Supply Chain Infrastructure
         </span>
         <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
             Container & Bill of Lading (B/L) Tracking
@@ -17,14 +17,14 @@
         <form action="<?= url('/track') ?>" method="GET" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
             <input type="text" name="q" value="<?= e($query) ?>" placeholder="Enter Container Number (e.g. MSKU9876543), B/L Number, or Shipment Ref..." required class="form-control" style="flex: 1; min-width: 280px; font-size: 1rem; padding: 0.8rem 1rem; border-radius: 8px;">
             <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2rem; font-weight: 700; font-size: 1rem;">
-                🔍 Track Freight
+                Track Freight
             </button>
         </form>
     </div>
 
     <?php if (!empty($query) && !$shipment): ?>
         <div class="card" style="padding: 3rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">No Shipment Found for "<?= e($query) ?>"</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 450px; margin: 0 auto;">
                 Please verify the container code or Bill of Lading reference. Tracking codes are case-insensitive and provided upon customs clearance.
@@ -81,7 +81,7 @@
                             $isPassed = $idx <= $currIdx;
                             $isCurrent = $idx === $currIdx;
                         ?>
-                        <div style="flex: 1; min-width: 100px; text-align: center; padding: 0.5rem 0.25rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: <?= $isCurrent ? 'var(--brand-primary); color: #fff;' : ($isPassed ? '#dcfce7; color: #166534;' : 'var(--bg-surface); color: var(--text-muted);') ?> border: 1px solid var(--border-color);">
+                        <div style="flex: 1; min-width: 100px; text-align: center; padding: 0.5rem 0.25rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: <?= $isCurrent ? 'var(--brand-primary); color: #fff;' : ($isPassed ? '#dcfce7; color: #166534;' : 'var(--bg-surface); color: var(--text-muted);') ?>border: 1px solid var(--border-color);">
                             <?= $stageLabels[$stg] ?>
                         </div>
                     <?php endforeach; ?>

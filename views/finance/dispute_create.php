@@ -2,12 +2,12 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">⚖️ File Commercial Dispute</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">File Commercial Dispute</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Submit formal arbitration claim for Order #<?= e($order['order_number']) ?></p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/orders/' . (int)$order['id']) ?>" class="btn btn-sm btn-outline-dark">
-                    ← Back to Order
+                    Back to Order
                 </a>
             </div>
         </div>
@@ -18,7 +18,7 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -64,13 +64,13 @@
             </div>
 
             <div style="background: #fef2f2; border: 1px solid #fecaca; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.8rem; color: #991b1b; line-height: 1.5;">
-                ⚠️ <strong>Important Notice:</strong> Filing a dispute freezes all held escrow milestone payouts immediately. A neutral arbitration officer will review the contract, SGS inspection reports, and Bill of Lading records to render a final settlement.
+                <strong>Important Notice:</strong>Filing a dispute freezes all held escrow milestone payouts immediately. A neutral arbitration officer will review the contract, SGS inspection reports, and Bill of Lading records to render a final settlement.
             </div>
 
             <div style="display: flex; justify-content: flex-end; gap: 1rem;">
                 <a href="<?= url('/orders/' . (int)$order['id']) ?>" class="btn btn-outline-dark">Cancel</a>
                 <button type="submit" class="btn btn-primary" style="background: #ef4444; color: #fff; font-weight: 700; border-color: #ef4444; padding: 0.75rem 2rem;">
-                    ⚖️ Submit Formal Dispute
+                    Submit Formal Dispute
                 </button>
             </div>
         </form>

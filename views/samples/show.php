@@ -17,10 +17,10 @@
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/product/' . e($sample['product_slug'])) ?>" class="btn btn-sm btn-outline-dark" target="_blank">
-                    📦 View Product
+                    View Product
                 </a>
                 <a href="<?= url('/samples') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Back to Samples
+                    Back to Samples
                 </a>
             </div>
         </div>
@@ -31,12 +31,12 @@
     <!-- Flash Messages -->
     <?php if ($msg = \Core\Session::flash('error')): ?>
         <div class="alert alert-danger" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
-            ⚠️ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
     <?php if ($msg = \Core\Session::flash('success')): ?>
         <div class="alert alert-success" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: 8px; background: #dcfce7; border: 1px solid #4ade80; color: #166534;">
-            ✅ <?= e($msg) ?>
+            <?= e($msg) ?>
         </div>
     <?php endif; ?>
 
@@ -86,7 +86,7 @@
 
             <!-- Courier & Logistics Card -->
             <div class="card" style="padding: 1.75rem; margin-bottom: 1.5rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">📦 Courier & Tracking Information</h3>
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Courier & Tracking Information</h3>
                 <?php if (!empty($sample['tracking_number'])): ?>
                     <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(37, 99, 235, 0.05); padding: 1rem; border-radius: 8px; border: 1px solid rgba(37, 99, 235, 0.2);">
                         <div>
@@ -113,7 +113,7 @@
             <!-- Evaluation Card -->
             <?php if ($sample['evaluation_result']): ?>
                 <div class="card" style="padding: 1.75rem; border-left: 4px solid var(--brand-primary);">
-                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">🧪 Buyer Evaluation Verdict</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">Buyer Evaluation Verdict</h3>
                     <div style="margin-bottom: 0.75rem;">
                         <span class="badge <?= $sample['evaluation_result'] === 'accepted_for_bulk' ? 'badge-verified' : 'badge-supplier' ?>" style="font-size: 0.8rem; font-weight: 700;">
                             <?= str_replace('_', ' ', strtoupper(e($sample['evaluation_result']))) ?>
@@ -131,7 +131,7 @@
                     <?php if ($sample['evaluation_result'] === 'accepted_for_bulk' && $isBuyer): ?>
                         <div style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
                             <a href="<?= url('/orders/create') ?>" class="btn btn-primary btn-sm">
-                                🚀 Convert to Bulk Purchase Order
+                                Convert to Bulk Purchase Order
                             </a>
                         </div>
                     <?php endif; ?>
@@ -144,7 +144,7 @@
             <!-- Supplier Action Panel -->
             <?php if ($isSupplier && in_array($sample['status'], ['requested', 'approved', 'preparing'], true)): ?>
                 <div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
-                    <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">⚙️ Supplier Actions</h4>
+                    <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Supplier Actions</h4>
                     
                     <form action="<?= url('/samples/' . (int)$sample['id'] . '/status') ?>" method="POST" style="margin-bottom: 1.25rem;">
                         <?= csrf_field() ?>
@@ -163,7 +163,7 @@
                     <form action="<?= url('/samples/' . (int)$sample['id'] . '/status') ?>" method="POST">
                         <?= csrf_field() ?>
                         <input type="hidden" name="status" value="shipped">
-                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.35rem;">🚀 Dispatch Courier & Tracking</label>
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.35rem;">Dispatch Courier & Tracking</label>
                         <input type="text" name="courier_name" placeholder="Courier (DHL, FedEx, UPS)" required class="form-control" style="width: 100%; border-radius: 6px; padding: 0.5rem; font-size: 0.85rem; margin-bottom: 0.5rem;">
                         <input type="text" name="tracking_number" placeholder="Tracking Number / AWB" required class="form-control" style="width: 100%; border-radius: 6px; padding: 0.5rem; font-size: 0.85rem; margin-bottom: 0.75rem;">
                         <button type="submit" class="btn btn-primary btn-sm" style="width: 100%; font-weight: 700;">Mark as Shipped & Add Tracking</button>
@@ -174,15 +174,15 @@
             <!-- Buyer Evaluation Panel -->
             <?php if ($isBuyer && in_array($sample['status'], ['shipped', 'delivered'], true) && empty($sample['evaluation_result'])): ?>
                 <div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem; border-top: 3px solid var(--brand-primary);">
-                    <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">📝 Submit Sample Evaluation</h4>
+                    <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Submit Sample Evaluation</h4>
                     <form action="<?= url('/samples/' . (int)$sample['id'] . '/evaluate') ?>" method="POST">
                         <?= csrf_field() ?>
                         <div class="form-group" style="margin-bottom: 1rem;">
                             <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.35rem;">Sample Verdict *</label>
                             <select name="evaluation_result" required class="form-control" style="width: 100%; border-radius: 6px; padding: 0.5rem; font-size: 0.85rem;">
-                                <option value="accepted_for_bulk">✅ Accepted for Bulk Order (100% Quality Match)</option>
-                                <option value="revision_required">⚠️ Revision Required (Color / Size adjustment needed)</option>
-                                <option value="rejected">❌ Rejected (Quality failed to meet standards)</option>
+                                <option value="accepted_for_bulk">Accepted for Bulk Order (100% Quality Match)</option>
+                                <option value="revision_required">Revision Required (Color / Size adjustment needed)</option>
+                                <option value="rejected">Rejected (Quality failed to meet standards)</option>
                             </select>
                         </div>
                         <div class="form-group" style="margin-bottom: 1rem;">
@@ -196,7 +196,7 @@
 
             <!-- Direct Contact Card -->
             <div class="card" style="padding: 1.5rem; background: var(--bg-surface);">
-                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">💬 Quick Communication</h4>
+                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Quick Communication</h4>
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
                     Discuss sample adjustments directly through B2B encrypted messaging.
                 </p>

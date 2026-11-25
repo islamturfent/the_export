@@ -3,7 +3,7 @@
 
         <div style="margin-bottom: 1.5rem;">
             <a href="/subscription" style="color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-                ← Back to Subscription Dashboard
+                Back to Subscription Dashboard
             </a>
         </div>
 
@@ -11,7 +11,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f0f4f8; padding-bottom: 1rem; margin-bottom: 1.5rem;">
                 <div>
                     <h1 style="font-size: 1.6rem; font-weight: 800; color: #0c2340; margin: 0 0 0.25rem 0;">
-                        📑 Commercial Billing Invoices & Receipts
+                        Commercial Billing Invoices & Receipts
                     </h1>
                     <p style="margin: 0; color: #64748b; font-size: 0.9rem;">
                         Download tax-compliant commercial proforma and paid invoices for accounting and financial records.
@@ -29,7 +29,7 @@
 
             <?php if (empty($invoices)): ?>
                 <div style="text-align: center; padding: 3rem 1rem; color: #7f8c8d;">
-                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📑</div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
                     <p style="font-size: 1rem; font-weight: 600; margin: 0;">No invoices found on record.</p>
                 </div>
             <?php else: ?>
@@ -81,8 +81,7 @@
                                         </form>
                                     <?php endif; ?>
                                     <a href="/subscription/invoices/<?= htmlspecialchars($inv['invoice_number']) ?>" target="_blank" class="btn" style="background: none; border: 1px solid #cbd5e1; font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 4px; color: #0c2340; text-decoration: none;">
-                                        Print 🖨
-                                    </a>
+                                        Print </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

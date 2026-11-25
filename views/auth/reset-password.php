@@ -20,7 +20,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-                Update Password & Login &rarr;
+                Update Password & Login 
             </button>
         </form>
     </div>

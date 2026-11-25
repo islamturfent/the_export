@@ -5,7 +5,7 @@
                 <h1 style="font-size: 1.5rem; font-weight: 800;">Edit Product: <?= e($product['title']) ?></h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Update technical specs, MOQ, or wholesale pricing tiers</p>
             </div>
-            <a href="<?= url('/catalog') ?>" class="btn btn-sm btn-outline-dark">&larr; Back to Catalog</a>
+            <a href="<?= url('/catalog') ?>" class="btn btn-sm btn-outline-dark">Back to Catalog</a>
         </div>
     </div>
 </div>
@@ -47,7 +47,7 @@
                             <img src="<?= e($img['image_url']) ?>" alt="Product image" style="width: 100%; height: 100%; object-fit: cover;">
                             <?php if (!empty($img['is_primary'])): ?>
                                 <span style="position: absolute; top: 8px; left: 8px; background: var(--brand-primary); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
-                                    ★ <?= __('primary_photo', 'Primary') ?>
+                                    <?= __('primary_photo', 'Primary') ?>
                                 </span>
                             <?php endif; ?>
                         </div>
@@ -140,7 +140,7 @@
             <!-- Dynamic Attributes -->
             <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem; background: var(--bg-surface-muted);">
                 <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--brand-primary);">
-                    ⚙️ Technical Specifications
+                    Technical Specifications
                 </h3>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                     <?php if (!empty($attributes)): ?>
@@ -232,7 +232,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-                Save Changes &rarr;
+                Save Changes 
             </button>
         </form>
     </div>

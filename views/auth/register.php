@@ -26,7 +26,7 @@
 
             <div style="border-top: 1px solid var(--border-color); margin: 1.5rem 0 1.25rem; padding-top: 1.25rem;">
                 <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: var(--brand-primary);">
-                    🏢 Company Profile
+                    Company Profile
                 </h4>
 
                 <div class="form-group">
@@ -81,7 +81,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
-                Create Account & Company Workspace &rarr;
+                <?= __('register') ?> 
             </button>
         </form>
 

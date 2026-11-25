@@ -28,11 +28,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
     <header class="navbar">
         <div class="container navbar-container">
             <a href="<?= url('/dashboard') ?>" class="brand-logo">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #f68b1f;">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
                 <span>THE EXPORT</span>
                 <span class="brand-badge"><?= strtoupper(e($role ?? 'member')) ?></span>
             </a>
@@ -45,7 +40,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_rfqs') ?></span>
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="<?= url('/marketplace') ?>" class="nav-dropdown-item"><?= __('nav_marketplace') ?></a>
@@ -62,7 +56,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_catalog') ?></span>
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="<?= url('/catalog') ?>" class="nav-dropdown-item"><?= __('nav_products') ?></a>
@@ -83,7 +76,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_orders') ?></span>
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="<?= url('/orders') ?>" class="nav-dropdown-item"><?= __('nav_orders_list') ?></a>
@@ -99,7 +91,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_finance') ?></span>
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="<?= url('/finance') ?>" class="nav-dropdown-item"><?= __('nav_wallet_escrow') ?></a>
@@ -112,7 +103,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_crm') ?></span>
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="<?= url('/crm/pipeline') ?>" class="nav-dropdown-item"><?= __('nav_pipeline') ?></a>
@@ -135,7 +125,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
 
             <div class="nav-actions">
                 <!-- Multi-Tenant Company Switcher -->
-                <?php if (count($userCompanies) > 1): ?>
+                <?php if (count($userCompanies) >1): ?>
                     <form action="<?= url('/dashboard/switch-company') ?>" method="POST" class="company-switch-form">
                         <?= csrf_field() ?>
                         <select name="company_id" id="company-switch-select" class="tenant-select" title="<?= e($authCompany['name'] ?? '') ?>" onchange="this.form.submit()">
@@ -156,7 +146,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <div style="display: inline-flex; align-items: center;">
                     <select onchange="window.location.href=this.value" class="currency-select" aria-label="Select Operating Currency">
                         <?php foreach (['USD' => 'USD ($)', 'EUR' => 'EUR (€)', 'GBP' => 'GBP (£)', 'TRY' => 'TRY (₺)'] as $cCode => $cLabel): ?>
-                            <option value="<?= url('/currency/' . $cCode . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" <?= $currentCurrency === $cCode ? 'selected' : '' ?> style="background: #0c2340; color: #fff;">
+                            <option value="<?= url('/currency/' . $cCode . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" <?= $currentCurrency === $cCode ? 'selected' : '' ?>style="background: #0c2340; color: #fff;">
                                 <?= $cLabel ?>
                             </option>
                         <?php endforeach; ?>
@@ -187,16 +177,31 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                     <?= __('nav_notifications') ?>
                 </a>
 
-                <!-- User Account Dropdown Menu (No Icons) -->
+                <!-- User Account Dropdown Menu (No Icons, With Profile Photo) -->
                 <div class="nav-dropdown">
-                    <button type="button" class="btn btn-outline btn-sm nav-btn" style="display: inline-flex; align-items: center; gap: 4px;">
+                    <button type="button" class="btn btn-outline btn-sm nav-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px !important;">
+                        <?php if (!empty($authUser['avatar_url'])): ?>
+                            <img src="<?= e($authUser['avatar_url']) ?>" alt="Avatar" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">
+                        <?php else: ?>
+                            <span style="width: 20px; height: 20px; border-radius: 50%; background: #f68b1f; color: #fff; font-size: 0.65rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">
+                                <?= strtoupper(substr($authUser['first_name'] ?? 'U', 0, 1)) ?>
+                            </span>
+                        <?php endif; ?>
                         <span><?= e($authUser['first_name'] ?? 'Account') ?></span>
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-dropdown-menu dropdown-right">
-                        <div class="nav-dropdown-header">
-                            <div><?= e(($authUser['first_name'] ?? '') . ' ' . ($authUser['last_name'] ?? '')) ?></div>
-                            <div style="font-weight: 400; color: #94a3b8; text-transform: none;"><?= e($authUser['email'] ?? '') ?></div>
+                        <div class="nav-dropdown-header" style="display: flex; align-items: center; gap: 8px;">
+                            <?php if (!empty($authUser['avatar_url'])): ?>
+                                <img src="<?= e($authUser['avatar_url']) ?>" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                            <?php else: ?>
+                                <span style="width: 32px; height: 32px; border-radius: 50%; background: #f68b1f; color: #fff; font-size: 0.85rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">
+                                    <?= strtoupper(substr($authUser['first_name'] ?? 'U', 0, 1)) ?>
+                                </span>
+                            <?php endif; ?>
+                            <div>
+                                <div><?= e(($authUser['first_name'] ?? '') . ' ' . ($authUser['last_name'] ?? '')) ?></div>
+                                <div style="font-weight: 400; color: #94a3b8; text-transform: none;"><?= e($authUser['email'] ?? '') ?></div>
+                            </div>
                         </div>
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/profile') ?>" class="nav-dropdown-item"><?= __('nav_profile') ?></a>
@@ -216,7 +221,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
 
                 <!-- Mobile Hamburger Button -->
                 <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" title="Open Navigation Menu" aria-label="Toggle Navigation">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <span>Menu</span>
                 </button>
             </div>
         </div>
@@ -227,10 +232,9 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
     <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
         <div class="mobile-drawer-header">
             <div style="display: flex; align-items: center; gap: 8px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f68b1f" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
                 <strong style="color: #ffffff; font-size: 1.05rem; letter-spacing: -0.02em;">THE EXPORT</strong>
             </div>
-            <button type="button" id="mobile-drawer-close" style="background: none; border: none; color: #94a3b8; font-size: 1.4rem; cursor: pointer; padding: 4px;">&times;</button>
+            <button type="button" id="mobile-drawer-close" style="background: none; border: none; color: #94a3b8; font-size: 0.9rem; cursor: pointer; padding: 4px;">Close</button>
         </div>
         <div class="mobile-drawer-body">
             <a href="<?= url('/dashboard') ?>" class="mobile-nav-item"><?= __('nav_dashboard') ?></a>
@@ -287,7 +291,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
     <footer class="footer">
         <div class="container">
             <div>
-                <strong>THE EXPORT</strong> Workspace &bull; Multi-Tenant Isolated Session
+                <strong>THE EXPORT</strong> &bull; Multi-Tenant Isolated Session
             </div>
             <div>
                 <?= __('footer_text') ?>

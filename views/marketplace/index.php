@@ -28,9 +28,9 @@
                         <label class="form-label" for="filter-sector">Sector</label>
                         <select id="filter-sector" name="sector" class="form-select" onchange="this.form.submit()">
                             <option value="">All Industrial Sectors</option>
-                            <option value="textile_apparel" <?= ($filters['sector'] ?? '') === 'textile_apparel' ? 'selected' : '' ?>>🧵 Apparel & Textiles</option>
-                            <option value="machinery_industrial" <?= ($filters['sector'] ?? '') === 'machinery_industrial' ? 'selected' : '' ?>>⚙️ Machinery & Industrial</option>
-                            <option value="food_agriculture" <?= ($filters['sector'] ?? '') === 'food_agriculture' ? 'selected' : '' ?>>🌿 Food & Agriculture</option>
+                            <option value="textile_apparel" <?= ($filters['sector'] ?? '') === 'textile_apparel' ? 'selected' : '' ?>>Apparel & Textiles</option>
+                            <option value="machinery_industrial" <?= ($filters['sector'] ?? '') === 'machinery_industrial' ? 'selected' : '' ?>>Machinery & Industrial</option>
+                            <option value="food_agriculture" <?= ($filters['sector'] ?? '') === 'food_agriculture' ? 'selected' : '' ?>>Food & Agriculture</option>
                         </select>
                     </div>
 
@@ -70,8 +70,8 @@
                     <!-- Verification Checkbox -->
                     <div class="form-group">
                         <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.85rem;">
-                            <input type="checkbox" name="verified_only" value="1" <?= !empty($filters['verified_only']) ? 'checked' : '' ?> onchange="this.form.submit()">
-                            <span style="font-weight: 600;">✓ Verified Suppliers Only</span>
+                            <input type="checkbox" name="verified_only" value="1" <?= !empty($filters['verified_only']) ? 'checked' : '' ?>onchange="this.form.submit()">
+                            <span style="font-weight: 600;">Verified Suppliers Only</span>
                         </label>
                     </div>
 
@@ -100,7 +100,7 @@
             <!-- Results Header & Sort Bar -->
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                 <span style="color: var(--text-secondary); font-size: 0.95rem;">
-                    Showing <strong><?= $totalCount ?></strong> commercial products found
+                    Showing <strong><?= $totalCount ?></strong>commercial products found
                 </span>
 
                 <div style="display: flex; align-items: center; gap: 0.75rem;">
@@ -117,7 +117,7 @@
             <!-- Product Cards Grid -->
             <?php if (empty($products)): ?>
                 <div class="card" style="padding: 3rem; text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
                     <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No products match your criteria</h3>
                     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Try relaxing your search terms or clearing sector filters.</p>
                     <a href="<?= url('/marketplace') ?>" class="btn btn-primary btn-sm">Clear All Filters</a>
@@ -143,7 +143,7 @@
                                     </span>
                                     <?php if ($p['verification_status'] === 'verified'): ?>
                                         <span class="badge badge-verified" style="font-size: 0.7rem;">
-                                            ✓ Verified Supplier
+                                            Verified Supplier
                                         </span>
                                     <?php endif; ?>
                                 </div>
@@ -157,10 +157,10 @@
 
                                 <!-- Company Storefront Link -->
                                 <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
-                                    🏢 <a href="<?= url('/showroom/' . e($p['company_slug'])) ?>" style="font-weight: 600;">
+                                    <a href="<?= url('/showroom/' . e($p['company_slug'])) ?>" style="font-weight: 600;">
                                         <?= e($p['company_name']) ?>
                                     </a>
-                                    &bull; 📍 <?= e($p['city'] ? $p['city'] . ', ' : '') ?><?= e($p['country_code']) ?>
+                                    &bull; <?= e($p['city'] ? $p['city'] . ', ' : '') ?><?= e($p['country_code']) ?>
                                 </div>
 
                                 <!-- Dynamic Specs Snippet (Roadmap Dynamic Specs feature) -->
@@ -193,10 +193,10 @@
 
                                 <div style="display: flex; gap: 0.5rem;">
                                     <a href="<?= url('/product/' . e($p['slug'])) ?>" class="btn btn-primary btn-sm" style="flex: 1;">
-                                        View Details &rarr;
+                                        View Details 
                                     </a>
                                     <a href="<?= url('/compare?ids=' . (int)$p['id']) ?>" class="btn btn-outline-dark btn-sm" title="Add to Compare">
-                                        ⚖️ Compare
+                                        Compare
                                     </a>
                                 </div>
                             </div>

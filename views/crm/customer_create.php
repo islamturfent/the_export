@@ -1,7 +1,7 @@
 <div class="container" style="padding: 2.5rem 1.5rem; max-width: 800px;">
     <div style="margin-bottom: 1.5rem;">
         <a href="<?= url('/crm/customers') ?>" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">
-            &larr; Back to Customer Directory
+             Back to Customer Directory
         </a>
     </div>
 
@@ -25,7 +25,7 @@
                     <option value="">None (Independent Private Contact)</option>
                     <?php foreach ($directoryCompanies as $dc): ?>
                         <option value="<?= (int)$dc['id'] ?>">
-                            🏢 <?= e($dc['name']) ?> (<?= e($dc['country_code']) ?> &bull; <?= e($dc['city'] ?? '') ?>)
+                            <?= e($dc['name']) ?> (<?= e($dc['country_code']) ?> &bull; <?= e($dc['city'] ?? '') ?>)
                         </option>
                     <?php endforeach; ?>
                 </select>

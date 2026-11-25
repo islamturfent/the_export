@@ -5,7 +5,7 @@
                 <h1 style="font-size: 1.5rem; font-weight: 800;">+ Add New Product</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Publish a commercial product offering with industry technical specifications and volume tiers</p>
             </div>
-            <a href="<?= url('/catalog') ?>" class="btn btn-sm btn-outline-dark">&larr; Back to Catalog</a>
+            <a href="<?= url('/catalog') ?>" class="btn btn-sm btn-outline-dark">Back to Catalog</a>
         </div>
     </div>
 </div>
@@ -63,7 +63,7 @@
             <!-- Dynamic Industry Technical Specifications (Roadmap Page 4) -->
             <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem; background: var(--bg-surface-muted);">
                 <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--brand-primary);">
-                    ⚙️ Dynamic Industry Technical Specifications
+                    Dynamic Industry Technical Specifications
                 </h3>
                 <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
                     Fields adapt dynamically to the product's industrial sector (Roadmap Phase 2 specification).
@@ -133,7 +133,7 @@
             <!-- Commercial Pricing & MOQ -->
             <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
                 <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem;">
-                    💰 Wholesale Commercial Pricing & MOQ
+                    Wholesale Commercial Pricing & MOQ
                 </h3>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
@@ -214,12 +214,12 @@
                 <label class="form-label" for="prod-status">Publication Status</label>
                 <select id="prod-status" name="status" class="form-select">
                     <option value="published">Published (Live in B2B Marketplace & Storefront)</option>
-                    <option value="draft">Draft (Private to your company workspace)</option>
+                    <option value="draft">Draft (Private to your company)</option>
                 </select>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-                Publish Product to B2B Catalog &rarr;
+                Publish Product to B2B Catalog 
             </button>
         </form>
     </div>
@@ -249,7 +249,7 @@ function previewSelectedImages(input) {
             card.innerHTML = `
                 <img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview">
                 <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.65rem; padding: 2px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                    ${index === 0 ? '★ Primary' : '#' + (index + 1)} (${(file.size / 1024).toFixed(0)} KB)
+                    ${index === 0 ? 'Primary' : '#' + (index + 1)} (${(file.size / 1024).toFixed(0)} KB)
                 </span>
             `;
             previewGrid.appendChild(card);

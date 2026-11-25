@@ -2,10 +2,10 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">🏷️ My Submitted Quotations</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">My Submitted Quotations</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Track the status of commercial proposals submitted by your sales department</p>
             </div>
-            <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-primary">Browse Open RFQ Board &rarr;</a>
+            <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-primary">Browse Open RFQ Board </a>
         </div>
     </div>
 </div>
@@ -13,10 +13,10 @@
 <div class="container" style="padding: 2.5rem 1.5rem;">
     <?php if (empty($quotes)): ?>
         <div class="card" style="padding: 3rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏷️</div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No quotations submitted yet</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Discover live purchase inquiries in the RFQ pool and submit your competitive pricing.</p>
-            <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-primary">Go to RFQ Board &rarr;</a>
+            <a href="<?= url('/rfq') ?>" class="btn btn-sm btn-primary">Go to RFQ Board </a>
         </div>
     <?php else: ?>
         <div class="card" style="padding: 0;">
@@ -42,7 +42,7 @@
                                 </td>
                                 <td>
                                     <?php if ($q['is_confidential']): ?>
-                                        <span style="color: var(--text-muted);">🔒 Confidential Buyer (<?= e($q['destination_country']) ?>)</span>
+                                        <span style="color: var(--text-muted);">Confidential Buyer (<?= e($q['destination_country']) ?>)</span>
                                     <?php else: ?>
                                         <strong><?= e($q['buyer_company_name']) ?></strong>
                                     <?php endif; ?>
@@ -56,7 +56,7 @@
                                 <td>
                                     <strong><?= e($q['currency']) ?> $<?= number_format((float)$q['total_price'], 2) ?></strong>
                                 </td>
-                                <td><?= (int)$q['lead_time_days'] ?> Days</td>
+                                <td><?= (int)$q['lead_time_days'] ?>Days</td>
                                 <td><span class="badge badge-buyer">v<?= (int)$q['version'] ?></span></td>
                                 <td>
                                     <span class="badge <?= $q['status'] === 'accepted' ? 'badge-verified' : ($q['status'] === 'rejected' ? 'badge-supplier' : 'badge-buyer') ?>">

@@ -2,12 +2,12 @@
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
-                <h1 style="font-size: 1.5rem; font-weight: 800;">📁 Create New Product Collection</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Create New Product Collection</h1>
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Target international markets or prepare curated private catalogs for your VIP clients</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
                 <a href="<?= url('/catalog/collections') ?>" class="btn btn-sm btn-outline-dark">
-                    ← Back to Collections
+                    Back to Collections
                 </a>
             </div>
         </div>
@@ -51,9 +51,9 @@
                             Access Type
                         </label>
                         <select name="access_type" class="form-control" style="width: 100%; border-radius: 6px; padding: 0.6rem;">
-                            <option value="public">🌐 Public (Visible on showroom)</option>
-                            <option value="private_link" selected>🔒 Private Link (Secret URL)</option>
-                            <option value="customer_only">👤 Customer Dedicated</option>
+                            <option value="public">Public (Visible on showroom)</option>
+                            <option value="private_link" selected>Private Link (Secret URL)</option>
+                            <option value="customer_only">Customer Dedicated</option>
                         </select>
                     </div>
                 </div>
@@ -75,15 +75,15 @@
 
             <!-- Help / Guidance -->
             <div class="card" style="padding: 1.75rem; background: var(--bg-surface); border: 1px solid var(--border-color);">
-                <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem;">🎯 Why Create Curated Collections?</h4>
+                <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem;">Why Create Curated Collections?</h4>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">
                     International buyers from different countries look for specific certifications, packaging, and landed price calculations.
                 </p>
                 <ul style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 1.2rem; line-height: 1.6;">
-                    <li><strong>Country Collections:</strong> Show only products compliant with EU or US standards, with EUR or USD pricing.</li>
-                    <li><strong>Custom Pricing Overrides:</strong> Set special wholesale discounts or markups specifically for this collection without altering your standard catalog base price.</li>
-                    <li><strong>Instant Share Links:</strong> Share a private link directly via email or messaging with potential buyers.</li>
-                    <li><strong>Export Printable PDF:</strong> Generate a targeted PDF catalog brochure in one click.</li>
+                    <li><strong>Country Collections:</strong>Show only products compliant with EU or US standards, with EUR or USD pricing.</li>
+                    <li><strong>Custom Pricing Overrides:</strong>Set special wholesale discounts or markups specifically for this collection without altering your standard catalog base price.</li>
+                    <li><strong>Instant Share Links:</strong>Share a private link directly via email or messaging with potential buyers.</li>
+                    <li><strong>Export Printable PDF:</strong>Generate a targeted PDF catalog brochure in one click.</li>
                 </ul>
             </div>
         </div>
@@ -150,7 +150,7 @@
         <div style="display: flex; justify-content: flex-end; gap: 1rem;">
             <a href="<?= url('/catalog/collections') ?>" class="btn btn-outline-dark">Cancel</a>
             <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; font-weight: 700;">
-                💾 Save Collection
+                Save Collection
             </button>
         </div>
     </form>

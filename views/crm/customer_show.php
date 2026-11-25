@@ -1,7 +1,7 @@
 <div class="container" style="padding: 2rem 1.5rem;">
     <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
         <a href="<?= url('/crm/customers') ?>" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">
-            &larr; Back to Customers Directory
+             Back to Customers Directory
         </a>
         <div style="display: flex; gap: 0.5rem;">
             <?php if (!empty($customer['target_company_id'])): ?>
@@ -11,7 +11,7 @@
                     <input type="hidden" name="context_type" value="direct">
                     <input type="hidden" name="subject" value="Commercial Inquiry with <?= e($customer['customer_name']) ?>">
                     <button type="submit" class="btn btn-primary btn-sm">
-                        💬 Open Commercial Chat Thread
+                        Open Commercial Chat Thread
                     </button>
                 </form>
             <?php endif; ?>
@@ -33,15 +33,15 @@
                             'inactive' => 'background: #f1f5f9; color: #64748b;'
                         ];
                     ?>
-                    <span class="badge" style="<?= $statusColors[$customer['status']] ?? '' ?> font-size: 0.85rem; text-transform: uppercase;">
+                    <span class="badge" style="<?= $statusColors[$customer['status']] ?? '' ?>font-size: 0.85rem; text-transform: uppercase;">
                         <?= str_replace('_', ' ', e($customer['status'])) ?>
                     </span>
                 </div>
                 <div style="color: var(--text-muted); font-size: 0.95rem; display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
-                    <div>👤 <strong>Contact:</strong> <?= e($customer['contact_person'] ?? 'N/A') ?></div>
-                    <div>✉️ <strong>Email:</strong> <?= e($customer['email'] ?? 'N/A') ?></div>
-                    <div>📞 <strong>Phone:</strong> <?= e($customer['phone'] ?? 'N/A') ?></div>
-                    <div>👨‍💼 <strong>Rep:</strong> <?= !empty($customer['assigned_first_name']) ? e($customer['assigned_first_name'] . ' ' . $customer['assigned_last_name']) : 'Unassigned' ?></div>
+                    <div><strong>Contact:</strong> <?= e($customer['contact_person'] ?? 'N/A') ?></div>
+                    <div><strong>Email:</strong> <?= e($customer['email'] ?? 'N/A') ?></div>
+                    <div><strong>Phone:</strong> <?= e($customer['phone'] ?? 'N/A') ?></div>
+                    <div><strong>Rep:</strong> <?= !empty($customer['assigned_first_name']) ? e($customer['assigned_first_name'] . ' ' . $customer['assigned_last_name']) : 'Unassigned' ?></div>
                 </div>
             </div>
 
@@ -49,7 +49,7 @@
                 <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 0.75rem 1rem; text-align: right;">
                     <div style="font-size: 0.75rem; color: #166534; font-weight: 600;">LINKED PLATFORM SHOWROOM</div>
                     <a href="<?= url('/showroom/' . $customer['target_company_slug']) ?>" target="_blank" style="font-weight: 700; color: #0284c7; text-decoration: underline; font-size: 0.9rem;">
-                        🏢 <?= e($customer['target_company_name']) ?> &rarr;
+                        <?= e($customer['target_company_name']) ?> 
                     </a>
                 </div>
             <?php endif; ?>
@@ -119,7 +119,7 @@
                                     <form action="<?= url('/crm/tasks/' . $t['id'] . '/toggle') ?>" method="POST" style="margin: 0;">
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="redirect_to" value="/crm/customers/<?= (int)$customer['id'] ?>">
-                                        <input type="checkbox" onchange="this.form.submit()" <?= (int)$t['is_completed'] === 1 ? 'checked' : '' ?> style="cursor: pointer; width: 16px; height: 16px;">
+                                        <input type="checkbox" onchange="this.form.submit()" <?= (int)$t['is_completed'] === 1 ? 'checked' : '' ?>style="cursor: pointer; width: 16px; height: 16px;">
                                     </form>
                                     <div>
                                         <div style="font-size: 0.9rem; font-weight: 600; <?= (int)$t['is_completed'] === 1 ? 'text-decoration: line-through; color: var(--text-muted);' : '' ?>">
@@ -164,10 +164,10 @@
                         <?= csrf_field() ?>
                         <div style="display: grid; grid-template-columns: 120px 1fr; gap: 0.5rem; margin-bottom: 0.5rem;">
                             <select name="activity_type" class="form-select" style="font-size: 0.85rem;">
-                                <option value="call">📞 Phone Call</option>
-                                <option value="meeting">🤝 Meeting</option>
-                                <option value="email">✉️ Email</option>
-                                <option value="note">📝 Internal Note</option>
+                                <option value="call">Phone Call</option>
+                                <option value="meeting">Meeting</option>
+                                <option value="email">Email</option>
+                                <option value="note">Internal Note</option>
                             </select>
                             <input type="text" name="summary" class="form-control" placeholder="Brief summary (e.g. Lab dip review conference call)..." required style="font-size: 0.85rem;">
                         </div>
@@ -186,15 +186,15 @@
                         <?php foreach ($activities as $act): ?>
                             <?php 
                                 $icons = [
-                                    'call' => '📞',
-                                    'meeting' => '🤝',
-                                    'email' => '✉️',
-                                    'note' => '📝'
+                                    'call' => '',
+                                    'meeting' => '',
+                                    'email' => '',
+                                    'note' => ''
                                 ];
                             ?>
                             <div style="position: relative;">
                                 <div style="position: absolute; left: -2.15rem; top: 0; width: 24px; height: 24px; border-radius: 50%; background: #ffffff; border: 2px solid #0284c7; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">
-                                    <?= $icons[$act['activity_type']] ?? '📝' ?>
+                                    <?= $icons[$act['activity_type']] ?? '' ?>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; align-items: baseline;">
                                     <strong style="font-size: 0.95rem; color: var(--text-heading);"><?= e($act['summary']) ?></strong>

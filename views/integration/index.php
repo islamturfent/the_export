@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>⚡ Producer ERP, Webhook & API Infrastructure</span>
+                    <span>Producer ERP, Webhook & API Infrastructure</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">API & Website Integrations</h1>
                 <p style="color: #cbd5e1; max-width: 720px; font-size: 1rem;">
@@ -12,7 +12,7 @@
             </div>
             <div style="display: flex; gap: 0.75rem;">
                 <a href="<?= url('/integrations/inquiries') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-                    📥 Website Inquiries (<?= count($inquiries) ?>)
+                    Website Inquiries (<?= count($inquiries) ?>)
                 </a>
             </div>
         </div>
@@ -25,7 +25,7 @@
         <?php $newKey = Core\Session::get('new_api_key'); ?>
         <div class="card" style="border: 2px solid #22c55e; background: #f0fdf4; margin-bottom: 2rem;">
             <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                <div style="font-size: 1.5rem;">🔐</div>
+                <div style="font-size: 1.5rem;"></div>
                 <div style="flex: 1;">
                     <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: #166534;">New API Credentials Generated</h3>
                     <p style="margin: 0.5rem 0; color: #166534; font-size: 0.9rem;">
@@ -48,7 +48,7 @@
             <!-- API Keys Management -->
             <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 2rem;">
                 <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-                    <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">🔑 Active API Keys</h3>
+                    <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">Active API Keys</h3>
                     <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('new-key-modal').style.display='block'">
                         + Generate New API Key
                     </button>
@@ -112,7 +112,7 @@
             <!-- Webhooks Management -->
             <div class="card" style="padding: 0; overflow: hidden;">
                 <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-                    <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">📡 Outgoing Webhooks</h3>
+                    <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">Outgoing Webhooks</h3>
                     <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('new-webhook-modal').style.display='block'">
                         + Add Webhook Endpoint
                     </button>
@@ -135,7 +135,7 @@
                                             Events: <?= e(implode(', ', $wh['events_array'])) ?>
                                         </span>
                                         <span style="font-size: 0.75rem; color: var(--text-muted);">
-                                            Deliveries: <?= (int)$wh['total_deliveries'] ?> total (<?= (int)$wh['failed_deliveries'] ?> failed)
+                                            Deliveries: <?= (int)$wh['total_deliveries'] ?>total (<?= (int)$wh['failed_deliveries'] ?>failed)
                                         </span>
                                     </div>
                                 </div>
@@ -155,7 +155,7 @@
         <!-- Right Column: Embeddable Website Widget Code -->
         <div>
             <div class="card" style="margin-bottom: 2rem;">
-                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">🌐 Embed Talep Form on Your Website</h3>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">Embed Talep Form on Your Website</h3>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
                     Copy and paste this HTML snippet into your external website or product pages to capture B2B inquiries directly into The Export:
                 </p>
@@ -175,7 +175,7 @@
 
             <!-- API Quick Reference -->
             <div class="card">
-                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">📚 REST API Endpoints</h3>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">REST API Endpoints</h3>
                 <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
                     <div>
                         <span class="badge" style="background: #22c55e; color: #fff;">POST</span>
@@ -200,7 +200,7 @@
     <!-- Integration Activity & Sync Logs -->
     <div class="card" style="padding: 0; overflow: hidden;">
         <div style="padding: 1.25rem 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">📜 Sync Activity & Error Logs (Last <?= count($logs) ?> requests)</h3>
+            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">Sync Activity & Error Logs (Last <?= count($logs) ?>requests)</h3>
         </div>
 
         <?php if (empty($logs)): ?>
@@ -231,15 +231,15 @@
                                 </td>
                                 <td style="padding: 0.85rem 1rem;">
                                     <?php $isOk = ($l['status_code'] >= 200 && $l['status_code'] < 300); ?>
-                                    <span class="badge" style="<?= $isOk ? 'background: #dcfce7; color: #166534;' : 'background: #fee2e2; color: #991b1b;' ?> font-weight: 700;">
+                                    <span class="badge" style="<?= $isOk ? 'background: #dcfce7; color: #166534;' : 'background: #fee2e2; color: #991b1b;' ?>font-weight: 700;">
                                         <?= (int)$l['status_code'] ?>
                                     </span>
                                 </td>
                                 <td style="padding: 0.85rem 1rem; color: var(--text-muted); font-size: 0.8rem;">
-                                    <?= (int)$l['duration_ms'] ?> ms
+                                    <?= (int)$l['duration_ms'] ?>ms
                                 </td>
                                 <td style="padding: 0.85rem 1.25rem; font-size: 0.82rem;">
-                                    <?= !empty($l['error_message']) ? '<span style="color:#ef4444; font-weight:600;">' . e($l['error_message']) . '</span>' : '<span style="color:#10b981;">✓ Synced Successfully</span>' ?>
+                                    <?= !empty($l['error_message']) ? '<span style="color:#ef4444; font-weight:600;">' . e($l['error_message']) . '</span>' : '<span style="color:#10b981;">Synced Successfully</span>' ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -263,10 +263,10 @@
             <div class="form-group">
                 <label class="form-label">Permissions Scope</label>
                 <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
-                    <label><input type="checkbox" name="permissions[]" value="products:read" checked> Read Product Catalog</label>
-                    <label><input type="checkbox" name="permissions[]" value="products:write" checked> Write & Sync Products (SKU Update)</label>
-                    <label><input type="checkbox" name="permissions[]" value="rfq:read" checked> Read RFQ Inquiries</label>
-                    <label><input type="checkbox" name="permissions[]" value="webhooks:manage"> Manage Webhooks</label>
+                    <label><input type="checkbox" name="permissions[]" value="products:read" checked>Read Product Catalog</label>
+                    <label><input type="checkbox" name="permissions[]" value="products:write" checked>Write & Sync Products (SKU Update)</label>
+                    <label><input type="checkbox" name="permissions[]" value="rfq:read" checked>Read RFQ Inquiries</label>
+                    <label><input type="checkbox" name="permissions[]" value="webhooks:manage">Manage Webhooks</label>
                 </div>
             </div>
             <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.5rem;">
@@ -294,10 +294,10 @@
             <div class="form-group">
                 <label class="form-label">Events to Listen</label>
                 <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
-                    <label><input type="checkbox" name="events[]" value="*" checked> All Events (*)</label>
-                    <label><input type="checkbox" name="events[]" value="products.synced"> Product Catalog Synced</label>
-                    <label><input type="checkbox" name="events[]" value="inquiry.received"> External Website Talep Inquiry Received</label>
-                    <label><input type="checkbox" name="events[]" value="rfq.created"> New Matching RFQ Posted</label>
+                    <label><input type="checkbox" name="events[]" value="*" checked>All Events (*)</label>
+                    <label><input type="checkbox" name="events[]" value="products.synced">Product Catalog Synced</label>
+                    <label><input type="checkbox" name="events[]" value="inquiry.received">External Website Talep Inquiry Received</label>
+                    <label><input type="checkbox" name="events[]" value="rfq.created">New Matching RFQ Posted</label>
                 </div>
             </div>
             <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.5rem;">

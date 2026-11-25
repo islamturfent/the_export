@@ -3,7 +3,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div>
                 <div class="hero-pill" style="margin-bottom: 0.75rem;">
-                    <span>💰 Commercial Agency Commission Ledger</span>
+                    <span>Commercial Agency Commission Ledger</span>
                 </div>
                 <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Commission Earnings & Payout Ledger</h1>
                 <p style="color: #cbd5e1; max-width: 700px; font-size: 1rem;">
@@ -15,7 +15,7 @@
                     + Log Commission Claim
                 </button>
                 <a href="<?= url('/network/agreements') ?>" class="btn btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-                    📜 Agreements
+                    Agreements
                 </a>
             </div>
         </div>
@@ -121,7 +121,7 @@
                                             'disputed' => 'background: #fee2e2; color: #991b1b;'
                                         ];
                                     ?>
-                                    <span class="badge" style="<?= $statusColors[$p['status']] ?? '' ?> font-size: 0.8rem; text-transform: uppercase;">
+                                    <span class="badge" style="<?= $statusColors[$p['status']] ?? '' ?>font-size: 0.8rem; text-transform: uppercase;">
                                         <?= e($p['status']) ?>
                                     </span>
                                     <?php if ($p['status'] === 'paid' && !empty($p['payment_date'])): ?>
