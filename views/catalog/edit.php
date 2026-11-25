@@ -44,7 +44,7 @@
                 <?php foreach ($images as $img): ?>
                     <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; border: 2px solid <?= !empty($img['is_primary']) ? 'var(--brand-primary)' : 'var(--border-color)' ?>; background: var(--bg-surface-muted); display: flex; flex-direction: column;">
                         <div style="aspect-ratio: 4/3; width: 100%; overflow: hidden; position: relative;">
-                            <img src="<?= e($img['image_url']) ?>" alt="Product image" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="<?= e(media_url($img['image_url'])) ?>" alt="Product image" style="width: 100%; height: 100%; object-fit: cover;">
                             <?php if (!empty($img['is_primary'])): ?>
                                 <span style="position: absolute; top: 8px; left: 8px; background: var(--brand-primary); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
                                     <?= __('primary_photo', 'Primary') ?>

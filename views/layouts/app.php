@@ -181,7 +181,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <div class="nav-dropdown">
                     <button type="button" class="btn btn-outline btn-sm nav-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px !important;">
                         <?php if (!empty($authUser['avatar_url'])): ?>
-                            <img src="<?= e($authUser['avatar_url']) ?>" alt="Avatar" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">
+                            <img src="<?= e(media_url($authUser['avatar_url'])) ?>" alt="Avatar" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">
                         <?php else: ?>
                             <span style="width: 20px; height: 20px; border-radius: 50%; background: #f68b1f; color: #fff; font-size: 0.65rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">
                                 <?= strtoupper(substr($authUser['first_name'] ?? 'U', 0, 1)) ?>
@@ -192,7 +192,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                     <div class="nav-dropdown-menu dropdown-right">
                         <div class="nav-dropdown-header" style="display: flex; align-items: center; gap: 8px;">
                             <?php if (!empty($authUser['avatar_url'])): ?>
-                                <img src="<?= e($authUser['avatar_url']) ?>" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                                <img src="<?= e(media_url($authUser['avatar_url'])) ?>" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
                             <?php else: ?>
                                 <span style="width: 32px; height: 32px; border-radius: 50%; background: #f68b1f; color: #fff; font-size: 0.85rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">
                                     <?= strtoupper(substr($authUser['first_name'] ?? 'U', 0, 1)) ?>

@@ -70,7 +70,10 @@ $authCompany = Auth::company();
                     <a href="<?= url('/dashboard') ?>" class="btn btn-primary btn-sm">
                         <?= __('dashboard') ?><?php if (!empty($authCompany['name'])): ?> (<?= e($authCompany['name']) ?>)<?php endif; ?>
                     </a>
-                    <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile">
+                    <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile" style="display: inline-flex; align-items: center; gap: 6px;">
+                        <?php if (!empty($authUser['avatar_url'])): ?>
+                            <img src="<?= e(media_url($authUser['avatar_url'])) ?>" alt="Avatar" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover;">
+                        <?php endif; ?>
                         <?= e($authUser['first_name'] ?? 'Account') ?>
                     </a>
                     <a href="<?= url('/logout') ?>" class="btn btn-outline btn-sm"><?= __('logout') ?></a>

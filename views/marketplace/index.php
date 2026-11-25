@@ -131,7 +131,7 @@
                                 <?php if (!empty($p['image_url'])): ?>
                                     <div style="aspect-ratio: 16/10; width: calc(100% + 3rem); margin: 0 -1.5rem 1rem -1.5rem; overflow: hidden; background: #0c1829;">
                                         <a href="<?= url('/product/' . e($p['slug'])) ?>">
-                                            <img src="<?= e($p['image_url']) ?>" alt="<?= e($p['title']) ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                                            <img src="<?= e(media_url($p['image_url'])) ?>" alt="<?= e($p['title']) ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
                                         </a>
                                     </div>
                                 <?php endif; ?>

@@ -35,7 +35,7 @@
                     <div class="product-gallery" style="margin-bottom: 1.5rem;">
                         <!-- Main Display Image -->
                         <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; background: #0c1829; aspect-ratio: 16/9; max-height: 420px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);">
-                            <img id="mainGalleryImage" src="<?= e($galleryImages[0]['image_url']) ?>" alt="<?= e($product['title']) ?>" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            <img id="mainGalleryImage" src="<?= e(media_url($galleryImages[0]['image_url'])) ?>" alt="<?= e($product['title']) ?>" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                             <span id="galleryCounter" style="position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 4px;">
                                 1 / <?= count($galleryImages) ?>
                             </span>
@@ -45,8 +45,8 @@
                         <?php if (count($galleryImages) >1): ?>
                             <div style="display: flex; gap: 0.6rem; margin-top: 0.75rem; overflow-x: auto; padding-bottom: 4px;">
                                 <?php foreach ($galleryImages as $idx => $gImg): ?>
-                                    <button type="button" onclick="selectGalleryImage('<?= e($gImg['image_url']) ?>', <?= $idx + 1 ?>, <?= count($galleryImages) ?>, this)" class="gallery-thumb-btn <?= $idx === 0 ? 'active' : '' ?>" style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 6px; overflow: hidden; border: 2px solid <?= $idx === 0 ? 'var(--brand-primary)' : 'var(--border-color)' ?>; background: var(--bg-surface-muted); padding: 0; cursor: pointer; transition: border-color 0.2s;">
-                                        <img src="<?= e($gImg['image_url']) ?>" alt="Thumbnail <?= $idx + 1 ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <button type="button" onclick="selectGalleryImage('<?= e(media_url($gImg['image_url'])) ?>', <?= $idx + 1 ?>, <?= count($galleryImages) ?>, this)" class="gallery-thumb-btn <?= $idx === 0 ? 'active' : '' ?>" style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 6px; overflow: hidden; border: 2px solid <?= $idx === 0 ? 'var(--brand-primary)' : 'var(--border-color)' ?>; background: var(--bg-surface-muted); padding: 0; cursor: pointer; transition: border-color 0.2s;">
+                                        <img src="<?= e(media_url($gImg['image_url'])) ?>" alt="Thumbnail <?= $idx + 1 ?>" style="width: 100%; height: 100%; object-fit: cover;">
                                     </button>
                                 <?php endforeach; ?>
                             </div>

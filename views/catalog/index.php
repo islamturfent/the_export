@@ -114,7 +114,7 @@
                                         <?php $thumb = !empty($p['primary_image']) ? $p['primary_image'] : (!empty($p['image_url']) ? $p['image_url'] : null); ?>
                                         <?php if ($thumb): ?>
                                             <a href="<?= url('/catalog/edit/' . (int)$p['id']) ?>" title="Click to manage photos">
-                                                <img src="<?= e($thumb) ?>" alt="<?= e($p['title']) ?>" style="width: 42px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); display: block; margin: 0 auto;">
+                                                <img src="<?= e(media_url($thumb)) ?>" alt="<?= e($p['title']) ?>" style="width: 42px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); display: block; margin: 0 auto;">
                                             </a>
                                         <?php else: ?>
                                             <div style="width: 42px; height: 42px; background: var(--bg-surface-muted); border-radius: 6px; border: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--text-muted); margin: 0 auto;">

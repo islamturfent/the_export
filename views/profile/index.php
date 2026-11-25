@@ -47,7 +47,7 @@
                     <div style="display: flex; align-items: center; gap: 1.25rem; padding: 1rem; background: var(--bg-surface-muted); border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
                         <div style="position: relative; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: #0c2340; border: 2px solid var(--brand-primary); flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
                             <?php if (!empty($user['avatar_url'])): ?>
-                                <img id="avatarPreview" src="<?= e($user['avatar_url']) ?>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                                <img id="avatarPreview" src="<?= e(media_url($user['avatar_url'])) ?>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
                             <?php else: ?>
                                 <span id="avatarInitial" style="font-size: 1.75rem; font-weight: 800; color: #f68b1f;">
                                     <?= strtoupper(substr($user['first_name'] ?? 'U', 0, 1)) ?>

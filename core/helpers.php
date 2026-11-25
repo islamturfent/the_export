@@ -40,6 +40,19 @@ if (!function_exists('asset')) {
     }
 }
 
+if (!function_exists('media_url')) {
+    function media_url(?string $path): string
+    {
+        if (empty($path)) {
+            return '';
+        }
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, 'data:')) {
+            return $path;
+        }
+        return url(ltrim($path, '/'));
+    }
+}
+
 if (!function_exists('csrf_token')) {
     function csrf_token(): string
     {
