@@ -144,9 +144,9 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                     <?php endforeach; ?>
                 </div>
 
-                <!-- Theme Toggle Button (No Icons) -->
-                <button type="button" id="theme-toggle" class="btn btn-outline btn-sm nav-btn" title="Toggle Theme">
-                    <span id="theme-toggle-text"><?= __('theme') ?></span>
+                <!-- Theme Toggle Button (Icon Only) -->
+                <button type="button" id="theme-toggle" class="btn btn-outline btn-sm nav-btn theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme" style="width: 32px; height: 32px; min-width: 32px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </button>
 
                 <!-- Messages Link (No Icons) -->
