@@ -168,6 +168,10 @@
     </div>
 </div>
 
+<form id="deleteAvatarForm" action="<?= url('/profile/delete-avatar') ?>" method="POST" style="display: none;">
+    <?= csrf_field() ?>
+</form>
+
 <script>
 function previewAvatar(input) {
     if (input.files && input.files[0]) {
@@ -187,15 +191,3 @@ function previewAvatar(input) {
     }
 }
 </script>
-                                <span class="badge badge-buyer"><?= strtoupper(e($c['role'])) ?></span>
-                            </div>
-                            <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                                <?= ucfirst(e($c['company_type'])) ?> &bull; <?= e($c['country_code'] ?? 'TR') ?>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
