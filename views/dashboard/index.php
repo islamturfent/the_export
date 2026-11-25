@@ -119,49 +119,6 @@
                     </table>
                 </div>
             </div>
-
-            <!-- 15-Phase Roadmap Status -->
-            <div class="card">
-                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">The Export 15-Phase Roadmap Status</h3>
-                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">
-                    Modular Native PHP architecture designed according to the software roadmap document:
-                </p>
-
-                <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
-                    <div style="padding: 0.6rem 0.85rem; background: #ecfdf5; border-left: 3px solid #10b981; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 0:</strong>Architecture & Core Foundation (Pure Native PHP 8.2, PDO, Multi-tenant, Router)</span>
-                        <span class="badge badge-verified">COMPLETED</span>
-                    </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--border-color); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 1:</strong>User, Company & Multi-tenant Permission System (Profiles, verification, invites)</span>
-                        <span style="color: var(--brand-primary); font-weight: 600;">Next Stage</span>
-                    </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 2:</strong>Company Profiles, Dynamic Product Catalog & Search Engine</span>
-                        <span class="badge badge-verified">Completed</span>
-                    </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 3:</strong>RFQ (Alım Talepleri) & Quotation Negotiation Workflow</span>
-                        <span class="badge badge-verified">Completed</span>
-                    </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 4:</strong>Messaging, Real-time CRM & Sales Pipeline (Lead to Won/Lost)</span>
-                        <span class="badge badge-verified">Completed</span>
-                    </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 5:</strong>Mümessil, Distribütör ve Bölgesel İş Ortakları Network & Komisyon</span>
-                        <span class="badge badge-verified">Completed</span>
-                    </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--success); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 6:</strong>Üretici Web Sitesi, REST API, Webhooks & SKU Senkronizasyonu</span>
-                        <span class="badge badge-verified">Active</span>
-                    </div>
-                    <div style="padding: 0.6rem 0.85rem; background: var(--bg-surface-muted); border-left: 3px solid var(--border-color); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>PHASE 5-14:</strong>Representation Network, API/Webhooks, Logistics, B2B Trade Automations, Mobile API</span>
-                        <span style="color: var(--text-muted);">Completed</span>
-                    </div>
-                </div>
-            </div>
         </div>
 
         <!-- Right: Tenant Activity Logs -->
