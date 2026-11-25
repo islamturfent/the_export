@@ -65,7 +65,7 @@ return [
     'nav_wallet_escrow' => 'Cüzdan & Emanet Kasa',
     'nav_factoring' => 'Faktoring & Kredi',
     'nav_disputes' => 'Uyuşmazlık Çözümü',
-    'nav_crm' => 'CRM & Satış',
+    'nav_crm' => 'CRM',
     'nav_pipeline' => 'Satış Hunisi',
     'nav_customers' => 'Özel Müşteri Havuzu',
     'nav_tasks' => 'Görevler & Hatırlatmalar',

@@ -26,9 +26,9 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
 
     <!-- Header / Navbar -->
     <header class="navbar">
-        <div class="container">
+        <div class="container navbar-container">
             <a href="<?= url('/dashboard') ?>" class="brand-logo">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #f68b1f;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #f68b1f;">
                     <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                     <polyline points="2 17 12 22 22 17"></polyline>
                     <polyline points="2 12 12 17 22 12"></polyline>
@@ -40,7 +40,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
             <!-- Subnav / Primary Actions -->
             <ul class="nav-links">
                 <li><a href="<?= url('/dashboard') ?>" class="nav-link"><?= __('nav_dashboard') ?></a></li>
-                <li><a href="<?= url('/marketplace') ?>" class="nav-link"><?= __('nav_marketplace') ?></a></li>
 
                 <!-- Sourcing & RFQs Dropdown -->
                 <li class="nav-dropdown">
@@ -49,6 +48,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-dropdown-menu">
+                        <a href="<?= url('/marketplace') ?>" class="nav-dropdown-item"><?= __('nav_marketplace') ?></a>
                         <a href="<?= url('/rfqs') ?>" class="nav-dropdown-item"><?= __('nav_rfq_pool') ?></a>
                         <a href="<?= url('/rfqs/create') ?>" class="nav-dropdown-item"><?= __('nav_post_rfq') ?></a>
                         <div class="nav-dropdown-divider"></div>
@@ -108,7 +108,7 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                     </div>
                 </li>
 
-                <!-- CRM & Sales Pipeline Dropdown -->
+                <!-- CRM Dropdown -->
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_crm') ?></span>
@@ -125,30 +125,20 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                     </div>
                 </li>
 
-                <!-- Messages -->
-                <li>
-                    <a href="<?= url('/messages') ?>" class="nav-link"><?= __('nav_messages') ?></a>
-                </li>
-
                 <!-- Automations -->
                 <li>
                     <a href="<?= url('/automation') ?>" class="nav-link" style="color: #f68b1f; font-weight: 600;">
                         <span><?= __('nav_automations') ?></span>
                     </a>
                 </li>
-
-                <!-- Analytics -->
-                <li>
-                    <a href="<?= url('/analytics') ?>" class="nav-link"><?= __('nav_analytics') ?></a>
-                </li>
             </ul>
 
             <div class="nav-actions">
                 <!-- Multi-Tenant Company Switcher -->
                 <?php if (count($userCompanies) > 1): ?>
-                    <form action="<?= url('/dashboard/switch-company') ?>" method="POST" style="display:inline-flex; align-items:center; gap: 6px;">
+                    <form action="<?= url('/dashboard/switch-company') ?>" method="POST" class="company-switch-form">
                         <?= csrf_field() ?>
-                        <select name="company_id" id="company-switch-select" class="tenant-select" style="background:#1e293b; color:#fff; border-color:#334155; font-weight:600; padding: 5px 8px; border-radius: 6px; font-size: 0.8rem;" onchange="this.form.submit()">
+                        <select name="company_id" id="company-switch-select" class="tenant-select" title="<?= e($authCompany['name'] ?? '') ?>" onchange="this.form.submit()">
                             <?php foreach ($userCompanies as $uc): ?>
                                 <option value="<?= (int)$uc['id'] ?>" <?= (int)$uc['id'] === (int)($authCompany['id'] ?? 0) ? 'selected' : '' ?>>
                                     <?= e($uc['name']) ?> (<?= ucfirst(e($uc['role'])) ?>)
@@ -157,14 +147,14 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                         </select>
                     </form>
                 <?php elseif ($authCompany): ?>
-                    <span style="font-size: 0.82rem; color: #cbd5e1; display:flex; align-items:center;">
-                        <strong><?= e($authCompany['name']) ?></strong>
+                    <span class="tenant-badge" title="<?= e($authCompany['name']) ?>">
+                        <?= e($authCompany['name']) ?>
                     </span>
                 <?php endif; ?>
 
                 <!-- Currency Switcher Dropdown -->
                 <div style="display: inline-flex; align-items: center;">
-                    <select onchange="window.location.href=this.value" aria-label="Select Operating Currency" style="background:#1e293b; color:#fff; border: 1px solid #334155; font-weight:600; padding: 5px 8px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;">
+                    <select onchange="window.location.href=this.value" class="currency-select" aria-label="Select Operating Currency">
                         <?php foreach (['USD' => 'USD ($)', 'EUR' => 'EUR (€)', 'GBP' => 'GBP (£)', 'TRY' => 'TRY (₺)'] as $cCode => $cLabel): ?>
                             <option value="<?= url('/currency/' . $cCode . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" <?= $currentCurrency === $cCode ? 'selected' : '' ?> style="background: #0c2340; color: #fff;">
                                 <?= $cLabel ?>
@@ -174,27 +164,32 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 </div>
 
                 <!-- 2-Language Switcher (TR & EN Only) -->
-                <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 6px; font-size: 0.72rem;">
+                <div class="lang-switch-group">
                     <?php foreach (['en', 'tr'] as $lang): ?>
-                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" style="padding: 3px 6px; border-radius: 3px; text-decoration: none; font-weight: 700; <?= $currentLocale === $lang ? 'background: #0c2340; color: #f68b1f; border: 1px solid #f68b1f;' : 'color: #94a3b8;' ?>">
+                        <a href="<?= url('/lang/' . $lang . '?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/dashboard')) ?>" class="lang-pill <?= $currentLocale === $lang ? 'active' : '' ?>">
                             <?= strtoupper($lang) ?>
                         </a>
                     <?php endforeach; ?>
                 </div>
 
                 <!-- Theme Toggle Button (No Icons) -->
-                <button type="button" id="theme-toggle" class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 0.78rem; font-weight: 600;" title="Toggle Theme">
+                <button type="button" id="theme-toggle" class="btn btn-outline btn-sm nav-btn" title="Toggle Theme">
                     <span id="theme-toggle-text"><?= __('theme') ?></span>
                 </button>
 
+                <!-- Messages Link (No Icons) -->
+                <a href="<?= url('/messages') ?>" class="btn btn-outline btn-sm nav-btn" title="<?= __('nav_messages') ?>">
+                    <?= __('nav_messages') ?>
+                </a>
+
                 <!-- Notifications Link (No Icons) -->
-                <a href="<?= url('/notifications') ?>" class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 0.78rem; font-weight: 600;">
+                <a href="<?= url('/notifications') ?>" class="btn btn-outline btn-sm nav-btn" title="<?= __('nav_notifications') ?>">
                     <?= __('nav_notifications') ?>
                 </a>
 
                 <!-- User Account Dropdown Menu (No Icons) -->
                 <div class="nav-dropdown">
-                    <button type="button" class="btn btn-outline btn-sm" style="padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600;">
+                    <button type="button" class="btn btn-outline btn-sm nav-btn" style="display: inline-flex; align-items: center; gap: 4px;">
                         <span><?= e($authUser['first_name'] ?? 'Account') ?></span>
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>

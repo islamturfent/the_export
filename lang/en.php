@@ -65,7 +65,7 @@ return [
     'nav_wallet_escrow' => 'Wallet & Escrow Vault',
     'nav_factoring' => 'Factoring & Loans',
     'nav_disputes' => 'Dispute Resolution',
-    'nav_crm' => 'CRM & Sales',
+    'nav_crm' => 'CRM',
     'nav_pipeline' => 'Sales Pipeline',
     'nav_customers' => 'Customer Pool',
     'nav_tasks' => 'Tasks & Follow-ups',

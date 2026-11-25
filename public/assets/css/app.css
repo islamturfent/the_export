@@ -88,6 +88,11 @@
     padding: 0;
 }
 
+html {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-page);
@@ -97,6 +102,8 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
+    max-width: 100vw;
 }
 
 a {
@@ -125,31 +132,38 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 100;
+    width: 100%;
 }
 
 .navbar .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
+    height: 62px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 1.25rem;
+    gap: 0.6rem;
 }
 
 .brand-logo {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 1.35rem;
+    gap: 0.6rem;
+    font-size: 1.18rem;
     font-weight: 800;
     color: #ffffff;
     letter-spacing: -0.02em;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .brand-badge {
     background: linear-gradient(135deg, #2563eb, #0ea5e9);
     color: #fff;
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: var(--radius-full);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -158,24 +172,29 @@ a:hover {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0.35rem;
     list-style: none;
+    flex-shrink: 1;
+    min-width: 0;
 }
 
 .nav-link {
     color: #cbd5e1;
-    font-size: 0.92rem;
+    font-size: 0.84rem;
     font-weight: 500;
-    transition: color 0.2s;
+    transition: color 0.15s, background-color 0.15s;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 6px 4px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
     cursor: pointer;
 }
 
 .nav-link:hover, .nav-link.active {
     color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
 }
 
 /* Nav Dropdowns (Pure CSS + FourSource Polish) */
@@ -189,20 +208,23 @@ a:hover {
     background: transparent;
     border: none;
     color: #cbd5e1;
-    font-size: 0.92rem;
+    font-size: 0.84rem;
     font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 6px 4px;
+    padding: 5px 8px;
+    border-radius: 6px;
     font-family: inherit;
-    transition: color 0.2s;
+    transition: color 0.15s, background-color 0.15s;
+    white-space: nowrap;
 }
 
 .nav-dropdown-toggle:hover,
 .nav-dropdown:hover .nav-dropdown-toggle {
     color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .nav-dropdown-menu {
@@ -309,7 +331,81 @@ a:hover {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.4rem;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.company-switch-form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+.tenant-badge {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    font-weight: 600;
+    max-width: 150px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.currency-select {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 0.76rem;
+    cursor: pointer;
+    max-width: 80px;
+}
+
+.lang-switch-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 3px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lang-pill {
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #94a3b8;
+    line-height: 1.2;
+}
+
+.lang-pill.active {
+    background: #0c2340;
+    color: #f68b1f;
+    border: 1px solid #f68b1f;
+}
+
+.nav-btn {
+    padding: 4px 8px !important;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #cbd5e1 !important;
+    border-radius: var(--radius-sm) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.nav-btn:hover {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
 }
 
 /* Buttons */
@@ -711,12 +807,18 @@ a:hover {
 }
 
 .tenant-select {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.85rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-surface);
-    color: var(--text-primary);
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: #1e293b;
+    color: #ffffff;
+    max-width: 170px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
 }
 
 /* Tables */
@@ -860,13 +962,37 @@ a:hover {
     display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1240px) {
+    .navbar .container {
+        padding: 0 0.75rem;
+        gap: 0.4rem;
+    }
+    .nav-links {
+        gap: 0.2rem;
+    }
+    .nav-link, .nav-dropdown-toggle {
+        padding: 4px 6px;
+        font-size: 0.8rem;
+    }
+    .tenant-select {
+        max-width: 130px;
+    }
+    .nav-btn {
+        padding: 3px 6px !important;
+        font-size: 0.72rem !important;
+    }
+}
+
+@media (max-width: 1080px) {
     .nav-links {
         display: none !important;
     }
     .mobile-menu-btn {
-        display: inline-flex;
+        display: inline-flex !important;
     }
+}
+
+@media (max-width: 768px) {
     .hero-title {
         font-size: 1.85rem;
     }
