@@ -27,7 +27,7 @@
                     <select id="rfq-category" name="category_id" class="form-select" required>
                         <option value="">Select Category Taxonomy</option>
                         <?php foreach ($categories as $cat): ?>
-                            <optgroup label="<?= e($cat['icon'] ?? '') ?> <?= e($cat['name']) ?>">
+                            <optgroup label="<?= e($cat['name']) ?>">
                                 <option value="<?= (int)$cat['id'] ?>"><?= e($cat['name']) ?> (General)</option>
                                 <?php foreach ($cat['subcategories'] as $sub): ?>
                                     <option value="<?= (int)$sub['id'] ?>">&bull; <?= e($sub['name']) ?></option>

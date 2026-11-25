@@ -100,7 +100,7 @@
                     <label class="form-label" for="edit-cat">Category *</label>
                     <select id="edit-cat" name="category_id" class="form-select" required>
                         <?php foreach ($categories as $cat): ?>
-                            <optgroup label="<?= e($cat['icon'] ?? '') ?> <?= e($cat['name']) ?>">
+                            <optgroup label="<?= e($cat['name']) ?>">
                                 <option value="<?= (int)$cat['id'] ?>" <?= ((int)$product['category_id'] === (int)$cat['id']) ? 'selected' : '' ?>>
                                     <?= e($cat['name']) ?> (General)
                                 </option>

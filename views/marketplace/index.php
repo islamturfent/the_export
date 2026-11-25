@@ -40,7 +40,7 @@
                         <select id="filter-category" name="category_id" class="form-select" onchange="this.form.submit()">
                             <option value="">All Categories</option>
                             <?php foreach ($categories as $mainCat): ?>
-                                <optgroup label="<?= e($mainCat['icon'] ?? '') ?> <?= e($mainCat['name']) ?>">
+                                <optgroup label="<?= e($mainCat['name']) ?>">
                                     <option value="<?= (int)$mainCat['id'] ?>" <?= ((int)($filters['category_id'] ?? 0) === (int)$mainCat['id']) ? 'selected' : '' ?>>
                                         All <?= e($mainCat['name']) ?>
                                     </option>

@@ -27,7 +27,7 @@
                     <select id="prod-category" name="category_id" class="form-select" required onchange="toggleIndustryFields(this)">
                         <option value="">Select Category Taxonomy</option>
                         <?php foreach ($categories as $cat): ?>
-                            <optgroup label="<?= e($cat['icon'] ?? '') ?> <?= e($cat['name']) ?>">
+                            <optgroup label="<?= e($cat['name']) ?>">
                                 <option value="<?= (int)$cat['id'] ?>" data-sector="<?= e($cat['sector']) ?>"><?= e($cat['name']) ?> (General)</option>
                                 <?php foreach ($cat['subcategories'] as $sub): ?>
                                     <option value="<?= (int)$sub['id'] ?>" data-sector="<?= e($sub['sector']) ?>">&bull; <?= e($sub['name']) ?></option>
