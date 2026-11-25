@@ -124,24 +124,6 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
             </ul>
 
             <div class="nav-actions">
-                <!-- Multi-Tenant Company Switcher -->
-                <?php if (count($userCompanies) >1): ?>
-                    <form action="<?= url('/dashboard/switch-company') ?>" method="POST" class="company-switch-form">
-                        <?= csrf_field() ?>
-                        <select name="company_id" id="company-switch-select" class="tenant-select" title="<?= e($authCompany['name'] ?? '') ?>" onchange="this.form.submit()">
-                            <?php foreach ($userCompanies as $uc): ?>
-                                <option value="<?= (int)$uc['id'] ?>" <?= (int)$uc['id'] === (int)($authCompany['id'] ?? 0) ? 'selected' : '' ?>>
-                                    <?= e($uc['name']) ?> (<?= ucfirst(e($uc['role'])) ?>)
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </form>
-                <?php elseif ($authCompany): ?>
-                    <span class="tenant-badge" title="<?= e($authCompany['name']) ?>">
-                        <?= e($authCompany['name']) ?>
-                    </span>
-                <?php endif; ?>
-
                 <!-- Currency Switcher Dropdown -->
                 <div style="display: inline-flex; align-items: center;">
                     <select onchange="window.location.href=this.value" class="currency-select" aria-label="Select Operating Currency">
