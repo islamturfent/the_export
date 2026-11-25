@@ -15,13 +15,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
             localStorage.setItem('theme', next);
-            updateThemeIcon(themeToggleBtn, next);
+            updateThemeText(themeToggleBtn, next);
         });
-        updateThemeIcon(themeToggleBtn, savedTheme);
+        updateThemeText(themeToggleBtn, savedTheme);
     }
 
-    function updateThemeIcon(btn, theme) {
-        btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+    function updateThemeText(btn, theme) {
+        const textSpan = document.getElementById('theme-toggle-text');
+        const label = theme === 'dark' ? 'Light' : 'Dark';
+        if (textSpan) {
+            textSpan.textContent = label;
+        } else {
+            btn.textContent = label;
+        }
         btn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
     }
 

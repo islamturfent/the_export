@@ -914,3 +914,188 @@ a:hover {
         color: #f68b1f;
     }
 }
+
+/* ==========================================================================
+   Comprehensive Dark Mode Engine (Handles all elements & inline styles)
+   ========================================================================== */
+[data-theme="dark"] body {
+    background-color: var(--bg-page) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] main {
+    background-color: var(--bg-page) !important;
+}
+
+/* Override inline white backgrounds on cards, containers and panels */
+[data-theme="dark"] [style*="background: #ffffff"],
+[data-theme="dark"] [style*="background:#ffffff"],
+[data-theme="dark"] [style*="background: white"],
+[data-theme="dark"] [style*="background:white"],
+[data-theme="dark"] [style*="background:#fff"],
+[data-theme="dark"] [style*="background: #fff"],
+[data-theme="dark"] [style*="background-color: #ffffff"],
+[data-theme="dark"] [style*="background-color:#ffffff"],
+[data-theme="dark"] [style*="background-color: white"],
+[data-theme="dark"] [style*="background-color: #fff"],
+[data-theme="dark"] [style*="background-color:#fff"] {
+    background-color: var(--bg-surface) !important;
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Override inline light grey page/section backgrounds */
+[data-theme="dark"] [style*="background: #f4f6f9"],
+[data-theme="dark"] [style*="background:#f4f6f9"],
+[data-theme="dark"] [style*="background-color: #f4f6f9"],
+[data-theme="dark"] [style*="background-color:#f4f6f9"],
+[data-theme="dark"] [style*="background: #f8fafc"],
+[data-theme="dark"] [style*="background:#f8fafc"],
+[data-theme="dark"] [style*="background-color: #f8fafc"],
+[data-theme="dark"] [style*="background-color:#f8fafc"],
+[data-theme="dark"] [style*="background: #f1f5f9"],
+[data-theme="dark"] [style*="background:#f1f5f9"],
+[data-theme="dark"] [style*="background-color: #f1f5f9"],
+[data-theme="dark"] [style*="background-color:#f1f5f9"] {
+    background-color: var(--bg-page) !important;
+    background: var(--bg-page) !important;
+}
+
+/* Override dark text to light in dark mode */
+[data-theme="dark"] [style*="color: #0c2340"],
+[data-theme="dark"] [style*="color:#0c2340"],
+[data-theme="dark"] [style*="color: #1e293b"],
+[data-theme="dark"] [style*="color:#1e293b"],
+[data-theme="dark"] [style*="color: #334155"],
+[data-theme="dark"] [style*="color:#334155"],
+[data-theme="dark"] [style*="color: #111827"],
+[data-theme="dark"] [style*="color:#111827"],
+[data-theme="dark"] [style*="color: #0f172a"],
+[data-theme="dark"] [style*="color:#0f172a"] {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] [style*="color: #475569"],
+[data-theme="dark"] [style*="color:#475569"],
+[data-theme="dark"] [style*="color: #64748b"],
+[data-theme="dark"] [style*="color:#64748b"] {
+    color: var(--text-secondary) !important;
+}
+
+/* Override light borders in dark mode */
+[data-theme="dark"] [style*="border: 1px solid #e1e8ed"],
+[data-theme="dark"] [style*="border: 1px solid #e2e8f0"],
+[data-theme="dark"] [style*="border: 1px solid #d1d5db"],
+[data-theme="dark"] [style*="border: 1px solid #cbd5e1"],
+[data-theme="dark"] [style*="border-color: #e1e8ed"],
+[data-theme="dark"] [style*="border-color: #e2e8f0"],
+[data-theme="dark"] [style*="border-bottom: 1px solid #f1f5f9"],
+[data-theme="dark"] [style*="border-bottom: 1px solid #e2e8f0"],
+[data-theme="dark"] [style*="border-bottom: 2px solid #f0f4f8"] {
+    border-color: var(--border-color) !important;
+}
+
+/* Card & Box elements */
+[data-theme="dark"] .card,
+[data-theme="dark"] .auth-box,
+[data-theme="dark"] .section,
+[data-theme="dark"] .dashboard-header {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Forms & Inputs in Dark Mode */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background-color: var(--bg-surface-muted) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .tenant-select {
+    background-color: var(--bg-surface-muted) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Tables in Dark Mode */
+[data-theme="dark"] .table {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .table th {
+    background-color: var(--bg-surface-muted) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .table td {
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Dropdown Menus in Dark Mode */
+[data-theme="dark"] .nav-dropdown-menu {
+    background-color: #0d1527 !important;
+    border-color: #233463 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+[data-theme="dark"] .nav-dropdown-item {
+    color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .nav-dropdown-item:hover {
+    background-color: #1e2c56 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .nav-dropdown-divider {
+    background-color: #233463 !important;
+}
+
+/* Alerts in Dark Mode */
+[data-theme="dark"] .alert-success {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+[data-theme="dark"] .alert-danger,
+[data-theme="dark"] .alert-error {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    color: #f87171 !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+[data-theme="dark"] .alert-info {
+    background-color: rgba(37, 99, 235, 0.15) !important;
+    color: #60a5fa !important;
+    border-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Outlined dark buttons */
+[data-theme="dark"] .btn-outline-dark {
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .btn-outline-dark:hover {
+    background-color: var(--bg-surface-muted) !important;
+}
+
+/* Modals & Dialogs */
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .dialog-box {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}

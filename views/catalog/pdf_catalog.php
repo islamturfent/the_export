@@ -186,7 +186,7 @@
         </div>
         <div style="display: flex; gap: 1rem; align-items: center;">
             <span style="font-size: 0.85rem; opacity: 0.8;">Use landscape or portrait for PDF export</span>
-            <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+            <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
         </div>
     </div>
 

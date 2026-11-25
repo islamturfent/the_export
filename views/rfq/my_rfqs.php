@@ -64,7 +64,7 @@
                                     <div style="display: flex; gap: 0.35rem;">
                                         <a href="<?= url('/rfq/' . e($r['slug'])) ?>" class="btn btn-sm btn-primary" style="padding: 2px 6px; font-size: 0.75rem;">Manage</a>
                                         <?php if ((int)$r['quote_count'] >= 2): ?>
-                                            <a href="<?= url('/rfq/compare/' . (int)$r['id']) ?>" class="btn btn-sm btn-outline-dark" style="padding: 2px 6px; font-size: 0.75rem;">⚖️ Compare</a>
+                                            <a href="<?= url('/rfq/compare/' . (int)$r['id']) ?>" class="btn btn-sm btn-outline-dark" style="padding: 2px 6px; font-size: 0.75rem;">Compare</a>
                                         <?php endif; ?>
                                     </div>
                                 </td>

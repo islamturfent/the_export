@@ -7,17 +7,17 @@
             </div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                 <a href="<?= url('/catalog/batch-import') ?>" class="btn btn-sm btn-outline-dark">
-                    📥 Batch CSV Import
+                    Batch CSV Import
                 </a>
                 <a href="<?= url('/catalog/collections') ?>" class="btn btn-sm btn-outline-dark">
-                    📁 Country Collections
+                    Country Collections
                 </a>
                 <a href="<?= url('/catalog/pdf-export') ?>" target="_blank" class="btn btn-sm btn-outline-dark">
-                    📄 Export PDF Brochure
+                    Export PDF Brochure
                 </a>
-                <a href="<?= url('/catalog/facilities') ?>" class="btn btn-sm btn-outline-dark">🏭 Facilities</a>
-                <a href="<?= url('/catalog/certificates') ?>" class="btn btn-sm btn-outline-dark">📜 Certifications</a>
-                <a href="<?= url('/catalog/create') ?>" class="btn btn-sm btn-primary">+ Add New Product</a>
+                <a href="<?= url('/catalog/facilities') ?>" class="btn btn-sm btn-outline-dark">Facilities</a>
+                <a href="<?= url('/catalog/certificates') ?>" class="btn btn-sm btn-outline-dark">Certifications</a>
+                <a href="<?= url('/catalog/create') ?>" class="btn btn-sm btn-primary">Add New Product</a>
             </div>
         </div>
     </div>
@@ -42,8 +42,8 @@
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">No products in your catalog yet</h3>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Start publishing your products or upload a bulk CSV to make them visible to international buyers across the marketplace.</p>
             <div style="display: flex; gap: 1rem; justify-content: center;">
-                <a href="<?= url('/catalog/create') ?>" class="btn btn-primary btn-sm">+ Add Your First Product</a>
-                <a href="<?= url('/catalog/batch-import') ?>" class="btn btn-outline-dark btn-sm">📥 Batch Import via CSV</a>
+                <a href="<?= url('/catalog/create') ?>" class="btn btn-primary btn-sm">Add Your First Product</a>
+                <a href="<?= url('/catalog/batch-import') ?>" class="btn btn-outline-dark btn-sm">Batch Import via CSV</a>
             </div>
         </div>
     <?php else: ?>

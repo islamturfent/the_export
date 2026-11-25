@@ -189,7 +189,7 @@
 
     <div class="no-print-toolbar">
         <div><strong>THE EXPORT</strong> • Official Proforma Invoice & Sales Contract</div>
-        <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
     </div>
 
     <div class="invoice-box">

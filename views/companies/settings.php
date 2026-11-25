@@ -6,8 +6,8 @@
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage corporate profile information and commercial operational categories</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
-                <a href="<?= url('/companies/members') ?>" class="btn btn-sm btn-outline-dark">👥 Team Members</a>
-                <a href="<?= url('/companies/verification') ?>" class="btn btn-sm btn-primary">🛡️ Verification Badge</a>
+                <a href="<?= url('/companies/members') ?>" class="btn btn-sm btn-outline-dark">Team Members</a>
+                <a href="<?= url('/companies/verification') ?>" class="btn btn-sm btn-primary">Verification Badge</a>
             </div>
         </div>
     </div>

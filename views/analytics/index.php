@@ -24,7 +24,7 @@
                 </div>
 
                 <a href="<?= url('/analytics/export-csv') ?>?days=<?= $days ?>" class="btn" style="background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); font-weight: 600; padding: 0.6rem 1.25rem; border-radius: 8px; text-decoration: none;">
-                    📥 Export CSV Report
+                    Export CSV Report
                 </a>
             </div>
         </div>
