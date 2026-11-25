@@ -94,6 +94,7 @@
                                 <th style="width: 40px; text-align: center;">
                                     <input type="checkbox" id="selectAllCheckbox" onclick="toggleSelectAll(this)" style="cursor: pointer;">
                                 </th>
+                                <th style="width: 55px; text-align: center;">Photo</th>
                                 <th>Product Title</th>
                                 <th>Category</th>
                                 <th>SKU / HS Code</th>
@@ -109,11 +110,32 @@
                                     <td style="text-align: center;">
                                         <input type="checkbox" name="product_ids[]" value="<?= (int)$p['id'] ?>" class="item-checkbox" onclick="updateSelectedCount()" style="cursor: pointer;">
                                     </td>
-                                    <td>
-                                        <strong><?= e($p['title']) ?></strong>
-                                        <?php if ($p['is_featured']): ?>
-                                            <span class="badge badge-verified" style="font-size: 0.65rem;">★ Featured</span>
+                                    <td style="text-align: center;">
+                                        <?php $thumb = !empty($p['primary_image']) ? $p['primary_image'] : (!empty($p['image_url']) ? $p['image_url'] : null); ?>
+                                        <?php if ($thumb): ?>
+                                            <a href="<?= url('/catalog/edit/' . (int)$p['id']) ?>" title="Click to manage photos">
+                                                <img src="<?= e($thumb) ?>" alt="<?= e($p['title']) ?>" style="width: 42px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); display: block; margin: 0 auto;">
+                                            </a>
+                                        <?php else: ?>
+                                            <div style="width: 42px; height: 42px; background: var(--bg-surface-muted); border-radius: 6px; border: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--text-muted); margin: 0 auto;">
+                                                No Pic
+                                            </div>
                                         <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                            <a href="<?= url('/product/' . e($p['slug'])) ?>" target="_blank" style="font-weight: 700; color: var(--text-primary); text-decoration: none;">
+                                                <?= e($p['title']) ?>
+                                            </a>
+                                            <?php if ($p['is_featured']): ?>
+                                                <span class="badge badge-verified" style="font-size: 0.65rem;">★ Featured</span>
+                                            <?php endif; ?>
+                                            <?php if (!empty($p['images_count']) && (int)$p['images_count'] > 1): ?>
+                                                <span class="badge" style="background: rgba(14, 165, 233, 0.15); color: #0284c7; font-size: 0.65rem; border: 1px solid rgba(14, 165, 233, 0.3);">
+                                                    <?= (int)$p['images_count'] ?> photos
+                                                </span>
+                                            <?php endif; ?>
+                                        </div>
                                     </td>
                                     <td><span class="badge badge-buyer"><?= e($p['category_name']) ?></span></td>
                                     <td>

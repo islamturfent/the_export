@@ -30,6 +30,14 @@ class Product extends Model
 
         $product['price_tiers'] = $this->getPriceTiers((int)$product['id']);
         $product['dynamic_attributes'] = $product['dynamic_attributes'] ? json_decode($product['dynamic_attributes'], true) : [];
+        
+        $images = $this->getImages((int)$product['id']);
+        if (empty($images) && !empty($product['image_url'])) {
+            $images = [
+                ['id' => 0, 'product_id' => (int)$product['id'], 'image_url' => $product['image_url'], 'is_primary' => 1, 'sort_order' => 0]
+            ];
+        }
+        $product['images'] = $images;
         return $product;
     }
 
@@ -148,13 +156,105 @@ class Product extends Model
     public function getForCompany(int $companyId): array
     {
         return Database::fetchAll(
-            "SELECT p.*, cat.name as category_name
+            "SELECT p.*, cat.name as category_name,
+                    (SELECT COUNT(*) FROM product_images WHERE product_id = p.id) as images_count,
+                    COALESCE((SELECT image_url FROM product_images WHERE product_id = p.id AND is_primary = 1 LIMIT 1), p.image_url) as primary_image
              FROM {$this->table} p
              INNER JOIN categories cat ON cat.id = p.category_id
              WHERE p.company_id = ?
              ORDER BY p.id DESC",
             [$companyId]
         );
+    }
+
+    public function getImages(int $productId): array
+    {
+        return Database::fetchAll(
+            "SELECT * FROM product_images WHERE product_id = ? ORDER BY is_primary DESC, sort_order ASC, id ASC",
+            [$productId]
+        );
+    }
+
+    public function addImage(int $productId, string $imageUrl, bool $isPrimary = false, int $sortOrder = 0): int
+    {
+        if ($isPrimary) {
+            Database::execute("UPDATE product_images SET is_primary = 0 WHERE product_id = ?", [$productId]);
+            Database::execute("UPDATE products SET image_url = ? WHERE id = ?", [$imageUrl, $productId]);
+        }
+        
+        Database::execute(
+            "INSERT INTO product_images (product_id, image_url, is_primary, sort_order) VALUES (?, ?, ?, ?)",
+            [$productId, $imageUrl, $isPrimary ? 1 : 0, $sortOrder]
+        );
+        $imageId = (int)Database::lastInsertId();
+
+        // If product has no image_url or this is the only image, sync to products.image_url
+        $product = Database::fetchOne("SELECT image_url FROM products WHERE id = ?", [$productId]);
+        if (empty($product['image_url'])) {
+            Database::execute("UPDATE products SET image_url = ? WHERE id = ?", [$imageUrl, $productId]);
+            Database::execute("UPDATE product_images SET is_primary = 1 WHERE id = ?", [$imageId]);
+        }
+
+        return $imageId;
+    }
+
+    public function deleteImage(int $imageId, int $companyId): bool
+    {
+        $image = Database::fetchOne(
+            "SELECT pi.*, p.company_id FROM product_images pi
+             INNER JOIN products p ON p.id = pi.product_id
+             WHERE pi.id = ? AND p.company_id = ?",
+            [$imageId, $companyId]
+        );
+        if (!$image) {
+            return false;
+        }
+
+        Database::execute("DELETE FROM product_images WHERE id = ?", [$imageId]);
+
+        $url = $image['image_url'];
+        if (str_starts_with($url, '/uploads/') || str_starts_with($url, 'uploads/')) {
+            $relativePath = ltrim($url, '/');
+            $fullPath = dirname(__DIR__, 2) . '/public/' . $relativePath;
+            if (file_exists($fullPath) && is_file($fullPath)) {
+                @unlink($fullPath);
+            }
+        }
+
+        // If it was primary, promote next available image
+        if (!empty($image['is_primary'])) {
+            $next = Database::fetchOne(
+                "SELECT * FROM product_images WHERE product_id = ? ORDER BY sort_order ASC, id ASC LIMIT 1",
+                [(int)$image['product_id']]
+            );
+            if ($next) {
+                Database::execute("UPDATE product_images SET is_primary = 1 WHERE id = ?", [(int)$next['id']]);
+                Database::execute("UPDATE products SET image_url = ? WHERE id = ?", [$next['image_url'], (int)$image['product_id']]);
+            } else {
+                Database::execute("UPDATE products SET image_url = NULL WHERE id = ?", [(int)$image['product_id']]);
+            }
+        }
+
+        return true;
+    }
+
+    public function setPrimaryImage(int $imageId, int $productId, int $companyId): bool
+    {
+        $image = Database::fetchOne(
+            "SELECT pi.* FROM product_images pi
+             INNER JOIN products p ON p.id = pi.product_id
+             WHERE pi.id = ? AND pi.product_id = ? AND p.company_id = ?",
+            [$imageId, $productId, $companyId]
+        );
+        if (!$image) {
+            return false;
+        }
+
+        Database::execute("UPDATE product_images SET is_primary = 0 WHERE product_id = ?", [$productId]);
+        Database::execute("UPDATE product_images SET is_primary = 1 WHERE id = ?", [$imageId]);
+        Database::execute("UPDATE products SET image_url = ? WHERE id = ?", [$image['image_url'], $productId]);
+
+        return true;
     }
 
     public function createSlug(string $title): string

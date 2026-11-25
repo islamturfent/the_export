@@ -117,6 +117,22 @@ return [
     'claim_company' => 'Claim Company Ownership',
     'duplicate_warning' => 'Potential Existing Company Found',
     'secondary_business_types' => 'Additional Operational Types',
+    // Product Photos
+    'product_photos' => 'Product Photos',
+    'multiple_photos_tip' => 'Upload multiple high-resolution photos (JPG, PNG, WEBP, max 10MB each)',
+    'upload_photos' => 'Select Product Images (Multiple allowed)',
+    'add_more_photos' => 'Upload Additional Product Photos',
+    'manage_photos_desc' => 'Manage product photos, organize your gallery, and designate the primary storefront thumbnail.',
+    'select_images' => 'Choose Images to Upload',
+    'or_add_image_url' => 'Or specify external image URL:',
+    'primary_photo' => 'Primary Photo',
+    'main_photo' => 'Storefront Photo',
+    'set_primary' => 'Set Primary',
+    'delete_photo' => 'Delete Photo',
+    'confirm_delete_photo' => 'Are you sure you want to remove this photo?',
+    'no_photos_yet' => 'No photos uploaded for this product yet. Add photos to boost buyer inquiries.',
+    'photo_deleted' => 'Photo removed successfully.',
+    'primary_photo_updated' => 'Primary product photo updated.',
     'footer_text' => 'Native PHP 8.2+ Architecture • Multi-Tenant B2B Platform • Zero Framework Overhead',
     'demo_login_hint' => 'Quick Demo Logins: admin@theexport.com, supplier@anadoluexport.com, buyer@globaltrade.de (Password: Secret123!)'
 ];

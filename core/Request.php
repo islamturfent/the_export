@@ -98,6 +98,11 @@ class Request
         return $default;
     }
 
+    public function file(string $key): mixed
+    {
+        return $_FILES[$key] ?? null;
+    }
+
     public function all(): array
     {
         return array_merge($this->get, $this->post, $this->json);

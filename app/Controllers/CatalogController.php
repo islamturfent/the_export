@@ -117,6 +117,9 @@ class CatalogController extends Controller
             $this->productModel->setPriceTiers($productId, $tiers);
         }
 
+        // Process Uploaded Photos & Image URLs (Multi-Image Support)
+        $this->handleImageUploads($productId, $request);
+
         $this->auditLog->record('catalog.product_created', $companyId, Auth::id(), 'products', $productId, ['title' => $title]);
 
         Session::flash('success', "Product '{$title}' created successfully.");
@@ -135,6 +138,7 @@ class CatalogController extends Controller
 
         $categories = $this->categoryModel->getAllWithHierarchy();
         $tiers = $this->productModel->getPriceTiers($id);
+        $images = $this->productModel->getImages($id);
         $attributes = $product['dynamic_attributes'] ? json_decode($product['dynamic_attributes'], true) : [];
 
         $this->render('catalog/edit', [
@@ -142,6 +146,7 @@ class CatalogController extends Controller
             'product' => $product,
             'categories' => $categories,
             'tiers' => $tiers,
+            'images' => $images,
             'attributes' => is_array($attributes) ? $attributes : [],
         ], 'layouts/app');
     }
@@ -204,10 +209,121 @@ class CatalogController extends Controller
         }
         $this->productModel->setPriceTiers($id, $tiers);
 
+        // Process Additional Photos & Image URLs (Multi-Image Support)
+        $this->handleImageUploads($id, $request);
+
         $this->auditLog->record('catalog.product_updated', $companyId, Auth::id(), 'products', $id);
 
         Session::flash('success', 'Product updated successfully.');
         $this->redirect('/catalog');
+    }
+
+    public function deleteImage(Request $request, int $id): void
+    {
+        $companyId = (int)Auth::companyId();
+        $productId = (int)$request->input('product_id');
+
+        $deleted = $this->productModel->deleteImage($id, $companyId);
+        if ($deleted) {
+            Session::flash('success', 'Photo removed successfully.');
+        } else {
+            Session::flash('error', 'Unable to remove photo or permission denied.');
+        }
+
+        if ($productId > 0) {
+            $this->redirect('/catalog/edit/' . $productId);
+        } else {
+            $this->redirect('/catalog');
+        }
+    }
+
+    public function setPrimaryImage(Request $request, int $id): void
+    {
+        $companyId = (int)Auth::companyId();
+        $productId = (int)$request->input('product_id');
+
+        $updated = $this->productModel->setPrimaryImage($id, $productId, $companyId);
+        if ($updated) {
+            Session::flash('success', 'Primary product photo updated.');
+        } else {
+            Session::flash('error', 'Unable to set primary photo.');
+        }
+
+        if ($productId > 0) {
+            $this->redirect('/catalog/edit/' . $productId);
+        } else {
+            $this->redirect('/catalog');
+        }
+    }
+
+    private function handleImageUploads(int $productId, Request $request): void
+    {
+        // 1. Process Multi-File Uploads from form (<input type="file" name="product_images[]" multiple>)
+        if (isset($_FILES['product_images']) && is_array($_FILES['product_images']['name'])) {
+            $uploadDir = dirname(__DIR__, 2) . '/public/uploads/products/';
+            if (!is_dir($uploadDir)) {
+                @mkdir($uploadDir, 0755, true);
+            }
+
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'];
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
+
+            $names = $_FILES['product_images']['name'];
+            $tmpNames = $_FILES['product_images']['tmp_name'];
+            $errors = $_FILES['product_images']['error'];
+            $sizes = $_FILES['product_images']['size'];
+
+            $existingImages = $this->productModel->getImages($productId);
+            $hasExistingPrimary = false;
+            foreach ($existingImages as $img) {
+                if (!empty($img['is_primary'])) {
+                    $hasExistingPrimary = true;
+                    break;
+                }
+            }
+
+            for ($i = 0; $i < count($names); $i++) {
+                if (empty($names[$i])) {
+                    continue;
+                }
+                if ($errors[$i] === UPLOAD_ERR_OK && is_uploaded_file($tmpNames[$i]) && $sizes[$i] > 0) {
+                    $ext = strtolower(pathinfo($names[$i], PATHINFO_EXTENSION));
+                    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                    $mime = finfo_file($finfo, $tmpNames[$i]);
+                    finfo_close($finfo);
+
+                    if (in_array($ext, $allowedExtensions, true) && in_array($mime, $allowedMimes, true)) {
+                        $safeFilename = 'prod_' . $productId . '_' . bin2hex(random_bytes(6)) . '_' . time() . '.' . $ext;
+                        $targetPath = $uploadDir . $safeFilename;
+
+                        if (move_uploaded_file($tmpNames[$i], $targetPath)) {
+                            $publicUrl = '/uploads/products/' . $safeFilename;
+                            $isPrimary = (!$hasExistingPrimary && $i === 0);
+                            $this->productModel->addImage($productId, $publicUrl, $isPrimary, $i);
+                            if ($isPrimary) {
+                                $hasExistingPrimary = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Process image URLs entered manually (e.g. from external CDN or web link)
+        $urlList = (array)$request->input('image_urls', []);
+        $singleUrl = trim((string)$request->input('image_url', ''));
+        if ($singleUrl !== '') {
+            $urlList[] = $singleUrl;
+        }
+
+        foreach ($urlList as $url) {
+            $cleanUrl = trim((string)$url);
+            if ($cleanUrl !== '' && filter_var($cleanUrl, FILTER_VALIDATE_URL)) {
+                $existing = $this->productModel->getImages($productId);
+                $isPrimary = empty($existing);
+                $this->productModel->addImage($productId, $cleanUrl, $isPrimary);
+            }
+        }
     }
 
     public function delete(Request $request, int $id): void

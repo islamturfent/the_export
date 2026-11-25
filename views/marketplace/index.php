@@ -125,8 +125,17 @@
             <?php else: ?>
                 <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));">
                     <?php foreach ($products as $p): ?>
-                        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding-top: <?= !empty($p['image_url']) ? '0' : '1.25rem' ?>;">
                             <div>
+                                <!-- Product Card Image (if available) -->
+                                <?php if (!empty($p['image_url'])): ?>
+                                    <div style="aspect-ratio: 16/10; width: calc(100% + 3rem); margin: 0 -1.5rem 1rem -1.5rem; overflow: hidden; background: #0c1829;">
+                                        <a href="<?= url('/product/' . e($p['slug'])) ?>">
+                                            <img src="<?= e($p['image_url']) ?>" alt="<?= e($p['title']) ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                                        </a>
+                                    </div>
+                                <?php endif; ?>
+
                                 <!-- Top Metadata Bar -->
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
                                     <span class="badge badge-buyer" style="font-size: 0.7rem;">

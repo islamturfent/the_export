@@ -117,6 +117,22 @@ return [
     'claim_company' => 'Firma Sahiplenme Talebi',
     'duplicate_warning' => 'Benzer Kayıtlı Firma Bulundu',
     'secondary_business_types' => 'Ek Faaliyet Alanları',
+    // Ürün Fotoğrafları
+    'product_photos' => 'Ürün Fotoğrafları',
+    'multiple_photos_tip' => 'Birden çok yüksek çözünürlüklü fotoğraf yükleyin (JPG, PNG, WEBP, maks 10MB)',
+    'upload_photos' => 'Ürün Görselleri Seçin (Birden çok seçilebilir)',
+    'add_more_photos' => 'Ek Ürün Fotoğrafları Yükle',
+    'manage_photos_desc' => 'Ürüne ait fotoğrafları yönetin, galerinizi düzenleyin ve vitrin ana görselini belirleyin.',
+    'select_images' => 'Yüklenecek Görselleri Seçin',
+    'or_add_image_url' => 'Veya harici görsel URL adresi belirtin:',
+    'primary_photo' => 'Ana Görsel',
+    'main_photo' => 'Vitrin Görseli',
+    'set_primary' => 'Ana Görsel Yap',
+    'delete_photo' => 'Fotoğrafı Sil',
+    'confirm_delete_photo' => 'Bu fotoğrafı katalogdan silmek istediğinize emin misiniz?',
+    'no_photos_yet' => 'Bu ürün için henüz yüklenmiş bir fotoğraf bulunmuyor. Alıcı ilgisini artırmak için fotoğraf ekleyin.',
+    'photo_deleted' => 'Fotoğraf başarıyla silindi.',
+    'primary_photo_updated' => 'Ana ürün görseli güncellendi.',
     'footer_text' => 'Saf Native PHP 8.2+ Mimarisi • Çok Kiracılı B2B Platform • Sıfır Framework Yükü',
     'demo_login_hint' => 'Hızlı Demo Girişleri: admin@theexport.com, supplier@anadoluexport.com, buyer@globaltrade.de (Şifre: Secret123!)'
 ];

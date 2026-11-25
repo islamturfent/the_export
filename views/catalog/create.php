@@ -12,7 +12,7 @@
 
 <div class="container" style="padding: 2.5rem 1.5rem; max-width: 900px;">
     <div class="card">
-        <form action="<?= url('/catalog/store') ?>" method="POST">
+        <form action="<?= url('/catalog/store') ?>" method="POST" enctype="multipart/form-data">
             <?= csrf_field() ?>
 
             <!-- Basic Info -->
@@ -184,6 +184,31 @@
                 </div>
             </div>
 
+            <!-- Product Photos (Multi-Image Support) -->
+            <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem; background: var(--bg-surface);">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem;">
+                    <h3 style="font-size: 1.05rem; font-weight: 700;">
+                        <?= __('product_photos', 'Product Photos') ?>
+                    </h3>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">
+                        <?= __('multiple_photos_tip', 'Upload multiple high-resolution photos (JPG, PNG, WEBP, SVG max 10MB)') ?>
+                    </span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label class="form-label" for="product_images"><?= __('upload_photos', 'Select Product Images (Multiple allowed)') ?></label>
+                    <input type="file" id="product_images" name="product_images[]" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml" class="form-control" onchange="previewSelectedImages(this)">
+                </div>
+
+                <!-- Live Preview Grid -->
+                <div id="image-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.75rem; margin-top: 0.75rem;"></div>
+
+                <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-color);">
+                    <label class="form-label" style="font-size: 0.82rem; color: var(--text-secondary);"><?= __('or_add_image_url', 'Or specify external Image URL:') ?></label>
+                    <input type="url" name="image_url" class="form-control" placeholder="https://cdn.example.com/products/sample.jpg" style="font-size: 0.85rem;">
+                </div>
+            </div>
+
             <!-- Publication Status -->
             <div class="form-group" style="margin-bottom: 1.5rem;">
                 <label class="form-label" for="prod-status">Publication Status</label>
@@ -208,5 +233,28 @@ function toggleIndustryFields(selectEl) {
     document.getElementById('industry-textile').style.display = (sector === 'textile_apparel') ? 'grid' : 'none';
     document.getElementById('industry-machinery').style.display = (sector === 'machinery_industrial') ? 'grid' : 'none';
     document.getElementById('industry-food').style.display = (sector === 'food_agriculture') ? 'grid' : 'none';
+}
+
+function previewSelectedImages(input) {
+    const previewGrid = document.getElementById('image-preview-grid');
+    previewGrid.innerHTML = '';
+    if (!input.files || input.files.length === 0) return;
+
+    Array.from(input.files).forEach((file, index) => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const card = document.createElement('div');
+            card.style.cssText = 'position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-surface-muted); aspect-ratio: 1;';
+            card.innerHTML = `
+                <img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview">
+                <span style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.65rem; padding: 2px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    ${index === 0 ? '★ Primary' : '#' + (index + 1)} (${(file.size / 1024).toFixed(0)} KB)
+                </span>
+            `;
+            previewGrid.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+    });
 }
 </script>

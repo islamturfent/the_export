@@ -147,6 +147,8 @@ $router->post('/catalog/store', [CatalogController::class, 'store'], [AuthMiddle
 $router->get('/catalog/edit/{id}', [CatalogController::class, 'edit'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/catalog/update/{id}', [CatalogController::class, 'update'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->post('/catalog/delete/{id}', [CatalogController::class, 'delete'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/catalog/delete-image/{id}', [CatalogController::class, 'deleteImage'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
+$router->post('/catalog/set-primary-image/{id}', [CatalogController::class, 'setPrimaryImage'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->get('/catalog/facilities', [CatalogController::class, 'facilities'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/catalog/facilities/store', [CatalogController::class, 'storeFacility'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->get('/catalog/certificates', [CatalogController::class, 'certificates'], [AuthMiddleware::class, TenantMiddleware::class]);
