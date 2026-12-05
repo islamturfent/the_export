@@ -78,7 +78,7 @@ $authCompany = Auth::company();
 
                 <?php if ($authUser): ?>
                     <a href="<?= url('/dashboard') ?>" class="btn btn-primary btn-sm">
-                        <?= __('dashboard') ?><?php if (!empty($authCompany['name'])): ?> (<?= e($authCompany['name']) ?>)<?php endif; ?>
+                        <?= __('nav_dashboard') ?>
                     </a>
                     <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile" style="display: inline-flex; align-items: center; gap: 6px;">
                         <?php if (!empty($authUser['avatar_url'])): ?>

@@ -14,7 +14,7 @@ return [
     'login' => 'Log In',
     'register' => 'Join Platform',
     'logout' => 'Log Out',
-    'dashboard' => 'Tenant Dashboard',
+    'dashboard' => 'Dashboard',
     'switch_company' => 'Active Company',
     'current_role' => 'Role',
     'company_type' => 'Business Category',
