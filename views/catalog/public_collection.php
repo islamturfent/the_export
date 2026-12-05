@@ -39,7 +39,7 @@
                 <a href="<?= url('/showroom/' . e($collection['company_slug'])) ?>" class="btn btn-outline-dark" style="text-align: center;">
                     View Full Showroom
                 </a>
-                <a href="<?= url('/rfqs/create') ?>" class="btn btn-primary" style="text-align: center;">
+                <a href="<?= url('/rfq/create') ?>" class="btn btn-primary" style="text-align: center;">
                     Request Wholesale Quote
                 </a>
             </div>

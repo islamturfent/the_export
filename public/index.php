@@ -185,9 +185,12 @@ $router->get('/catalog/pdf-export', [BatchCatalogController::class, 'exportPdf']
 
 // PHASE 3: RFQs (Alım Talepleri) Routes
 $router->get('/rfq', [RfqController::class, 'pool']);
+$router->get('/rfqs', [RfqController::class, 'pool']);
 $router->get('/rfq/create', [RfqController::class, 'create'], [AuthMiddleware::class, TenantMiddleware::class]);
+$router->get('/rfqs/create', [RfqController::class, 'create'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->post('/rfq/store', [RfqController::class, 'store'], [AuthMiddleware::class, TenantMiddleware::class, CsrfMiddleware::class]);
 $router->get('/rfq/{slug}', [RfqController::class, 'show']);
+$router->get('/rfqs/{slug}', [RfqController::class, 'show']);
 $router->get('/my-rfqs', [RfqController::class, 'myRfqs'], [AuthMiddleware::class, TenantMiddleware::class]);
 $router->get('/rfq/compare/{id}', [RfqController::class, 'compareQuotes'], [AuthMiddleware::class, TenantMiddleware::class]);
 
