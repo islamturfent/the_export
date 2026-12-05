@@ -100,7 +100,7 @@
             <!-- Results Header & Sort Bar -->
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                 <span style="color: var(--text-secondary); font-size: 0.95rem;">
-                    Showing <strong><?= $totalCount ?></strong>commercial products found
+                    Showing <strong><?= $totalCount ?></strong> commercial products found
                 </span>
 
                 <div style="display: flex; align-items: center; gap: 0.75rem;">

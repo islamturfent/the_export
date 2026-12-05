@@ -80,13 +80,54 @@ $authCompany = Auth::company();
                     <a href="<?= url('/dashboard') ?>" class="btn btn-primary btn-sm">
                         <?= __('nav_dashboard') ?>
                     </a>
-                    <a href="<?= url('/profile') ?>" class="btn btn-outline btn-sm" title="My Profile" style="display: inline-flex; align-items: center; gap: 6px;">
-                        <?php if (!empty($authUser['avatar_url'])): ?>
-                            <img src="<?= e(media_url($authUser['avatar_url'])) ?>" alt="Avatar" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover;">
-                        <?php endif; ?>
-                        <?= e($authUser['first_name'] ?? 'Account') ?>
-                    </a>
-                    <a href="<?= url('/logout') ?>" class="btn btn-outline btn-sm"><?= __('logout') ?></a>
+
+                    <!-- User Account Dropdown Menu (Matches Dashboard Navbar) -->
+                    <div class="nav-dropdown">
+                        <button type="button" class="btn btn-outline btn-sm nav-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px !important;">
+                            <?php if (!empty($authUser['avatar_url'])): ?>
+                                <img src="<?= e(media_url($authUser['avatar_url'])) ?>" alt="Avatar" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover;">
+                            <?php else: ?>
+                                <span style="width: 20px; height: 20px; border-radius: 50%; background: #f68b1f; color: #fff; font-size: 0.65rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">
+                                    <?= strtoupper(substr($authUser['first_name'] ?? 'U', 0, 1)) ?>
+                                </span>
+                            <?php endif; ?>
+                            <span><?= e($authUser['first_name'] ?? 'Account') ?></span>
+                        </button>
+                        <div class="nav-dropdown-menu dropdown-right">
+                            <div class="nav-dropdown-header" style="display: flex; align-items: center; gap: 8px;">
+                                <?php if (!empty($authUser['avatar_url'])): ?>
+                                    <img src="<?= e(media_url($authUser['avatar_url'])) ?>" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                                <?php else: ?>
+                                    <span style="width: 32px; height: 32px; border-radius: 50%; background: #f68b1f; color: #fff; font-size: 0.85rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">
+                                        <?= strtoupper(substr($authUser['first_name'] ?? 'U', 0, 1)) ?>
+                                    </span>
+                                <?php endif; ?>
+                                <div>
+                                    <div><?= e(($authUser['first_name'] ?? '') . ' ' . ($authUser['last_name'] ?? '')) ?></div>
+                                    <div style="font-weight: 400; color: #94a3b8; text-transform: none;"><?= e($authUser['email'] ?? '') ?></div>
+                                </div>
+                            </div>
+                            <div class="nav-dropdown-divider"></div>
+                            <a href="<?= url('/profile') ?>" class="nav-dropdown-item"><?= __('nav_profile') ?></a>
+                            <?php if (module_enabled('analytics')): ?>
+                                <a href="<?= url('/analytics') ?>" class="nav-dropdown-item"><?= __('nav_analytics') ?></a>
+                            <?php endif; ?>
+                            <?php if (module_enabled('subscription')): ?>
+                                <a href="<?= url('/subscription') ?>" class="nav-dropdown-item" style="color: #f68b1f; font-weight: 600;"><?= __('nav_subscription') ?></a>
+                                <a href="<?= url('/subscription/promotions') ?>" class="nav-dropdown-item"><?= __('nav_promotions') ?></a>
+                            <?php endif; ?>
+                            <a href="<?= url('/companies/settings') ?>" class="nav-dropdown-item"><?= __('nav_company_settings') ?></a>
+                            <a href="<?= url('/companies/members') ?>" class="nav-dropdown-item"><?= __('nav_team_members') ?></a>
+                            <a href="<?= url('/companies/verification') ?>" class="nav-dropdown-item"><?= __('nav_verification') ?></a>
+                            <?php if (module_enabled('integrations')): ?>
+                                <a href="<?= url('/integrations') ?>" class="nav-dropdown-item"><?= __('nav_integrations') ?></a>
+                            <?php endif; ?>
+                            <a href="<?= url('/privacy/export-data') ?>" class="nav-dropdown-item"><?= __('nav_export_data') ?></a>
+                            <a href="<?= url('/companies/create') ?>" class="nav-dropdown-item"><?= __('nav_create_company') ?></a>
+                            <div class="nav-dropdown-divider"></div>
+                            <a href="<?= url('/logout') ?>" class="nav-dropdown-item" style="color: #f87171;"><?= __('logout') ?></a>
+                        </div>
+                    </div>
                 <?php else: ?>
                     <a href="<?= url('/login') ?>" class="btn btn-outline btn-sm"><?= __('login') ?></a>
                     <a href="<?= url('/register') ?>" class="btn btn-primary btn-sm"><?= __('register') ?></a>
