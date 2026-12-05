@@ -66,14 +66,9 @@ $isTr = ($locale ?? 'en') === 'tr';
             </div>
         </div>
 
-        <h1 style="font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 0.35rem 0;">
+        <h1 style="font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 1.5rem 0;">
             Shadow Admin
         </h1>
-        <p style="font-size: 0.85rem; color: #94a3b8; margin: 0 0 1.5rem 0;">
-            <?= $isTr
-                ? 'Veritabanından bağımsız sistem kontrol ve modül yönetim oturumu.'
-                : 'Database-isolated platform configuration and module governance session.' ?>
-        </p>
 
         <?php if ($err = \Core\Session::getFlash('error')): ?>
             <div style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1.25rem;">
