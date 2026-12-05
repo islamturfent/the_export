@@ -32,7 +32,7 @@ return [
     'nav_rfq' => 'Solicitudes RFQ',
     'nav_expo' => 'Feria Digital',
     'nav_about' => 'Nosotros',
-    'footer_text' => 'Red Comercial Internacional • Fideicomiso Comercial • Proveedores Auditados',
+    'footer_text' => 'developed by islamturfent@gmail.com',
     'manufacturer' => 'Fabricante',
     'supplier' => 'Proveedor',
     'buyer' => 'Comprador',

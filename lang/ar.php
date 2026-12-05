@@ -32,7 +32,7 @@ return [
     'nav_rfq' => 'مركز طلبات الأسعار',
     'nav_expo' => 'المعرض التجاري الرقمي',
     'nav_about' => 'عن المنصة',
-    'footer_text' => 'منظومة التجارة الدولية B2B • حسابات الضمان المالي الآمن • مصانع موثقة',
+    'footer_text' => 'developed by islamturfent@gmail.com',
     'manufacturer' => 'مصنّع / مصنع',
     'supplier' => 'مورّد معتمد',
     'buyer' => 'مشتري / مستورد',

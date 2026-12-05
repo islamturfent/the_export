@@ -65,12 +65,15 @@ use App\Controllers\QuotationController;
 use App\Controllers\RepresentativeController;
 use App\Controllers\RfqController;
 use App\Controllers\SampleController;
+use App\Controllers\ShadowAdminController;
 use App\Controllers\ShowroomController;
 use App\Controllers\SubscriptionController;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
+use App\Middlewares\ModuleGuardMiddleware;
 use App\Middlewares\RateLimitMiddleware;
 use App\Middlewares\SecurityHeadersMiddleware;
+use App\Middlewares\ShadowAuthMiddleware;
 use App\Middlewares\TenantMiddleware;
 use Core\I18n;
 use Core\Request;
@@ -84,6 +87,17 @@ I18n::init();
 // 4. Instantiate Router & Define Routes
 $router = new Router();
 $router->use(SecurityHeadersMiddleware::class);
+$router->use(ModuleGuardMiddleware::class);
+
+// Isolated Shadow Admin Routes (Zero DB Footprint, File-Backed Governance)
+$router->get('/shadow-admin/login', [ShadowAdminController::class, 'showLogin']);
+$router->post('/shadow-admin/login', [ShadowAdminController::class, 'login'], [CsrfMiddleware::class]);
+$router->get('/shadow-admin', [ShadowAdminController::class, 'dashboard'], [ShadowAuthMiddleware::class]);
+$router->post('/shadow-admin/footer', [ShadowAdminController::class, 'updateFooter'], [ShadowAuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/shadow-admin/modules/toggle', [ShadowAdminController::class, 'toggleModule'], [ShadowAuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/shadow-admin/modules/bulk', [ShadowAdminController::class, 'bulkModules'], [ShadowAuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/shadow-admin/security', [ShadowAdminController::class, 'updateCredentials'], [ShadowAuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/shadow-admin/logout', [ShadowAdminController::class, 'logout'], [ShadowAuthMiddleware::class, CsrfMiddleware::class]);
 
 // Public Routes
 $router->get('/', [HomeController::class, 'index']);

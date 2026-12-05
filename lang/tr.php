@@ -133,6 +133,6 @@ return [
     'no_photos_yet' => 'Bu ürün için henüz yüklenmiş bir fotoğraf bulunmuyor. Alıcı ilgisini artırmak için fotoğraf ekleyin.',
     'photo_deleted' => 'Fotoğraf başarıyla silindi.',
     'primary_photo_updated' => 'Ana ürün görseli güncellendi.',
-    'footer_text' => 'Saf Native PHP 8.2+ Mimarisi • Çok Kiracılı B2B Platform • Sıfır Framework Yükü',
+    'footer_text' => 'developed by islamturfent@gmail.com',
     'demo_login_hint' => 'Hızlı Demo Girişleri: admin@theexport.com, supplier@anadoluexport.com, buyer@globaltrade.de (Şifre: Secret123!)'
 ];

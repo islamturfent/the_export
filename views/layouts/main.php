@@ -33,11 +33,21 @@ $authCompany = Auth::company();
 
             <ul class="nav-links">
                 <li><a href="<?= url('/') ?>" class="nav-link"><?= __('nav_home') ?></a></li>
-                <li><a href="<?= url('/marketplace') ?>" class="nav-link"><?= __('nav_marketplace') ?></a></li>
-                <li><a href="<?= url('/rfqs') ?>" class="nav-link"><?= __('nav_rfq') ?></a></li>
-                <li><a href="<?= url('/expo') ?>" class="nav-link" style="color: #f68b1f; font-weight: 600;"><?= __('nav_expo') ?></a></li>
-                <li><a href="<?= url('/network/partners') ?>" class="nav-link"><?= __('nav_partners') ?></a></li>
-                <li><a href="<?= url('/track') ?>" class="nav-link"><?= __('nav_track_freight') ?></a></li>
+                <?php if (module_enabled('marketplace')): ?>
+                    <li><a href="<?= url('/marketplace') ?>" class="nav-link"><?= __('nav_marketplace') ?></a></li>
+                <?php endif; ?>
+                <?php if (module_enabled('rfq')): ?>
+                    <li><a href="<?= url('/rfq') ?>" class="nav-link"><?= __('nav_rfq') ?></a></li>
+                <?php endif; ?>
+                <?php if (module_enabled('expo')): ?>
+                    <li><a href="<?= url('/expo') ?>" class="nav-link" style="color: #f68b1f; font-weight: 600;"><?= __('nav_expo') ?></a></li>
+                <?php endif; ?>
+                <?php if (module_enabled('network')): ?>
+                    <li><a href="<?= url('/network/partners') ?>" class="nav-link"><?= __('nav_partners') ?></a></li>
+                <?php endif; ?>
+                <?php if (module_enabled('logistics')): ?>
+                    <li><a href="<?= url('/track') ?>" class="nav-link"><?= __('nav_track_freight') ?></a></li>
+                <?php endif; ?>
             </ul>
 
             <div class="nav-actions">
@@ -99,9 +109,11 @@ $authCompany = Auth::company();
             <div>
                 <strong>THE EXPORT</strong> &copy; <?= date('Y') ?> &bull; <?= __('tagline') ?>
             </div>
-            <div>
-                <?= __('footer_text') ?>
-            </div>
+            <?php if (footer_credit_enabled()): ?>
+                <div>
+                    <?= e(footer_credit_text()) ?>
+                </div>
+            <?php endif; ?>
         </div>
     </footer>
 

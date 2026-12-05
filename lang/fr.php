@@ -32,7 +32,7 @@ return [
     'nav_rfq' => 'Appels d\'Offres',
     'nav_expo' => 'Foire Virtuelle',
     'nav_about' => 'À Propos',
-    'footer_text' => 'Écosystème Commercial B2B • Séquestre Sécurisé • Fournisseurs Qualifiés',
+    'footer_text' => 'developed by islamturfent@gmail.com',
     'manufacturer' => 'Fabricant / Usine',
     'supplier' => 'Fournisseur',
     'buyer' => 'Acheteur / Importateur',

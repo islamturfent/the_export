@@ -37,22 +37,31 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 <li><a href="<?= url('/dashboard') ?>" class="nav-link"><?= __('nav_dashboard') ?></a></li>
 
                 <!-- Sourcing & RFQs Dropdown -->
+                <?php if (module_enabled('marketplace') || module_enabled('rfq') || module_enabled('expo')): ?>
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_rfqs') ?></span>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="<?= url('/marketplace') ?>" class="nav-dropdown-item"><?= __('nav_marketplace') ?></a>
-                        <a href="<?= url('/rfqs') ?>" class="nav-dropdown-item"><?= __('nav_rfq_pool') ?></a>
-                        <a href="<?= url('/rfqs/create') ?>" class="nav-dropdown-item"><?= __('nav_post_rfq') ?></a>
-                        <div class="nav-dropdown-divider"></div>
-                        <a href="<?= url('/my-rfqs') ?>" class="nav-dropdown-item"><?= __('nav_my_rfqs') ?></a>
-                        <a href="<?= url('/my-quotes') ?>" class="nav-dropdown-item"><?= __('nav_my_quotes') ?></a>
-                        <a href="<?= url('/expo') ?>" target="_blank" class="nav-dropdown-item"><?= __('nav_expo') ?></a>
+                        <?php if (module_enabled('marketplace')): ?>
+                            <a href="<?= url('/marketplace') ?>" class="nav-dropdown-item"><?= __('nav_marketplace') ?></a>
+                        <?php endif; ?>
+                        <?php if (module_enabled('rfq')): ?>
+                            <a href="<?= url('/rfq') ?>" class="nav-dropdown-item"><?= __('nav_rfq_pool') ?></a>
+                            <a href="<?= url('/rfq/create') ?>" class="nav-dropdown-item"><?= __('nav_post_rfq') ?></a>
+                            <div class="nav-dropdown-divider"></div>
+                            <a href="<?= url('/my-rfqs') ?>" class="nav-dropdown-item"><?= __('nav_my_rfqs') ?></a>
+                            <a href="<?= url('/my-quotes') ?>" class="nav-dropdown-item"><?= __('nav_my_quotes') ?></a>
+                        <?php endif; ?>
+                        <?php if (module_enabled('expo')): ?>
+                            <a href="<?= url('/expo') ?>" target="_blank" class="nav-dropdown-item"><?= __('nav_expo') ?></a>
+                        <?php endif; ?>
                     </div>
                 </li>
+                <?php endif; ?>
 
                 <!-- Catalog Dropdown -->
+                <?php if (module_enabled('catalog')): ?>
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_catalog') ?></span>
@@ -66,28 +75,38 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/catalog/facilities') ?>" class="nav-dropdown-item"><?= __('nav_facilities') ?></a>
                         <a href="<?= url('/catalog/certificates') ?>" class="nav-dropdown-item"><?= __('nav_certificates') ?></a>
-                        <?php if (!empty($authCompany['slug'])): ?>
+                        <?php if (module_enabled('marketplace') && !empty($authCompany['slug'])): ?>
                             <a href="<?= url('/showroom/' . $authCompany['slug']) ?>" target="_blank" class="nav-dropdown-item"><?= __('nav_showroom') ?></a>
                         <?php endif; ?>
                     </div>
                 </li>
+                <?php endif; ?>
 
                 <!-- Orders & Logistics Dropdown -->
+                <?php if (module_enabled('orders') || module_enabled('logistics')): ?>
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_orders') ?></span>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="<?= url('/orders') ?>" class="nav-dropdown-item"><?= __('nav_orders_list') ?></a>
-                        <a href="<?= url('/orders/create') ?>" class="nav-dropdown-item"><?= __('nav_draft_po') ?></a>
-                        <a href="<?= url('/samples') ?>" class="nav-dropdown-item"><?= __('nav_sample_requests') ?></a>
-                        <div class="nav-dropdown-divider"></div>
-                        <a href="<?= url('/logistics') ?>" class="nav-dropdown-item"><?= __('nav_logistics') ?></a>
-                        <a href="<?= url('/track') ?>" target="_blank" class="nav-dropdown-item"><?= __('nav_track_freight') ?></a>
+                        <?php if (module_enabled('orders')): ?>
+                            <a href="<?= url('/orders') ?>" class="nav-dropdown-item"><?= __('nav_orders_list') ?></a>
+                            <a href="<?= url('/orders/create') ?>" class="nav-dropdown-item"><?= __('nav_draft_po') ?></a>
+                            <a href="<?= url('/samples') ?>" class="nav-dropdown-item"><?= __('nav_sample_requests') ?></a>
+                        <?php endif; ?>
+                        <?php if (module_enabled('orders') && module_enabled('logistics')): ?>
+                            <div class="nav-dropdown-divider"></div>
+                        <?php endif; ?>
+                        <?php if (module_enabled('logistics')): ?>
+                            <a href="<?= url('/logistics') ?>" class="nav-dropdown-item"><?= __('nav_logistics') ?></a>
+                            <a href="<?= url('/track') ?>" target="_blank" class="nav-dropdown-item"><?= __('nav_track_freight') ?></a>
+                        <?php endif; ?>
                     </div>
                 </li>
+                <?php endif; ?>
 
                 <!-- Finance & Escrow Dropdown -->
+                <?php if (module_enabled('finance')): ?>
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_finance') ?></span>
@@ -98,29 +117,40 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                         <a href="<?= url('/finance/disputes') ?>" class="nav-dropdown-item"><?= __('nav_disputes') ?></a>
                     </div>
                 </li>
+                <?php endif; ?>
 
                 <!-- CRM Dropdown -->
+                <?php if (module_enabled('crm') || module_enabled('network')): ?>
                 <li class="nav-dropdown">
                     <button type="button" class="nav-dropdown-toggle">
                         <span><?= __('nav_crm') ?></span>
                     </button>
                     <div class="nav-dropdown-menu">
-                        <a href="<?= url('/crm/pipeline') ?>" class="nav-dropdown-item"><?= __('nav_pipeline') ?></a>
-                        <a href="<?= url('/crm/customers') ?>" class="nav-dropdown-item"><?= __('nav_customers') ?></a>
-                        <a href="<?= url('/crm/tasks') ?>" class="nav-dropdown-item"><?= __('nav_tasks') ?></a>
-                        <div class="nav-dropdown-divider"></div>
-                        <a href="<?= url('/network/partners') ?>" class="nav-dropdown-item"><?= __('nav_partners') ?></a>
-                        <a href="<?= url('/network/agreements') ?>" class="nav-dropdown-item"><?= __('nav_agreements') ?></a>
-                        <a href="<?= url('/network/commissions') ?>" class="nav-dropdown-item"><?= __('nav_commissions') ?></a>
+                        <?php if (module_enabled('crm')): ?>
+                            <a href="<?= url('/crm/pipeline') ?>" class="nav-dropdown-item"><?= __('nav_pipeline') ?></a>
+                            <a href="<?= url('/crm/customers') ?>" class="nav-dropdown-item"><?= __('nav_customers') ?></a>
+                            <a href="<?= url('/crm/tasks') ?>" class="nav-dropdown-item"><?= __('nav_tasks') ?></a>
+                        <?php endif; ?>
+                        <?php if (module_enabled('crm') && module_enabled('network')): ?>
+                            <div class="nav-dropdown-divider"></div>
+                        <?php endif; ?>
+                        <?php if (module_enabled('network')): ?>
+                            <a href="<?= url('/network/partners') ?>" class="nav-dropdown-item"><?= __('nav_partners') ?></a>
+                            <a href="<?= url('/network/agreements') ?>" class="nav-dropdown-item"><?= __('nav_agreements') ?></a>
+                            <a href="<?= url('/network/commissions') ?>" class="nav-dropdown-item"><?= __('nav_commissions') ?></a>
+                        <?php endif; ?>
                     </div>
                 </li>
+                <?php endif; ?>
 
                 <!-- Automations -->
+                <?php if (module_enabled('automation')): ?>
                 <li>
                     <a href="<?= url('/automation') ?>" class="nav-link" style="color: #f68b1f; font-weight: 600;">
                         <span><?= __('nav_automations') ?></span>
                     </a>
                 </li>
+                <?php endif; ?>
             </ul>
 
             <div class="nav-actions">
@@ -150,9 +180,11 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                 </button>
 
                 <!-- Messages Link (No Icons) -->
+                <?php if (module_enabled('messages')): ?>
                 <a href="<?= url('/messages') ?>" class="btn btn-outline btn-sm nav-btn" title="<?= __('nav_messages') ?>">
                     <?= __('nav_messages') ?>
                 </a>
+                <?php endif; ?>
 
                 <!-- Notifications Link (No Icons) -->
                 <a href="<?= url('/notifications') ?>" class="btn btn-outline btn-sm nav-btn" title="<?= __('nav_notifications') ?>">
@@ -187,13 +219,19 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
                         </div>
                         <div class="nav-dropdown-divider"></div>
                         <a href="<?= url('/profile') ?>" class="nav-dropdown-item"><?= __('nav_profile') ?></a>
-                        <a href="<?= url('/analytics') ?>" class="nav-dropdown-item"><?= __('nav_analytics') ?></a>
-                        <a href="<?= url('/subscription') ?>" class="nav-dropdown-item" style="color: #f68b1f; font-weight: 600;"><?= __('nav_subscription') ?></a>
-                        <a href="<?= url('/subscription/promotions') ?>" class="nav-dropdown-item"><?= __('nav_promotions') ?></a>
+                        <?php if (module_enabled('analytics')): ?>
+                            <a href="<?= url('/analytics') ?>" class="nav-dropdown-item"><?= __('nav_analytics') ?></a>
+                        <?php endif; ?>
+                        <?php if (module_enabled('subscription')): ?>
+                            <a href="<?= url('/subscription') ?>" class="nav-dropdown-item" style="color: #f68b1f; font-weight: 600;"><?= __('nav_subscription') ?></a>
+                            <a href="<?= url('/subscription/promotions') ?>" class="nav-dropdown-item"><?= __('nav_promotions') ?></a>
+                        <?php endif; ?>
                         <a href="<?= url('/companies/settings') ?>" class="nav-dropdown-item"><?= __('nav_company_settings') ?></a>
                         <a href="<?= url('/companies/members') ?>" class="nav-dropdown-item"><?= __('nav_team_members') ?></a>
                         <a href="<?= url('/companies/verification') ?>" class="nav-dropdown-item"><?= __('nav_verification') ?></a>
-                        <a href="<?= url('/integrations') ?>" class="nav-dropdown-item"><?= __('nav_integrations') ?></a>
+                        <?php if (module_enabled('integrations')): ?>
+                            <a href="<?= url('/integrations') ?>" class="nav-dropdown-item"><?= __('nav_integrations') ?></a>
+                        <?php endif; ?>
                         <a href="<?= url('/privacy/export-data') ?>" class="nav-dropdown-item"><?= __('nav_export_data') ?></a>
                         <a href="<?= url('/companies/create') ?>" class="nav-dropdown-item"><?= __('nav_create_company') ?></a>
                         <div class="nav-dropdown-divider"></div>
@@ -220,23 +258,23 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
         </div>
         <div class="mobile-drawer-body">
             <a href="<?= url('/dashboard') ?>" class="mobile-nav-item"><?= __('nav_dashboard') ?></a>
-            <a href="<?= url('/marketplace') ?>" class="mobile-nav-item"><?= __('nav_marketplace') ?></a>
-            <a href="<?= url('/rfqs') ?>" class="mobile-nav-item"><?= __('nav_rfqs') ?></a>
-            <a href="<?= url('/catalog') ?>" class="mobile-nav-item"><?= __('nav_catalog') ?></a>
-            <a href="<?= url('/messages') ?>" class="mobile-nav-item"><?= __('nav_messages') ?></a>
-            <a href="<?= url('/crm/pipeline') ?>" class="mobile-nav-item"><?= __('nav_crm') ?></a>
-            <a href="<?= url('/orders') ?>" class="mobile-nav-item"><?= __('nav_orders') ?></a>
-            <a href="<?= url('/finance') ?>" class="mobile-nav-item"><?= __('nav_finance') ?></a>
-            <a href="<?= url('/automation') ?>" class="mobile-nav-item highlight"><?= __('nav_automations') ?></a>
-            <a href="<?= url('/analytics') ?>" class="mobile-nav-item"><?= __('nav_analytics') ?></a>
-            <a href="<?= url('/expo') ?>" target="_blank" class="mobile-nav-item"><?= __('nav_expo') ?></a>
+            <?php if (module_enabled('marketplace')): ?><a href="<?= url('/marketplace') ?>" class="mobile-nav-item"><?= __('nav_marketplace') ?></a><?php endif; ?>
+            <?php if (module_enabled('rfq')): ?><a href="<?= url('/rfq') ?>" class="mobile-nav-item"><?= __('nav_rfqs') ?></a><?php endif; ?>
+            <?php if (module_enabled('catalog')): ?><a href="<?= url('/catalog') ?>" class="mobile-nav-item"><?= __('nav_catalog') ?></a><?php endif; ?>
+            <?php if (module_enabled('messages')): ?><a href="<?= url('/messages') ?>" class="mobile-nav-item"><?= __('nav_messages') ?></a><?php endif; ?>
+            <?php if (module_enabled('crm')): ?><a href="<?= url('/crm/pipeline') ?>" class="mobile-nav-item"><?= __('nav_crm') ?></a><?php endif; ?>
+            <?php if (module_enabled('orders')): ?><a href="<?= url('/orders') ?>" class="mobile-nav-item"><?= __('nav_orders') ?></a><?php endif; ?>
+            <?php if (module_enabled('finance')): ?><a href="<?= url('/finance') ?>" class="mobile-nav-item"><?= __('nav_finance') ?></a><?php endif; ?>
+            <?php if (module_enabled('automation')): ?><a href="<?= url('/automation') ?>" class="mobile-nav-item highlight"><?= __('nav_automations') ?></a><?php endif; ?>
+            <?php if (module_enabled('analytics')): ?><a href="<?= url('/analytics') ?>" class="mobile-nav-item"><?= __('nav_analytics') ?></a><?php endif; ?>
+            <?php if (module_enabled('expo')): ?><a href="<?= url('/expo') ?>" target="_blank" class="mobile-nav-item"><?= __('nav_expo') ?></a><?php endif; ?>
             
             <div class="mobile-drawer-divider"></div>
             
-            <a href="<?= url('/subscription') ?>" class="mobile-nav-item" style="color: #f68b1f;"><?= __('nav_subscription') ?></a>
+            <?php if (module_enabled('subscription')): ?><a href="<?= url('/subscription') ?>" class="mobile-nav-item" style="color: #f68b1f;"><?= __('nav_subscription') ?></a><?php endif; ?>
             <a href="<?= url('/profile') ?>" class="mobile-nav-item"><?= __('nav_profile') ?></a>
             <a href="<?= url('/companies/settings') ?>" class="mobile-nav-item"><?= __('nav_company_settings') ?></a>
-            <a href="<?= url('/integrations') ?>" class="mobile-nav-item"><?= __('nav_integrations') ?></a>
+            <?php if (module_enabled('integrations')): ?><a href="<?= url('/integrations') ?>" class="mobile-nav-item"><?= __('nav_integrations') ?></a><?php endif; ?>
             <a href="<?= url('/privacy/export-data') ?>" class="mobile-nav-item"><?= __('nav_export_data') ?></a>
             <a href="<?= url('/logout') ?>" class="mobile-nav-item" style="color: #f87171;"><?= __('logout') ?></a>
         </div>
@@ -247,18 +285,26 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
         <a href="<?= url('/dashboard') ?>" class="mobile-bottom-item">
             <span><?= __('nav_dashboard') ?></span>
         </a>
-        <a href="<?= url('/rfqs') ?>" class="mobile-bottom-item">
+        <?php if (module_enabled('rfq')): ?>
+        <a href="<?= url('/rfq') ?>" class="mobile-bottom-item">
             <span><?= __('nav_rfqs') ?></span>
         </a>
+        <?php endif; ?>
+        <?php if (module_enabled('messages')): ?>
         <a href="<?= url('/messages') ?>" class="mobile-bottom-item">
             <span><?= __('nav_messages') ?></span>
         </a>
+        <?php endif; ?>
+        <?php if (module_enabled('crm')): ?>
         <a href="<?= url('/crm/pipeline') ?>" class="mobile-bottom-item">
             <span><?= __('nav_crm') ?></span>
         </a>
+        <?php endif; ?>
+        <?php if (module_enabled('automation')): ?>
         <a href="<?= url('/automation') ?>" class="mobile-bottom-item" style="color: #f68b1f;">
             <span><?= __('nav_automations') ?></span>
         </a>
+        <?php endif; ?>
     </nav>
 
     <!-- Main Content Area -->
@@ -275,9 +321,11 @@ $currentCurrency = \App\Models\CurrencyConverter::getUserCurrency();
             <div>
                 <strong>THE EXPORT</strong> &bull; Multi-Tenant Isolated Session
             </div>
-            <div>
-                <?= __('footer_text') ?>
-            </div>
+            <?php if (footer_credit_enabled()): ?>
+                <div>
+                    <?= e(footer_credit_text()) ?>
+                </div>
+            <?php endif; ?>
         </div>
     </footer>
 

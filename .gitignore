@@ -1,5 +1,6 @@
 /public/uploads/*
 !/public/uploads/.gitkeep
+/storage/shadow/shadow_state.php
 cookies.txt
 *.log
 .DS_Store

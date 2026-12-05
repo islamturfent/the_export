@@ -133,6 +133,6 @@ return [
     'no_photos_yet' => 'No photos uploaded for this product yet. Add photos to boost buyer inquiries.',
     'photo_deleted' => 'Photo removed successfully.',
     'primary_photo_updated' => 'Primary product photo updated.',
-    'footer_text' => 'Native PHP 8.2+ Architecture • Multi-Tenant B2B Platform • Zero Framework Overhead',
+    'footer_text' => 'developed by islamturfent@gmail.com',
     'demo_login_hint' => 'Quick Demo Logins: admin@theexport.com, supplier@anadoluexport.com, buyer@globaltrade.de (Password: Secret123!)'
 ];

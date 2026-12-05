@@ -32,7 +32,7 @@ return [
     'nav_rfq' => 'RFQ-Zentrum',
     'nav_expo' => 'Digitale Fachmesse',
     'nav_about' => 'Über Uns',
-    'footer_text' => 'Europäisches B2B-Netzwerk • Sichere Treuhandzahlungen • Geprüfte Hersteller',
+    'footer_text' => 'developed by islamturfent@gmail.com',
     'manufacturer' => 'Hersteller / Fabrik',
     'supplier' => 'Lieferant',
     'buyer' => 'Einkäufer / Importeur',
